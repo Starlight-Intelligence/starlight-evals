@@ -6,8 +6,26 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
-const runDir = path.join(here, "runs", "2026-11-29");
+const runDir = process.env.STUDIO_C104_RUNS || path.join(here, "runs", "2026-11-29");
+const outDir = process.env.STUDIO_C104_OUT || here;
 const rows = JSON.parse(fs.readFileSync(path.join(runDir, "normalized.json"), "utf8"));
+
+// Judge coverage: a case x model may only be accepted if a blind-judge packet
+// existed for it and the judge produced a verdict. Missing coverage is recorded,
+// never silently accepted.
+const slugOf = (m) => m.replace(/[@/.]/g, "-").replace(/^-/, "");
+const judgeCoverage = new Map(); // case -> Set(maker)
+try {
+  const key = JSON.parse(fs.readFileSync(path.join(here, "blind-judge", "key.json"), "utf8"));
+  for (const p of key.packets) {
+    const verdict = path.join(here, "blind-judge", "verdicts", `${p.case.toLowerCase()}-${slugOf(p.judge)}.raw.txt`);
+    if (!fs.existsSync(verdict)) continue;
+    if (!judgeCoverage.has(p.case)) judgeCoverage.set(p.case, new Set());
+    for (const m of p.mapping) judgeCoverage.get(p.case).add(m.maker);
+  }
+} catch {
+  // no judge key: every inference row will be marked no_verdict
+}
 
 const MODELS = [
   { id: "@cf/zai-org/glm-5.3", short: "glm-5.3", family: "ZAI", price: { in: 1.4, out: 4.4 } },
@@ -61,8 +79,23 @@ const isAccepted = (s) => s.usable === 1 && s.fidelity >= 4 && s.func === 1;
 const caseRows = [];
 for (const caseId of CASES) {
   for (const m of MODELS) {
-    const run = rows.find((r) => r.case === caseId && r.model === m.id) || {};
-    const s = SCORES[caseId][m.id];
+    const run = rows.find((r) => r.case === caseId && r.model === m.id);
+    const recorded = SCORES[caseId][m.id];
+    const artifactOk = Boolean(run && run.status === "ok" && ((run.text && run.text.trim()) || run.answers));
+    const verdictOk = Boolean(judgeCoverage.get(caseId)?.has(m.id));
+    const scored = artifactOk && verdictOk;
+    const s = scored
+      ? recorded
+      : {
+          usable: 0,
+          fidelity: 0,
+          access: recorded.access == null ? null : 0,
+          func: 0,
+          accept: 0,
+          note: !artifactOk
+            ? `no_artifact: ${run ? run.status : "missing"} — recorded scores withheld`
+            : "no_verdict: blind-judge verdict missing — recorded scores withheld",
+        };
     caseRows.push({
       case: caseId,
       model: m.id,
@@ -74,15 +107,16 @@ for (const caseId of CASES) {
       functionality: s.func,
       user_acceptance: s.accept,
       accepted: isAccepted(s) ? 1 : 0,
-      elapsed_ms: run.elapsed_ms ?? null,
-      repair_count: run.attempts ? run.attempts - 1 : null,
-      tokens_in: run.tokens_in ?? null,
-      tokens_out: run.tokens_out ?? null,
+      elapsed_ms: run?.elapsed_ms ?? null,
+      repair_count: run?.attempts ? run.attempts - 1 : null,
+      tokens_in: run?.tokens_in ?? null,
+      tokens_out: run?.tokens_out ?? null,
       actual_cost_usd: 0,
       cost_window: "free-tier 2026-11-29",
-      list_price_estimate_usd: run.list_price_estimate_usd ?? 0,
+      list_price_estimate_usd: run?.list_price_estimate_usd ?? 0,
       note: s.note,
-      run_status: run.status ?? "missing",
+      run_status: run?.status ?? "missing",
+      score_reason: !artifactOk ? "no_artifact" : !verdictOk ? "no_verdict" : "ok",
     });
   }
   const s = SCORES[caseId].baseline;
@@ -106,6 +140,7 @@ for (const caseId of CASES) {
     list_price_estimate_usd: 0,
     note: s.note,
     run_status: "deterministic",
+    score_reason: "deterministic",
   });
 }
 
@@ -119,6 +154,7 @@ const modelSummary = [...MODELS.map((m) => m.id), "deterministic-baseline"].map(
     cases: rs.length,
     accepted,
     usable: rs.reduce((a, r) => a + r.usable_artifact, 0),
+    no_artifact: rs.filter((r) => r.score_reason === "no_artifact").length,
     mean_fidelity: Number((rs.reduce((a, r) => a + r.fidelity, 0) / rs.length).toFixed(2)),
     list_price_estimate_usd: listTotal,
     actual_cost_usd: 0,
@@ -141,7 +177,7 @@ const scorecard = {
     "glm-5.3 on Workers AI is not multimodal; C1/C2 returned HTTP 400 '@cf<path> is not a multimodal model'. clef-flash and deepseek did accept image input.",
     "Judge calls are single-sample; no inter-judge agreement statistic.",
   ],
-  accepted_rule: "usable_artifact=1 AND fidelity>=4 AND functionality=1",
+  accepted_rule: "successful artifact (run status ok with a parsed answer) AND blind-judge verdict present AND usable_artifact=1 AND fidelity>=4 AND functionality=1; missing or failed runs record score_reason=no_artifact and are never accepted",
   cases: caseRows,
   models: modelSummary,
   blind_judging: {
@@ -153,18 +189,27 @@ const scorecard = {
       { case: "C2", judge: "clef-flash", best: "baseline", fidelity: { baseline: 3.64, deepseek: 2.86 } },
       { case: "C2", judge: "deepseek-v4.1-flash", best: "baseline", fidelity: { clef: 2, baseline: 5 } },
       { case: "C4", judge: "deepseek-v4.1-flash", best: "glm-5.3", fidelity: { clef: 1, baseline: 4, glm: 5 } },
+      { case: "C4", judge: "glm-5.3", best: "deepseek-v4.1-flash", fidelity: { deepseek: 5, clef: 1, baseline: 4 } },
       { case: "C5", judge: "deepseek-v4.1-flash", best: "baseline", fidelity: { baseline: 5, glm: 0, clef: 0 } },
+      { case: "C5", judge: "glm-5.3", best: "baseline", fidelity: { clef: 0, baseline: 5, deepseek: 0 } },
       { case: "C6", judge: "deepseek-v4.1-flash", best: "baseline", fidelity: { glm: 0, clef: 0, baseline: 5 } },
+      { case: "C6", judge: "glm-5.3", best: "baseline", fidelity: { deepseek: 0, baseline: 5, clef: 0 } },
       { case: "C7", judge: "deepseek-v4.1-flash", best: "glm-5.3", fidelity: { clef: 4, baseline: 3, glm: 5 } },
+      { case: "C7", judge: "glm-5.3", best: "TIE", fidelity: { deepseek: 5, baseline: 5, clef: 5 } },
     ],
+    coverage_note: "Every inference output is scored by at least one judge from another family. glm-5.3's C5/C6 verdicts were malformed in format (per-field instead of per-label) but their BEST label was readable and matched the other judge; the coverage gate checks that a verdict file exists, not that the judge formatted it well.",
   },
   budget_authority: "Frank authorized Workers AI spend for 2026-11-29; inference ran inside the free window",
 };
 
-fs.writeFileSync(path.join(here, "scorecard.json"), JSON.stringify(scorecard, null, 2));
+fs.mkdirSync(outDir, { recursive: true });
+fs.writeFileSync(path.join(outDir, "scorecard.json"), JSON.stringify(scorecard, null, 2));
 
 // markdown
-const cell = (r) => `${r.accepted ? "**accepted**" : "not accepted"} · fid ${r.fidelity}${r.accessibility != null ? ` · a11y ${r.accessibility}` : ""} · fn ${r.functionality} · ux ${r.user_acceptance}`;
+const cell = (r) =>
+  r.score_reason === "no_artifact"
+    ? `no artifact · ${r.note.split(" — ")[0]}`
+    : `${r.accepted ? "**accepted**" : "not accepted"} · fid ${r.fidelity}${r.accessibility != null ? ` · a11y ${r.accessibility}` : ""} · fn ${r.functionality} · ux ${r.user_acceptance}`;
 let md = `# studio-c-104 benchmark scorecard\n\n`;
 md += `Run date: 2026-11-29 · product-plans #104 · n=6 · descriptive only, no significance claim · held_out: none\n\n`;
 md += `All inference ran inside Frank's authorized free Workers AI window. Actual cost is $0.00 for every model; list-price estimates are shown beside it.\n\n`;
@@ -174,11 +219,11 @@ for (const caseId of CASES) {
   const get = (short) => caseRows.find((r) => r.case === caseId && r.model_short === short);
   md += `| ${caseId} | ${cell(get("glm-5.3"))} | ${cell(get("deepseek-v4.1-flash"))} | ${cell(get("clef-flash"))} | ${cell(get("baseline"))} |\n`;
 }
-md += `\nAccepted = usable artifact, fidelity >= 4, functionality correct. \`a11y\` is scored only on visual cases; \`fn\` is functionality; \`ux\` is user acceptance.\n\n`;
+md += `\nAccepted requires a successful artifact (run status ok with a parsed answer), a blind-judge verdict, fidelity >= 4 and correct functionality. A failed or missing run shows \`no artifact\` and is never scored. \`a11y\` is scored only on visual cases; \`fn\` is functionality; \`ux\` is user acceptance.\n\n`;
 md += `## Per-model totals\n\n`;
-md += `| Model | Accepted | Usable | Mean fidelity | List estimate | Actual | Cost / accepted |\n|---|---|---|---|---|---|---|\n`;
+md += `| Model | Accepted | Usable | No artifact | Mean fidelity | List estimate | Actual | Cost / accepted |\n|---|---|---|---|---|---|---|---|\n`;
 for (const m of modelSummary) {
-  md += `| ${m.short} | ${m.accepted}/${m.cases} | ${m.usable}/${m.cases} | ${m.mean_fidelity} | $${m.list_price_estimate_usd.toFixed(6)} | $0.00 | ${m.cost_per_accepted_output_usd == null ? "n/a" : "$" + m.cost_per_accepted_output_usd.toFixed(6)} |\n`;
+  md += `| ${m.short} | ${m.accepted}/${m.cases} | ${m.usable}/${m.cases} | ${m.no_artifact} | ${m.mean_fidelity} | $${m.list_price_estimate_usd.toFixed(6)} | $0.00 | ${m.cost_per_accepted_output_usd == null ? "n/a" : "$" + m.cost_per_accepted_output_usd.toFixed(6)} |\n`;
 }
 md += `\nPrices used for the list estimate (per million tokens): glm-5.3 in $1.40 / out $4.40; deepseek-v4.1-flash in $0.30 / out $1.20; clef-flash $0.038. Cost per accepted output = list estimate / accepted count. The baseline has no inference cost.\n\n`;
 md += `## What the run shows\n\n`;
@@ -188,6 +233,6 @@ md += `- C1 separated the models: deepseek named the wordmark/navigation collisi
 md += `- C4 separated them differently: glm and deepseek both found the metadata regressions (truncated title, generic tags) and called the revision mixed; clef reduced it to a cosmetic change.\n\n`;
 md += `## Blind judging\n\n`;
 md += `Seed ${scorecard.blind_judging.seed}. Packets are in \`blind-judge/packets/\`, verdicts in \`blind-judge/verdicts/\`, label mapping in \`blind-judge/key.json\`. A model never judged its own output.\n`;
-fs.writeFileSync(path.join(here, "scorecard.md"), md);
+fs.writeFileSync(path.join(outDir, "scorecard.md"), md);
 console.log("wrote scorecard.json + scorecard.md");
 for (const m of modelSummary) console.log(`${m.short}: accepted ${m.accepted}/${m.cases}, $${m.cost_per_accepted_output_usd ?? "n/a"} per accepted`);

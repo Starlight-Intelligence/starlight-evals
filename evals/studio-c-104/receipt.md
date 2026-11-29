@@ -15,7 +15,7 @@ Actual cost recorded for every call is $0.00 with `cost_window: "free-tier 2026-
 
 `starlight-evals/studio-c-104.scorecard.v1` in `scorecard.json`. One row per case × model with `usable_artifact`, `fidelity`, `accessibility` (visual cases only), `functionality`, `user_acceptance`, `elapsed_ms`, `repair_count`, `tokens_in`, `tokens_out`, `actual_cost_usd`, `cost_window`, `list_price_estimate_usd`. `scorecard.md` carries the comparison table.
 
-`accepted = usable_artifact=1 AND fidelity>=4 AND functionality=1`. `cost_per_accepted_output_usd = list_price_estimate_usd / accepted count`.
+`accepted = successful artifact (run status ok with a parsed answer) AND a blind-judge verdict for that case × model AND usable_artifact=1 AND fidelity>=4 AND functionality=1`. A failed or missing run records `score_reason: "no_artifact"`, zeroed scores and is never accepted. `cost_per_accepted_output_usd = list_price_estimate_usd / accepted count`.
 
 ## Cases and rights
 
@@ -38,8 +38,9 @@ Six cases, all Frank-owned (gencreator.ai, frankx.ai-vercel-website, Arcanea-Lab
 | `node evals/studio-c-104/run.mjs --only C1,C2,C4,C5,C6` | partially completed inside a 25-minute tool timeout; 12/15 ok, glm C1/C2 failed (400), the last three clef calls were resumed separately |
 | `node evals/studio-c-104/run.mjs --only C4,C5,C6 --model clef` | 3/3 ok (PowerShell wrapper printed exit 1 from a Node DEP0190 stderr warning; the runner reported `done: 3/3 ok`) |
 | `node evals/studio-c-104/extract.mjs` | exit 0, 18 rows normalized |
-| `node evals/studio-c-104/judge.mjs` | exit 0, 8/8 judge calls ok |
+| `node evals/studio-c-104/judge.mjs` | exit 0, 12/12 judge calls ok (two judges per text case, cross-family coverage) |
 | `node evals/studio-c-104/score.mjs` | exit 0, wrote scorecard.json + scorecard.md |
+| `node --test evals/studio-c-104/guards.test.mjs` | exit 0, 6/6 guards pass |
 
 Per-call exit codes are in `runs/2026-11-29/<model>/*.meta.json`; verbatim errors are in `*.attemptN.err.txt`.
 
@@ -55,6 +56,14 @@ Per-call exit codes are in `runs/2026-11-29/<model>/*.meta.json`; verbatim error
 ## Blind judging
 
 Seed **10420261129**. Packets strip authorship, shuffle labels, and each judge is from a different family than every candidate it scores; no model judged its own output. Packet → label mapping is in `blind-judge/key.json`; raw verdicts are in `blind-judge/verdicts/`. C1/C2 packets include the screenshots so the judge can check pixels.
+
+## Review fixes (Codex review of head 5af0d0b)
+
+1. `score.mjs` now gates every inference row on a successful artifact (`run.status === "ok"` with a parsed answer) and on a blind-judge verdict for that case × model. A missing or failed run gets zeroed scores, `score_reason: "no_artifact"`, and is never accepted. Guard: empty `normalized.json` yields 0 accepted and six `no_artifact` rows per inference model.
+2. `extract.mjs` binds each raw body to the latest invocation's `meta.json`. A nonzero exit or missing meta marks the row failed/missing and never parses a leftover raw file. `run.mjs` also deletes the previous raw body when an attempt fails. Guard: a valid body plus `exit_code: 1` normalizes to `failed` with `text: null`.
+3. `run.mjs` validates argv before any job selection, network call or file write. `--help` prints usage and exits 0; unknown flags exit 2 with no side effects. Guard: `--help` exits 0 with an untouched runs dir; `--dry-run` exits 2 and writes nothing.
+
+The stricter gate initially dropped deepseek to 2/6 because only deepseek had judged C4–C7, so its own outputs had no cross-family verdict. Four glm judge packets were added for C4–C7; with full coverage the published numbers are unchanged: glm 2/6, deepseek 4/6, clef 1/6, baseline 6/6. No case flipped to `no_artifact` beyond glm's known C1/C2 multimodal failure.
 
 ## Results
 
@@ -77,6 +86,6 @@ Additional honest limits: C5/C6 payloads have title, body, diffstat and file lis
 
 ## Replay
 
-- Prompt revision: `build-requests.mjs` sha256 `cb7223ae360ef861…`; judge prompt `judge.mjs` sha256 `d4129780551fa8c0…`; scorer `score.mjs` sha256 `cb632f0a2f6b59ab…`; cases `cases.jsonl` sha256 `f4601cb26916172c…`.
+- Prompt revision: `build-requests.mjs` sha256 `cb7223ae360ef861…`; judge prompt `judge.mjs` sha256 `5dadbbc1ec7fc496…`; scorer `score.mjs` sha256 `3013f6a41a786c5b…`; runner `run.mjs` sha256 `86505c9b4d267f3f…`; extractor `extract.mjs` sha256 `c5a3fafebbda20e7…`; guards `guards.test.mjs` sha256 `655563e8c235220e…`; cases `cases.jsonl` sha256 `f4601cb26916172c…`.
 - Model revisions: `@cf/zai-org/glm-5.3`, `@cf/deepseek-ai/deepseek-v4.1-flash-1017`, `@cf/cloudflare/clef-flash`, invoked 2026-11-29 with `cf` 1.0.0-beta.21. Responses carry `created` timestamps in `runs/2026-11-29/`.
 - To replay: rebuild bodies, then `node run.mjs`, `node judge.mjs`, `node score.mjs`. Request bodies are deterministic from the local sources and `%TEMP%/pr{919,624,1157}.json`; re-fetch those with `gh pr view` first.

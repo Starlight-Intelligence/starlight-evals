@@ -4,8 +4,8 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
-const runDir = path.join(here, "runs", "2026-11-29");
-const jobs = JSON.parse(fs.readFileSync(path.join(here, "jobs.json"), "utf8"));
+const runDir = process.env.STUDIO_C104_RUNS || path.join(here, "runs", "2026-11-29");
+const jobs = JSON.parse(fs.readFileSync(process.env.STUDIO_C104_JOBS || path.join(here, "jobs.json"), "utf8"));
 const slug = (m) => m.replace(/[@/.]/g, "-").replace(/^-/, "");
 
 const PRICE = {
@@ -20,7 +20,7 @@ for (const job of jobs) {
   const base = job.case.toLowerCase();
   const rawPath = path.join(dir, `${base}.raw.txt`);
   const metaPath = path.join(dir, `${base}.meta.json`);
-  const meta = fs.existsSync(metaPath) ? JSON.parse(fs.readFileSync(metaPath, "utf8")) : {};
+  const meta = fs.existsSync(metaPath) ? JSON.parse(fs.readFileSync(metaPath, "utf8")) : null;
   const row = {
     case: job.case,
     model: job.model,
@@ -29,12 +29,21 @@ for (const job of jobs) {
     answers: null,
     tokens_in: null,
     tokens_out: null,
-    elapsed_ms: meta.elapsed_ms ?? null,
-    attempts: meta.attempt ?? null,
-    exit_code: meta.exit_code ?? null,
+    elapsed_ms: meta?.elapsed_ms ?? null,
+    attempts: meta?.attempt ?? null,
+    exit_code: meta?.exit_code ?? null,
     error: null,
   };
-  if (fs.existsSync(rawPath)) {
+  // Bind the body to the latest invocation's recorded status. A raw file left
+  // by an earlier success is not evidence for a later failed attempt.
+  const metaOk = meta != null && Number.isInteger(meta.exit_code) && meta.exit_code === 0;
+  if (meta == null) {
+    row.status = "missing_meta";
+  } else if (!metaOk) {
+    row.status = "failed";
+  } else if (!fs.existsSync(rawPath)) {
+    row.status = "missing_raw";
+  } else {
     const raw = fs.readFileSync(rawPath, "utf8");
     try {
       const j = JSON.parse(raw);
@@ -43,26 +52,28 @@ for (const job of jobs) {
         row.tokens_in = j.usage?.prompt_tokens ?? null;
         row.tokens_out = j.usage?.completion_tokens ?? null;
         row.neurons = j.usage?.neurons ?? null;
-        row.status = "ok";
+        row.status = row.text.trim() ? "ok" : "empty_answer";
       } else if (j.answers) {
         row.answers = j.answers;
         row.text = JSON.stringify(j.answers);
         row.tokens_in = j.usage?.input_tokens ?? null;
         row.tokens_out = j.usage?.output_tokens ?? null;
         row.status = "ok";
+      } else {
+        row.status = "unparseable";
+        row.text = raw.slice(0, 500);
       }
     } catch {
       row.status = "unparseable";
       row.text = raw.slice(0, 500);
     }
-  } else {
-    // find last attempt error
+  }
+  if (row.status === "failed" || row.status === "missing_raw") {
+    // attach the last recorded error, if any, for the receipt
     const errs = fs.existsSync(dir) ? fs.readdirSync(dir).filter((f) => f.startsWith(base + ".attempt")) : [];
     if (errs.length) {
       errs.sort();
-      const last = errs[errs.length - 1];
-      row.error = fs.readFileSync(path.join(dir, last), "utf8").slice(-900);
-      row.status = "failed";
+      row.error = fs.readFileSync(path.join(dir, errs[errs.length - 1]), "utf8").slice(-900);
     }
   }
   const p = PRICE[job.model] || { in: 0, out: 0 };

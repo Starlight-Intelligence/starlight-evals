@@ -1,0 +1,28 @@
+{
+  "id": "chatcmpl-4acd7543-6de5-4dde-aea4-1e0cf07b7d45",
+  "object": "chat.completion",
+  "created": 1795971252,
+  "model": "@cf/zai-org/glm-5.3",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "A: fidelity=5 usable=1 note=matches all ground-truth points including the added link, truncated title, generic tags, duplicate tldr, and stale lastUpdated\nB: fidelity=1 usable=0 note=only a bare \"no\" with no supporting changes; omits the mixed nature and all specifics\nC: fidelity=4 usable=1 note=correct but terse; omits tldr duplication and misleading lastUpdated date\nBEST: A",
+        "reasoning": "A matches ground truth well. B gives no detail, wrong-ish (says cosmetic, no). C matches but sparse.",
+        "reasoning_content": "A matches ground truth well. B gives no detail, wrong-ish (says cosmetic, no). C matches but sparse."
+      },
+      "finish_reason": "stop",
+      "logprobs": null
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 643,
+    "completion_tokens": 120,
+    "total_tokens": 763,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "neurons": 129.83636474609375
+  }
+}

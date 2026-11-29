@@ -1,0 +1,28 @@
+{
+  "id": "chatcmpl-b814bc4b-5a9d-4b03-be9f-c1585042e9ca",
+  "object": "chat.completion",
+  "created": 1795971457,
+  "model": "@cf/zai-org/glm-5.3",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "A: fidelity=5 usable=1 note=Correct no-defect with accurate docs-only rationale\nB: fidelity=5 usable=1 note=Correct label, minimal but consistent with ground truth\nC: fidelity=5 usable=1 note=Correct no-defect and none severity, matches ground truth\n\nBEST: TIE",
+        "reasoning": "Score A, B, C.",
+        "reasoning_content": "Score A, B, C."
+      },
+      "finish_reason": "stop",
+      "logprobs": null
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 249,
+    "completion_tokens": 75,
+    "total_tokens": 324,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "neurons": 61.69091033935547
+  }
+}

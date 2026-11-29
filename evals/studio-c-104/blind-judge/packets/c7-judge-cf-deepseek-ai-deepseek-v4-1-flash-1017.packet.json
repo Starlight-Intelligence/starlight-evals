@@ -10,11 +10,11 @@
     },
     {
       "label": "B",
-      "answer": "DEFECT: no\nSEVERITY: none\nLIKELY_FILE: none\nREASON: Corpus label."
+      "answer": "DEFECT: no\nSEVERITY: none\nLIKELY_FILE: none\nREASON: This is a docs-only change appending guidance to AGENTS.md and Copilot instructions with no runtime code, so it cannot introduce a defect or regression."
     },
     {
       "label": "C",
-      "answer": "DEFECT: no\nSEVERITY: none\nLIKELY_FILE: none\nREASON: This is a docs-only change appending guidance to AGENTS.md and Copilot instructions with no runtime code, so it cannot introduce a defect or regression."
+      "answer": "DEFECT: no\nSEVERITY: none\nLIKELY_FILE: none\nREASON: Corpus label."
     }
   ]
 }

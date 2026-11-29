@@ -3,6 +3,6 @@
   "judge": "@cf/deepseek-ai/deepseek-v4.1-flash-1017",
   "attempt": 1,
   "exit_code": 0,
-  "elapsed_ms": 2071,
-  "ran_at": "2026-11-29T16:03:36.125Z"
+  "elapsed_ms": 1749,
+  "ran_at": "2026-11-29T16:53:39.078Z"
 }

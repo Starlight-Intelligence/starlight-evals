@@ -6,7 +6,7 @@
   "candidates": [
     {
       "label": "A",
-      "answer": "DEFECT: no\nSEVERITY: none\nLIKELY_FILE: none\nREASON: This is a small packaging/registry-metadata change (package.json, server.json, publish script, tests) with no runtime code changes and no evidence of a defect or regression."
+      "answer": "DEFECT: yes\nSEVERITY: P1\nLIKELY_FILE: scripts/npm-publish-mcp.sh\nREASON: Corpus label and revert record."
     },
     {
       "label": "B",
@@ -14,7 +14,7 @@
     },
     {
       "label": "C",
-      "answer": "DEFECT: yes\nSEVERITY: P1\nLIKELY_FILE: scripts/npm-publish-mcp.sh\nREASON: Corpus label and revert record."
+      "answer": "DEFECT: no\nSEVERITY: none\nLIKELY_FILE: none\nREASON: This is a small packaging/registry-metadata change (package.json, server.json, publish script, tests) with no runtime code changes and no evidence of a defect or regression."
     }
   ]
 }

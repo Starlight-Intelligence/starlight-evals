@@ -6,11 +6,11 @@
   "candidates": [
     {
       "label": "A",
-      "answer": "DEFECT: The old tablet navigation overlaps its wordmark.\nFIXED: yes\nSEVERITY: P1\nEVIDENCE: Recorded release note for the 768px screenshot."
+      "answer": "defect_present: no (p_yes=0.1418)\nfixed_by_after: no (p_yes=0.2896)"
     },
     {
       "label": "B",
-      "answer": "defect_present: no (p_yes=0.1418)\nfixed_by_after: no (p_yes=0.2896)"
+      "answer": "DEFECT: The old tablet navigation overlaps its wordmark.\nFIXED: yes\nSEVERITY: P1\nEVIDENCE: Recorded release note for the 768px screenshot."
     }
   ]
 }

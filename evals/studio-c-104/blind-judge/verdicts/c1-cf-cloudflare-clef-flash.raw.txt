@@ -3,16 +3,16 @@
   "answers": {
     "best": {
       "type": "choice",
-      "choice": "B",
+      "choice": "A",
       "probabilities": {
-        "A": 0.0916,
-        "B": 0.9084
+        "A": 0.8519,
+        "B": 0.1481
       },
-      "confidence": 0.6671
+      "confidence": 0.4954
     },
     "fidelity_A": {
       "type": "score",
-      "score": 2.6438,
+      "score": 3.9865,
       "legend": {
         "0": "0: contradicted by ground truth or unusable",
         "1": "1: mostly wrong",
@@ -22,18 +22,18 @@
         "5": "5: fully correct"
       },
       "probabilities": {
-        "0": 0.0976,
-        "1": 0.1541,
-        "2": 0.1906,
-        "3": 0.2345,
-        "4": 0.211,
-        "5": 0.1122
+        "0": 0.0324,
+        "1": 0.051,
+        "2": 0.062,
+        "3": 0.1137,
+        "4": 0.234,
+        "5": 0.5069
       },
-      "confidence": 0.018
+      "confidence": 0.1985
     },
     "fidelity_B": {
       "type": "score",
-      "score": 4.1271,
+      "score": 2.5759,
       "legend": {
         "0": "0: contradicted by ground truth or unusable",
         "1": "1: mostly wrong",
@@ -43,14 +43,14 @@
         "5": "5: fully correct"
       },
       "probabilities": {
-        "0": 0.0363,
-        "1": 0.0425,
-        "2": 0.0517,
-        "3": 0.0931,
-        "4": 0.18,
-        "5": 0.5964
+        "0": 0.1494,
+        "1": 0.1445,
+        "2": 0.1188,
+        "3": 0.2722,
+        "4": 0.1983,
+        "5": 0.1168
       },
-      "confidence": 0.283
+      "confidence": 0.0212
     }
   },
   "usage": {

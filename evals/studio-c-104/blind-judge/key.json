@@ -8,11 +8,11 @@
       "mapping": [
         {
           "label": "A",
-          "maker": "deterministic-baseline"
+          "maker": "@cf/deepseek-ai/deepseek-v4.1-flash-1017"
         },
         {
           "label": "B",
-          "maker": "@cf/deepseek-ai/deepseek-v4.1-flash-1017"
+          "maker": "deterministic-baseline"
         }
       ]
     },
@@ -23,11 +23,11 @@
       "mapping": [
         {
           "label": "A",
-          "maker": "deterministic-baseline"
+          "maker": "@cf/cloudflare/clef-flash"
         },
         {
           "label": "B",
-          "maker": "@cf/cloudflare/clef-flash"
+          "maker": "deterministic-baseline"
         }
       ]
     },
@@ -38,11 +38,11 @@
       "mapping": [
         {
           "label": "A",
-          "maker": "deterministic-baseline"
+          "maker": "@cf/deepseek-ai/deepseek-v4.1-flash-1017"
         },
         {
           "label": "B",
-          "maker": "@cf/deepseek-ai/deepseek-v4.1-flash-1017"
+          "maker": "deterministic-baseline"
         }
       ]
     },
@@ -68,15 +68,34 @@
       "mapping": [
         {
           "label": "A",
-          "maker": "@cf/cloudflare/clef-flash"
+          "maker": "@cf/zai-org/glm-5.3"
         },
         {
           "label": "B",
-          "maker": "deterministic-baseline"
+          "maker": "@cf/cloudflare/clef-flash"
         },
         {
           "label": "C",
-          "maker": "@cf/zai-org/glm-5.3"
+          "maker": "deterministic-baseline"
+        }
+      ]
+    },
+    {
+      "case": "C4",
+      "judge": "@cf/zai-org/glm-5.3",
+      "packet": "packets/c4-judge-cf-zai-org-glm-5-3.packet.json",
+      "mapping": [
+        {
+          "label": "A",
+          "maker": "@cf/deepseek-ai/deepseek-v4.1-flash-1017"
+        },
+        {
+          "label": "B",
+          "maker": "@cf/cloudflare/clef-flash"
+        },
+        {
+          "label": "C",
+          "maker": "deterministic-baseline"
         }
       ]
     },
@@ -87,7 +106,7 @@
       "mapping": [
         {
           "label": "A",
-          "maker": "deterministic-baseline"
+          "maker": "@cf/cloudflare/clef-flash"
         },
         {
           "label": "B",
@@ -95,7 +114,26 @@
         },
         {
           "label": "C",
+          "maker": "deterministic-baseline"
+        }
+      ]
+    },
+    {
+      "case": "C5",
+      "judge": "@cf/zai-org/glm-5.3",
+      "packet": "packets/c5-judge-cf-zai-org-glm-5-3.packet.json",
+      "mapping": [
+        {
+          "label": "A",
           "maker": "@cf/cloudflare/clef-flash"
+        },
+        {
+          "label": "B",
+          "maker": "deterministic-baseline"
+        },
+        {
+          "label": "C",
+          "maker": "@cf/deepseek-ai/deepseek-v4.1-flash-1017"
         }
       ]
     },
@@ -106,7 +144,7 @@
       "mapping": [
         {
           "label": "A",
-          "maker": "@cf/zai-org/glm-5.3"
+          "maker": "deterministic-baseline"
         },
         {
           "label": "B",
@@ -114,7 +152,26 @@
         },
         {
           "label": "C",
+          "maker": "@cf/zai-org/glm-5.3"
+        }
+      ]
+    },
+    {
+      "case": "C6",
+      "judge": "@cf/zai-org/glm-5.3",
+      "packet": "packets/c6-judge-cf-zai-org-glm-5-3.packet.json",
+      "mapping": [
+        {
+          "label": "A",
+          "maker": "@cf/deepseek-ai/deepseek-v4.1-flash-1017"
+        },
+        {
+          "label": "B",
           "maker": "deterministic-baseline"
+        },
+        {
+          "label": "C",
+          "maker": "@cf/cloudflare/clef-flash"
         }
       ]
     },
@@ -129,11 +186,30 @@
         },
         {
           "label": "B",
+          "maker": "@cf/zai-org/glm-5.3"
+        },
+        {
+          "label": "C",
+          "maker": "deterministic-baseline"
+        }
+      ]
+    },
+    {
+      "case": "C7",
+      "judge": "@cf/zai-org/glm-5.3",
+      "packet": "packets/c7-judge-cf-zai-org-glm-5-3.packet.json",
+      "mapping": [
+        {
+          "label": "A",
+          "maker": "@cf/deepseek-ai/deepseek-v4.1-flash-1017"
+        },
+        {
+          "label": "B",
           "maker": "deterministic-baseline"
         },
         {
           "label": "C",
-          "maker": "@cf/zai-org/glm-5.3"
+          "maker": "@cf/cloudflare/clef-flash"
         }
       ]
     }

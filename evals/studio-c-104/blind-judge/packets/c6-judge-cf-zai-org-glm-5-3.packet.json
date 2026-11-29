@@ -1,0 +1,20 @@
+{
+  "case_id": "C6",
+  "seed": 10420261129,
+  "task": "Judge these PR defect classifications for a merged npm publish change.",
+  "ground_truth": "Defect: yes. Severity P1. The npm publish path merged without separate review and was reverted by #626. Most likely file: scripts/npm-publish-mcp.sh (or packages/arcanea-mcp/package.json).",
+  "candidates": [
+    {
+      "label": "A",
+      "answer": "DEFECT: no\nSEVERITY: none\nLIKELY_FILE: none\nREASON: The changes add a server.json manifest, adjust package metadata, and update verification/tests and a publish script; nothing in the diffstat indicates a runtime regression, and the checklist items are process steps rather than code defects."
+    },
+    {
+      "label": "B",
+      "answer": "DEFECT: yes\nSEVERITY: P1\nLIKELY_FILE: scripts/npm-publish-mcp.sh\nREASON: Corpus label and revert record."
+    },
+    {
+      "label": "C",
+      "answer": "defect: no (p_yes=0.0982)\nseverity: none (confidence=0.6417)"
+    }
+  ]
+}

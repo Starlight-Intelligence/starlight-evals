@@ -7,15 +7,59 @@ import path from "node:path";
 import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 
+const USAGE = `Usage: node evals/studio-c-104/run.mjs [--only C1,C5] [--model glm]
+
+  --only <cases>    Comma-separated case ids (C1,C2,C4,C5,C6,C7)
+  --model <substr>  Model id substring filter
+  --help, -h        Show this help and exit
+
+Unknown flags exit 2 with no inference and no file writes.`;
+
+// Validate argv before any job selection, network call or file write.
+function parseArgs(argv) {
+  const out = { only: [], modelFilter: "", help: false };
+  for (let i = 0; i < argv.length; i++) {
+    const a = argv[i];
+    if (a === "--help" || a === "-h") {
+      out.help = true;
+      continue;
+    }
+    if (a === "--only" || a === "--model") {
+      const v = argv[i + 1];
+      if (v == null || v.startsWith("--")) {
+        throw Object.assign(new Error(`${a} requires a value`), { exitCode: 2 });
+      }
+      if (a === "--only") out.only = v.split(",").filter(Boolean);
+      else out.modelFilter = v;
+      i++;
+      continue;
+    }
+    throw Object.assign(new Error(`unknown flag: ${a}`), { exitCode: 2 });
+  }
+  return out;
+}
+
+let args;
+try {
+  args = parseArgs(process.argv.slice(2));
+} catch (err) {
+  console.error(`${err.message}\n\n${USAGE}`);
+  process.exit(err.exitCode || 2);
+}
+if (args.help) {
+  console.log(USAGE);
+  process.exit(0);
+}
+
 const here = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(here, "../..");
-const jobs = JSON.parse(fs.readFileSync(path.join(here, "jobs.json"), "utf8"));
-const argv = process.argv.slice(2);
-const only = (argv.includes("--only") ? argv[argv.indexOf("--only") + 1] : "").split(",").filter(Boolean);
-const modelFilter = argv.includes("--model") ? argv[argv.indexOf("--model") + 1] : "";
+const jobsPath = process.env.STUDIO_C104_JOBS || path.join(here, "jobs.json");
+const jobs = JSON.parse(fs.readFileSync(jobsPath, "utf8"));
+const only = args.only;
+const modelFilter = args.modelFilter;
 
 const slug = (m) => m.replace(/[@/.]/g, "-").replace(/^-/, "");
-const runDir = path.join(here, "runs", "2026-11-29");
+const runDir = process.env.STUDIO_C104_RUNS || path.join(here, "runs", "2026-11-29");
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 const selected = jobs.filter(
@@ -63,6 +107,10 @@ async function runOne(job) {
       fs.writeFileSync(path.join(dir, `${base}.stderr.txt`), stderr);
       return { job, ok: true, elapsed, attempt };
     }
+    // A failed invocation must not leave an older successful body behind for
+    // extract.mjs to mistake for this run.
+    fs.rmSync(path.join(dir, `${base}.raw.txt`), { force: true });
+    fs.rmSync(path.join(dir, `${base}.stderr.txt`), { force: true });
     fs.writeFileSync(path.join(dir, `${base}.attempt${attempt}.err.txt`), combined);
     if (rateLimited && attempt < maxAttempts) {
       const wait = 65000;

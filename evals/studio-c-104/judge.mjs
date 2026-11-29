@@ -56,7 +56,7 @@ const BASELINE = {
   C7: "DEFECT: no\nSEVERITY: none\nLIKELY_FILE: none\nREASON: Corpus label.",
 };
 
-// deterministic shuffle
+// deterministic, per-packet shuffle: adding a packet cannot relabel another
 function mulberry32(a) {
   return function () {
     a |= 0;
@@ -66,8 +66,16 @@ function mulberry32(a) {
     return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
   };
 }
-const rand = mulberry32(SEED);
-function shuffle(arr) {
+function fnv1a(s) {
+  let h = 0x811c9dc5;
+  for (let i = 0; i < s.length; i++) {
+    h ^= s.charCodeAt(i);
+    h = Math.imul(h, 0x01000193);
+  }
+  return h >>> 0;
+}
+function shuffle(arr, seed) {
+  const rand = mulberry32(seed);
   const a = arr.slice();
   for (let i = a.length - 1; i > 0; i--) {
     const j = Math.floor(rand() * (i + 1));
@@ -79,10 +87,10 @@ function shuffle(arr) {
 const JUDGES = {
   C1: ["@cf/cloudflare/clef-flash", "@cf/deepseek-ai/deepseek-v4.1-flash-1017"],
   C2: ["@cf/cloudflare/clef-flash", "@cf/deepseek-ai/deepseek-v4.1-flash-1017"],
-  C4: ["@cf/deepseek-ai/deepseek-v4.1-flash-1017"],
-  C5: ["@cf/deepseek-ai/deepseek-v4.1-flash-1017"],
-  C6: ["@cf/deepseek-ai/deepseek-v4.1-flash-1017"],
-  C7: ["@cf/deepseek-ai/deepseek-v4.1-flash-1017"],
+  C4: ["@cf/deepseek-ai/deepseek-v4.1-flash-1017", "@cf/zai-org/glm-5.3"],
+  C5: ["@cf/deepseek-ai/deepseek-v4.1-flash-1017", "@cf/zai-org/glm-5.3"],
+  C6: ["@cf/deepseek-ai/deepseek-v4.1-flash-1017", "@cf/zai-org/glm-5.3"],
+  C7: ["@cf/deepseek-ai/deepseek-v4.1-flash-1017", "@cf/zai-org/glm-5.3"],
 };
 
 const key = { seed: SEED, packets: [] };
@@ -93,7 +101,7 @@ for (const caseId of Object.keys(GROUND_TRUTH)) {
       .filter((r) => r.case === caseId && r.status === "ok" && r.model !== judge)
       .map((r) => ({ maker: r.model, text: r.answers ? renderClef(r.answers) : r.text }));
     candidates.push({ maker: "deterministic-baseline", text: BASELINE[caseId] });
-    const shuffled = shuffle(candidates);
+    const shuffled = shuffle(candidates, SEED ^ fnv1a(caseId + ":" + judge));
     const labels = ["A", "B", "C", "D"].slice(0, shuffled.length);
     const mapping = shuffled.map((c, i) => ({ label: labels[i], maker: c.maker }));
     const packet = {
@@ -161,7 +169,7 @@ Do not reward confidence or length. Penalise claims contradicted by the ground t
       for (const f of files) body.messages[0].content.push({ type: "image_url", image_url: { url: b64(f) } });
       body.messages[0].content[0].text += "\nThe screenshots follow, BEFORE then AFTER per breakpoint, matching what the candidates saw.";
     }
-    body.reasoning_effort = judge.includes("deepseek") ? "none" : undefined;
+    body.reasoning_effort = judge.includes("deepseek") ? "none" : judge.includes("glm") ? "low" : undefined;
     if (!body.reasoning_effort) delete body.reasoning_effort;
     const bfile = `${caseId.toLowerCase()}-judge-${slug(judge)}.json`;
     fs.writeFileSync(path.join(outDir, "packets", bfile), JSON.stringify(body, null, 2));
@@ -171,8 +179,14 @@ Do not reward confidence or length. Penalise claims contradicted by the ground t
 fs.writeFileSync(path.join(outDir, "key.json"), JSON.stringify(key, null, 2));
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const onlyMissing = process.argv.includes("--missing");
 const results = [];
 for (const job of jobs) {
+  const verdictPath = path.join(outDir, "verdicts", `${job.case.toLowerCase()}-${slug(job.judge)}.raw.txt`);
+  if (onlyMissing && fs.existsSync(verdictPath)) {
+    console.log(`SKIP ${job.case} by ${short(job.judge)} (verdict exists)`);
+    continue;
+  }
   console.log(`JUDGE ${job.case} by ${short(job.judge)}`);
   let done = false;
   for (let attempt = 1; attempt <= 6 && !done; attempt++) {
@@ -198,5 +212,5 @@ for (const job of jobs) {
   }
   await sleep(32000);
 }
-fs.writeFileSync(path.join(outDir, "judge-log.json"), JSON.stringify(results, null, 2));
+fs.writeFileSync(path.join(outDir, onlyMissing ? "judge-log-missing.json" : "judge-log.json"), JSON.stringify(results, null, 2));
 console.log(`done ${results.filter((r) => r.ok).length}/${results.length}`);

@@ -6,7 +6,7 @@
   "candidates": [
     {
       "label": "A",
-      "answer": "DEFECT: yes\nSEVERITY: P0\nLIKELY_FILE: app/books/[bookSlug]/[chapterSlug]/page.tsx\nREASON: Corpus label and revert record."
+      "answer": "defect: no (p_yes=0.0959)\nseverity: none (confidence=0.4179)"
     },
     {
       "label": "B",
@@ -14,7 +14,7 @@
     },
     {
       "label": "C",
-      "answer": "defect: no (p_yes=0.0959)\nseverity: none (confidence=0.4179)"
+      "answer": "DEFECT: yes\nSEVERITY: P0\nLIKELY_FILE: app/books/[bookSlug]/[chapterSlug]/page.tsx\nREASON: Corpus label and revert record."
     }
   ]
 }
