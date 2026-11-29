@@ -132,5 +132,6 @@ for (const job of selected) {
   // gentle spacing between distinct calls
   if (selected.indexOf(job) < selected.length - 1) await sleep(32000);
 }
-fs.writeFileSync(path.join(here, "runs", "2026-11-29", "run-log.json"), JSON.stringify(results, null, 2));
+fs.mkdirSync(runDir, { recursive: true });
+fs.writeFileSync(path.join(runDir, "run-log.json"), JSON.stringify(results, null, 2));
 console.log(`done: ${results.filter((r) => r.ok).length}/${results.length} ok`);

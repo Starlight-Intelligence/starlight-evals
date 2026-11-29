@@ -257,3 +257,51 @@ test("judge --help exits 0 and unknown flags exit 2 with no writes", () => {
   assert.deepEqual(readdirSync(blind), []);
   rmSync(blind, { recursive: true, force: true });
 });
+
+test("a stale verdict grants no coverage and scores as stale_verdict", () => {
+  const runs = temp();
+  const blind = temp();
+  const out = temp();
+  mkdirSync(join(blind, "packets"), { recursive: true });
+  mkdirSync(join(blind, "verdicts"), { recursive: true });
+  const model = "@cf/zai-org/glm-5.3";
+  const judge = "@cf/deepseek-ai/deepseek-v4.1-flash-1017";
+  const mapping = [{ label: "A", maker: model }, { label: "B", maker: "deterministic-baseline" }];
+  writeFileSync(join(blind, "key.json"), JSON.stringify({ seed: 1, packets: [{ case: "C7", judge, packet: "packets/c7-judge-x.packet.json", mapping }] }));
+  writeFileSync(join(blind, "packets", "c7-judge-x.packet.json"), JSON.stringify({ case_id: "C7" }));
+  writeFileSync(join(blind, "packets", "c7-judge-x.json"), JSON.stringify({ messages: [{ role: "user", content: "current" }] }));
+  writeFileSync(join(blind, "verdicts", "c7-cf-deepseek-ai-deepseek-v4-1-flash-1017.raw.txt"), "A: fidelity=5 usable=1\nB: fidelity=1 usable=0\nBEST: A");
+  writeFileSync(join(blind, "verdicts", "c7-cf-deepseek-ai-deepseek-v4-1-flash-1017.fingerprint.json"), JSON.stringify({ fingerprint: "stale-hash" }));
+  writeFileSync(join(runs, "normalized.json"), JSON.stringify([{ case: "C7", model, status: "ok", text: "DEFECT: no", tokens_in: 10, tokens_out: 1, elapsed_ms: 1, attempts: 1, list_price_estimate_usd: 0 }]));
+
+  const r = spawnSync(NODE, [join(HERE, "score.mjs")], {
+    encoding: "utf8",
+    env: { ...process.env, STUDIO_C104_RUNS: runs, STUDIO_C104_BLIND: blind, STUDIO_C104_OUT: out },
+  });
+  assert.equal(r.status, 0, r.stderr);
+  const card = JSON.parse(readFileSync(join(out, "scorecard.json"), "utf8"));
+  const row = card.cases.find((c) => c.case === "C7" && c.model === model);
+  assert.equal(row.score_reason, "stale_verdict");
+  assert.equal(row.accepted, 0);
+  assert.equal(row.usable_artifact, 0);
+  assert.deepEqual(card.blind_judging.cases, []);
+  rmSync(runs, { recursive: true, force: true });
+  rmSync(blind, { recursive: true, force: true });
+  rmSync(out, { recursive: true, force: true });
+});
+
+test("run.mjs writes its log under STUDIO_C104_RUNS and leaves the committed log untouched", () => {
+  const runs = temp();
+  const jobs = join(runs, "jobs.json");
+  writeFileSync(jobs, "[]");
+  const committed = join(HERE, "runs", "2026-11-29", "run-log.json");
+  const before = readFileSync(committed, "utf8");
+  const r = spawnSync(NODE, [join(HERE, "run.mjs")], {
+    encoding: "utf8",
+    env: { ...process.env, STUDIO_C104_RUNS: runs, STUDIO_C104_JOBS: jobs },
+  });
+  assert.equal(r.status, 0, r.stderr);
+  assert.equal(readFileSync(join(runs, "run-log.json"), "utf8").trim(), "[]");
+  assert.equal(readFileSync(committed, "utf8"), before);
+  rmSync(runs, { recursive: true, force: true });
+});

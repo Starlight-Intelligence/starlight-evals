@@ -4,7 +4,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { loadVerdicts } from "./verdicts.mjs";
+import { loadVerdictEvidence } from "./verdicts.mjs";
 import { summarizeVerdicts, assertNormalizedFresh, judgeDir } from "./lib.mjs";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
@@ -23,14 +23,18 @@ const rows = JSON.parse(fs.readFileSync(path.join(runDir, "normalized.json"), "u
 // never silently accepted.
 const slugOf = (m) => m.replace(/[@/.]/g, "-").replace(/^-/, "");
 const jDir = judgeDir(here);
-const judgeCoverage = new Map(); // case -> Set(maker)
+const judgeCoverage = new Map(); // case -> Set(maker) with a fingerprint-valid verdict
+const staleJudges = new Map(); // case -> Set(maker) whose cached verdict is stale
+let blindEvidence = { rows: [], stale: [] };
 try {
-  const key = JSON.parse(fs.readFileSync(path.join(jDir, "key.json"), "utf8"));
-  for (const p of key.packets) {
-    const verdict = path.join(jDir, "verdicts", `${p.case.toLowerCase()}-${slugOf(p.judge)}.raw.txt`);
-    if (!fs.existsSync(verdict)) continue;
-    if (!judgeCoverage.has(p.case)) judgeCoverage.set(p.case, new Set());
-    for (const m of p.mapping) judgeCoverage.get(p.case).add(m.maker);
+  blindEvidence = loadVerdictEvidence(jDir);
+  for (const r of blindEvidence.rows) {
+    if (!judgeCoverage.has(r.case)) judgeCoverage.set(r.case, new Set());
+    for (const m of r.mapping) judgeCoverage.get(r.case).add(m.maker);
+  }
+  for (const s of blindEvidence.stale) {
+    if (!staleJudges.has(s.case)) staleJudges.set(s.case, new Set());
+    for (const m of s.makers) staleJudges.get(s.case).add(m);
   }
 } catch {
   // no judge key: every inference row will be marked no_verdict
@@ -99,6 +103,7 @@ for (const caseId of CASES) {
     const recorded = SCORES[caseId][m.id];
     const artifactOk = Boolean(run && run.status === "ok" && ((run.text && run.text.trim()) || run.answers));
     const verdictOk = Boolean(judgeCoverage.get(caseId)?.has(m.id));
+    const isStale = Boolean(staleJudges.get(caseId)?.has(m.id));
     const scored = artifactOk && verdictOk;
     const s = scored
       ? recorded
@@ -112,7 +117,9 @@ for (const caseId of CASES) {
             ? recorded.note?.startsWith("no artifact")
               ? recorded.note
               : `no_artifact: ${run?.status ?? "missing"} — recorded scores withheld`
-            : "no_verdict: blind-judge verdict missing — recorded scores withheld",
+            : isStale
+              ? "stale_verdict: cached verdict fingerprint does not match the current request — judgment evidence withheld"
+              : "no_verdict: blind-judge verdict missing — recorded scores withheld",
         };
     caseRows.push({
       case: caseId,
@@ -134,7 +141,7 @@ for (const caseId of CASES) {
       list_price_estimate_usd: run?.list_price_estimate_usd ?? 0,
       note: s.note,
       run_status: run?.status ?? "missing",
-      score_reason: !artifactOk ? "no_artifact" : !verdictOk ? "no_verdict" : "ok",
+      score_reason: !artifactOk ? "no_artifact" : !verdictOk ? (isStale ? "stale_verdict" : "no_verdict") : "ok",
       no_artifact_cause: !artifactOk ? (NO_ARTIFACT_CAUSE[caseId]?.[m.id] ?? run?.status ?? "missing") : null,
     });
   }
@@ -182,12 +189,7 @@ const modelSummary = [...MODELS.map((m) => m.id), "deterministic-baseline"].map(
   };
 });
 
-let blindCases = [];
-try {
-  blindCases = summarizeVerdicts(loadVerdicts(jDir));
-} catch {
-  // no key/verdicts in the selected directory: record empty rather than crash
-}
+const blindCases = summarizeVerdicts(blindEvidence.rows);
 const scorecard = {
   schema: "starlight-evals/studio-c-104.scorecard.v1",
   run_date: "2026-11-29",

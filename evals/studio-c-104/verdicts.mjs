@@ -3,7 +3,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { judgeDir } from "./lib.mjs";
+import { judgeDir, requestFingerprint } from "./lib.mjs";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const slug = (m) => m.replace(/[@/.]/g, "-").replace(/^-/, "");
@@ -29,12 +29,31 @@ export function parseVerdict(raw) {
   return out;
 }
 
-export function loadVerdicts(dir = judgeDir(here)) {
+// A verdict is only evidence if its stored fingerprint matches the request
+// body and mapping currently on disk. Mismatches are returned as `stale`.
+export function loadVerdictEvidence(dir = judgeDir(here)) {
   const key = JSON.parse(fs.readFileSync(path.join(dir, "key.json"), "utf8"));
   const rows = [];
+  const stale = [];
   for (const p of key.packets) {
     const f = path.join(dir, "verdicts", `${p.case.toLowerCase()}-${slug(p.judge)}.raw.txt`);
     if (!fs.existsSync(f)) continue;
+    const makers = p.mapping.map((m) => m.maker);
+    const base = p.packet.replace(/^packets\//, "").replace(/\.packet\.json$/, "");
+    const bodyPath = path.join(dir, "packets", `${base}.json`);
+    const fpPath = path.join(dir, "verdicts", `${p.case.toLowerCase()}-${slug(p.judge)}.fingerprint.json`);
+    let fresh = false;
+    try {
+      const body = JSON.parse(fs.readFileSync(bodyPath, "utf8"));
+      const stored = JSON.parse(fs.readFileSync(fpPath, "utf8"));
+      fresh = stored.fingerprint === requestFingerprint(body, p.mapping);
+    } catch {
+      fresh = false;
+    }
+    if (!fresh) {
+      stale.push({ case: p.case, judge: p.judge, makers });
+      continue;
+    }
     const parsed = parseVerdict(fs.readFileSync(f, "utf8"));
     const fidelity = {};
     for (const [label, maker] of p.mapping.map((m) => [m.label, m.maker])) {
@@ -43,7 +62,11 @@ export function loadVerdicts(dir = judgeDir(here)) {
     const bestMaker = p.mapping.find((m) => m.label === parsed.best)?.maker ?? (parsed.best === "TIE" ? "TIE" : null);
     rows.push({ case: p.case, judge: p.judge, best_label: parsed.best, best_maker: bestMaker, fidelity, mapping: p.mapping });
   }
-  return rows;
+  return { rows, stale };
+}
+
+export function loadVerdicts(dir = judgeDir(here)) {
+  return loadVerdictEvidence(dir).rows;
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(fileURLToPath(import.meta.url))) {
