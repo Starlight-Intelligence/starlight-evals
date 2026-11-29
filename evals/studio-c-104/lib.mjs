@@ -1,6 +1,7 @@
 // Shared, testable helpers for studio-c-104.
 import { createHash } from "node:crypto";
 import fs from "node:fs";
+import path from "node:path";
 
 export const sha256 = (s) => createHash("sha256").update(s).digest("hex");
 
@@ -22,6 +23,30 @@ export function shouldReuseVerdict(verdictPath, fingerprintPath, fingerprint) {
 
 export function writeFingerprint(fingerprintPath, fingerprint, extra = {}) {
   fs.writeFileSync(fingerprintPath, JSON.stringify({ fingerprint, ...extra }, null, 2));
+}
+
+// Replay must normalize before judging or scoring. Refuse stale artifacts
+// rather than silently judging the previous run's answers and token counts.
+export function assertNormalizedFresh(runDir) {
+  const normalized = path.join(runDir, "normalized.json");
+  if (!fs.existsSync(normalized)) {
+    throw new Error(`normalized.json is missing in ${runDir}; run "node evals/studio-c-104/extract.mjs" first`);
+  }
+  const nTime = fs.statSync(normalized).mtimeMs;
+  const newer = [];
+  const walk = (dir) => {
+    for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+      const p = path.join(dir, entry.name);
+      if (entry.isDirectory()) walk(p);
+      else if (/\.(raw\.txt|meta\.json)$/.test(entry.name) && fs.statSync(p).mtimeMs > nTime) newer.push(p);
+    }
+  };
+  walk(runDir);
+  if (newer.length) {
+    throw new Error(
+      `normalized.json is stale: ${newer.length} raw/meta file(s) are newer (e.g. ${path.relative(runDir, newer[0])}); run "node evals/studio-c-104/extract.mjs" first`,
+    );
+  }
 }
 
 // A successful invocation is never a rate-limit error, even if the body

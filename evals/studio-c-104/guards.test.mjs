@@ -6,7 +6,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
-import { mkdtempSync, mkdirSync, writeFileSync, readdirSync, readFileSync, rmSync } from "node:fs";
+import { mkdtempSync, mkdirSync, writeFileSync, readdirSync, readFileSync, rmSync, utimesSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -163,4 +163,50 @@ test("judge --build-only writes packets but never a verdict fingerprint", () => 
   assert.ok(verdicts.every((f) => !f.endsWith(".fingerprint.json")), "packet build must not bind a verdict");
   assert.ok(readdirSync(join(blind, "packets")).length > 0);
   rmSync(blind, { recursive: true, force: true });
+});
+
+test("judge --build-only reads and writes packet bodies under the selected output dir", () => {
+  const blind = temp();
+  const r = spawnSync(NODE, [join(HERE, "judge.mjs"), "--build-only"], {
+    encoding: "utf8",
+    env: { ...process.env, STUDIO_C104_BLIND: blind },
+  });
+  assert.equal(r.status, 0, r.stderr);
+  const out = JSON.parse(r.stdout.trim());
+  assert.ok(out.bodyPathExample.startsWith(blind), `body path must be under ${blind}, got ${out.bodyPathExample}`);
+  assert.ok(readdirSync(join(blind, "packets")).some((f) => f.endsWith(".json")));
+  rmSync(blind, { recursive: true, force: true });
+});
+
+test("judge and score refuse stale normalized artifacts", () => {
+  const runs = temp();
+  const blind = temp();
+  const out = temp();
+  const normalized = join(runs, "normalized.json");
+  writeFileSync(normalized, "[]");
+  const old = new Date(Date.now() - 60000);
+  utimesSync(normalized, old, old);
+  const modelDir = join(runs, "cf-test-model");
+  mkdirSync(modelDir, { recursive: true });
+  writeFileSync(join(modelDir, "c1.raw.txt"), "{}");
+  writeFileSync(join(modelDir, "c1.meta.json"), "{}");
+
+  const j = spawnSync(NODE, [join(HERE, "judge.mjs"), "--build-only"], {
+    encoding: "utf8",
+    env: { ...process.env, STUDIO_C104_RUNS: runs, STUDIO_C104_BLIND: blind },
+  });
+  assert.equal(j.status, 1);
+  assert.match(j.stderr, /normalized\.json is stale/);
+  assert.match(j.stderr, /extract\.mjs/);
+
+  const s = spawnSync(NODE, [join(HERE, "score.mjs")], {
+    encoding: "utf8",
+    env: { ...process.env, STUDIO_C104_RUNS: runs, STUDIO_C104_OUT: out },
+  });
+  assert.equal(s.status, 1);
+  assert.match(s.stderr, /normalized\.json is stale/);
+
+  rmSync(runs, { recursive: true, force: true });
+  rmSync(blind, { recursive: true, force: true });
+  rmSync(out, { recursive: true, force: true });
 });

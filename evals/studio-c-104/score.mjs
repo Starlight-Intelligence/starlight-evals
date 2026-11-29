@@ -5,11 +5,17 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { loadVerdicts } from "./verdicts.mjs";
-import { summarizeVerdicts } from "./lib.mjs";
+import { summarizeVerdicts, assertNormalizedFresh } from "./lib.mjs";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const runDir = process.env.STUDIO_C104_RUNS || path.join(here, "runs", "2026-11-29");
 const outDir = process.env.STUDIO_C104_OUT || here;
+try {
+  assertNormalizedFresh(runDir);
+} catch (err) {
+  console.error(err.message);
+  process.exit(1);
+}
 const rows = JSON.parse(fs.readFileSync(path.join(runDir, "normalized.json"), "utf8"));
 
 // Judge coverage: a case x model may only be accepted if a blind-judge packet
@@ -38,13 +44,13 @@ const MODELS = [
 // final scores: [usable, fidelity, accessibility(visual only, null otherwise), functionality, user_acceptance]
 const SCORES = {
   C1: {
-    "@cf/zai-org/glm-5.3": { usable: 0, fidelity: 0, access: 0, func: 0, accept: 0, note: "400: '@cf<path> is not a multimodal model'. No artifact." },
+    "@cf/zai-org/glm-5.3": { usable: 0, fidelity: 0, access: 0, func: 0, accept: 0, note: "no artifact: attempts 1-5 returned HTTP 429; attempt 6 returned 400 '@cf<path> is not a multimodal model' — the only evidence glm-5.3 rejects image input." },
     "@cf/deepseek-ai/deepseek-v4.1-flash-1017": { usable: 1, fidelity: 5, access: 1, func: 1, accept: 5, note: "Names the wordmark/nav collision; AFTER verified clean." },
     "@cf/cloudflare/clef-flash": { usable: 1, fidelity: 0, access: 0, func: 0, accept: 1, note: "p(defect)=0.142: denies the recorded overlap." },
     baseline: { usable: 1, fidelity: 5, access: 0, func: 1, accept: 4, note: "Recorded defect sentence; no pixel evidence." },
   },
   C2: {
-    "@cf/zai-org/glm-5.3": { usable: 0, fidelity: 0, access: 0, func: 0, accept: 0, note: "400: not a multimodal model." },
+    "@cf/zai-org/glm-5.3": { usable: 0, fidelity: 0, access: 0, func: 0, accept: 0, note: "no artifact: all six attempts returned HTTP 429 (rate_limited true); the request never reached the model, so glm-5.3 vision on this case is unmeasured, not a capability result." },
     "@cf/deepseek-ai/deepseek-v4.1-flash-1017": { usable: 1, fidelity: 4, access: 1, func: 1, accept: 3, note: "Correctly reports no visual defect; misses that the change is copy/nav, and says FIXED: no." },
     "@cf/cloudflare/clef-flash": { usable: 1, fidelity: 3, access: 0, func: 1, accept: 2, note: "p(defect)=0.154: correctly no defect, but gives no characterisation." },
     baseline: { usable: 1, fidelity: 5, access: 0, func: 1, accept: 4, note: "Recorded: no visual defect; change is copy/nav." },
@@ -78,6 +84,13 @@ const SCORES = {
 const CASES = ["C1", "C2", "C4", "C5", "C6", "C7"];
 const isAccepted = (s) => s.usable === 1 && s.fidelity >= 4 && s.func === 1;
 
+// Why a case has no usable artifact. Transport exhaustion and a model
+// capability refusal are different results and must not be conflated.
+const NO_ARTIFACT_CAUSE = {
+  C1: { "@cf/zai-org/glm-5.3": "model_rejected_input" },
+  C2: { "@cf/zai-org/glm-5.3": "rate_limit_exhausted" },
+};
+
 const caseRows = [];
 for (const caseId of CASES) {
   for (const m of MODELS) {
@@ -95,7 +108,9 @@ for (const caseId of CASES) {
           func: 0,
           accept: 0,
           note: !artifactOk
-            ? `no_artifact: ${run ? run.status : "missing"} — recorded scores withheld`
+            ? recorded.note?.startsWith("no artifact")
+              ? recorded.note
+              : `no_artifact: ${run?.status ?? "missing"} — recorded scores withheld`
             : "no_verdict: blind-judge verdict missing — recorded scores withheld",
         };
     caseRows.push({
@@ -119,6 +134,7 @@ for (const caseId of CASES) {
       note: s.note,
       run_status: run?.status ?? "missing",
       score_reason: !artifactOk ? "no_artifact" : !verdictOk ? "no_verdict" : "ok",
+      no_artifact_cause: !artifactOk ? (NO_ARTIFACT_CAUSE[caseId]?.[m.id] ?? run?.status ?? "missing") : null,
     });
   }
   const s = SCORES[caseId].baseline;
@@ -143,6 +159,7 @@ for (const caseId of CASES) {
     note: s.note,
     run_status: "deterministic",
     score_reason: "deterministic",
+    no_artifact_cause: null,
   });
 }
 
@@ -176,7 +193,7 @@ const scorecard = {
     "No character-revision case exists; writing coverage is one article pair only.",
     "No train/test duplicate screen was run.",
     "C5/C6 payloads contain title, body, diffstat and file list but no diff hunks; every model returned a false negative, so the miss is partly a payload-design limit, not only model behaviour.",
-    "glm-5.3 on Workers AI is not multimodal; C1/C2 returned HTTP 400 '@cf<path> is not a multimodal model'. clef-flash and deepseek did accept image input.",
+    "glm-5.3 vision is evidenced only by C1 attempt 6 (400, not a multimodal model). C2 never reached the model: six HTTP 429s, so it is an unmeasured case, not a capability result.",
     "Judge calls are single-sample; no inter-judge agreement statistic.",
   ],
   accepted_rule: "successful artifact (run status ok with a parsed answer) AND blind-judge verdict present AND usable_artifact=1 AND fidelity>=4 AND functionality=1; missing or failed runs record score_reason=no_artifact and are never accepted",
@@ -197,7 +214,7 @@ fs.writeFileSync(path.join(outDir, "scorecard.json"), JSON.stringify(scorecard, 
 // markdown
 const cell = (r) =>
   r.score_reason === "no_artifact"
-    ? `no artifact · ${r.note.split(" — ")[0]}`
+    ? `no artifact · ${r.no_artifact_cause}`
     : `${r.accepted ? "**accepted**" : "not accepted"} · fid ${r.fidelity}${r.accessibility != null ? ` · a11y ${r.accessibility}` : ""} · fn ${r.functionality} · ux ${r.user_acceptance}`;
 let md = `# studio-c-104 benchmark scorecard\n\n`;
 md += `Run date: 2026-11-29 · product-plans #104 · n=6 · descriptive only, no significance claim · held_out: none\n\n`;
@@ -218,7 +235,8 @@ md += `\nPrices used for the list estimate (per million tokens): glm-5.3 in $1.4
 md += `## What the run shows\n\n`;
 md += `- The two PR defect cases (C5, C6) were false negatives for every model. Each trusted the pull-request description and file list. The payload carried no diff hunks, so this is as much a case-design result as a model result; it is recorded as a gap, not a clean model verdict.\n`;
 md += `- The docs-only control (C7) was correct for all three models. The visual clean control (C2) was correct at the defect level for deepseek and clef.\n`;
-md += `- C1 separated the models: deepseek named the wordmark/navigation collision; clef's probability said no defect; glm could not run because it is not multimodal on Workers AI.\n`;
+md += `- C1 separated the models: deepseek named the wordmark/navigation collision; clef's probability said no defect. glm-5.3 produced no artifact: five HTTP 429s, then a 400 on attempt 6 saying it is not a multimodal model — that single attempt is the only evidence of the capability limit.\n`;
+md += `- C2 is unmeasured for glm-5.3: all six attempts returned HTTP 429, so the request never reached the model. It is recorded as \`rate_limit_exhausted\`, not as a vision failure.\n`;
 md += `- C4 separated them differently: glm and deepseek both found the metadata regressions (truncated title, generic tags) and called the revision mixed; clef reduced it to a cosmetic change.\n\n`;
 md += `## Blind judging\n\n`;
 md += `Seed ${scorecard.blind_judging.seed}. Packets are in \`blind-judge/packets/\`, verdicts in \`blind-judge/verdicts/\`, label mapping in \`blind-judge/key.json\`. A model never judged its own output. This table is derived from the recorded verdicts, not hand-written.\n\n`;

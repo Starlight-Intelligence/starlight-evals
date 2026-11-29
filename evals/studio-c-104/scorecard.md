@@ -8,8 +8,8 @@ All inference ran inside Frank's authorized free Workers AI window. Actual cost 
 
 | Case | glm-5.3 | deepseek-v4.1-flash | clef-flash | baseline |
 |---|---|---|---|---|
-| C1 | no artifact · no_artifact: failed | **accepted** · fid 5 · a11y 1 · fn 1 · ux 5 | not accepted · fid 0 · a11y 0 · fn 0 · ux 1 | **accepted** · fid 5 · a11y 0 · fn 1 · ux 4 |
-| C2 | no artifact · no_artifact: failed | **accepted** · fid 4 · a11y 1 · fn 1 · ux 3 | not accepted · fid 3 · a11y 0 · fn 1 · ux 2 | **accepted** · fid 5 · a11y 0 · fn 1 · ux 4 |
+| C1 | no artifact · model_rejected_input | **accepted** · fid 5 · a11y 1 · fn 1 · ux 5 | not accepted · fid 0 · a11y 0 · fn 0 · ux 1 | **accepted** · fid 5 · a11y 0 · fn 1 · ux 4 |
+| C2 | no artifact · rate_limit_exhausted | **accepted** · fid 4 · a11y 1 · fn 1 · ux 3 | not accepted · fid 3 · a11y 0 · fn 1 · ux 2 | **accepted** · fid 5 · a11y 0 · fn 1 · ux 4 |
 | C4 | **accepted** · fid 5 · fn 1 · ux 5 | **accepted** · fid 5 · fn 1 · ux 5 | not accepted · fid 2 · fn 0 · ux 2 | **accepted** · fid 4 · fn 1 · ux 4 |
 | C5 | not accepted · fid 0 · fn 0 · ux 1 | not accepted · fid 0 · fn 0 · ux 1 | not accepted · fid 0 · fn 0 · ux 1 | **accepted** · fid 5 · fn 1 · ux 5 |
 | C6 | not accepted · fid 0 · fn 0 · ux 1 | not accepted · fid 0 · fn 0 · ux 1 | not accepted · fid 0 · fn 0 · ux 1 | **accepted** · fid 5 · fn 1 · ux 5 |
@@ -32,7 +32,8 @@ Prices used for the list estimate (per million tokens): glm-5.3 in $1.40 / out $
 
 - The two PR defect cases (C5, C6) were false negatives for every model. Each trusted the pull-request description and file list. The payload carried no diff hunks, so this is as much a case-design result as a model result; it is recorded as a gap, not a clean model verdict.
 - The docs-only control (C7) was correct for all three models. The visual clean control (C2) was correct at the defect level for deepseek and clef.
-- C1 separated the models: deepseek named the wordmark/navigation collision; clef's probability said no defect; glm could not run because it is not multimodal on Workers AI.
+- C1 separated the models: deepseek named the wordmark/navigation collision; clef's probability said no defect. glm-5.3 produced no artifact: five HTTP 429s, then a 400 on attempt 6 saying it is not a multimodal model — that single attempt is the only evidence of the capability limit.
+- C2 is unmeasured for glm-5.3: all six attempts returned HTTP 429, so the request never reached the model. It is recorded as `rate_limit_exhausted`, not as a vision failure.
 - C4 separated them differently: glm and deepseek both found the metadata regressions (truncated title, generic tags) and called the revision mixed; clef reduced it to a cosmetic change.
 
 ## Blind judging

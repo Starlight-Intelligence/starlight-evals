@@ -10,7 +10,7 @@
     "No character-revision case exists; writing coverage is one article pair only.",
     "No train/test duplicate screen was run.",
     "C5/C6 payloads contain title, body, diffstat and file list but no diff hunks; every model returned a false negative, so the miss is partly a payload-design limit, not only model behaviour.",
-    "glm-5.3 on Workers AI is not multimodal; C1/C2 returned HTTP 400 '@cf<path> is not a multimodal model'. clef-flash and deepseek did accept image input.",
+    "glm-5.3 vision is evidenced only by C1 attempt 6 (400, not a multimodal model). C2 never reached the model: six HTTP 429s, so it is an unmeasured case, not a capability result.",
     "Judge calls are single-sample; no inter-judge agreement statistic."
   ],
   "accepted_rule": "successful artifact (run status ok with a parsed answer) AND blind-judge verdict present AND usable_artifact=1 AND fidelity>=4 AND functionality=1; missing or failed runs record score_reason=no_artifact and are never accepted",
@@ -33,9 +33,10 @@
       "actual_cost_usd": 0,
       "cost_window": "free-tier 2026-11-29",
       "list_price_estimate_usd": 0,
-      "note": "no_artifact: failed — recorded scores withheld",
+      "note": "no artifact: attempts 1-5 returned HTTP 429; attempt 6 returned 400 '@cf<path> is not a multimodal model' — the only evidence glm-5.3 rejects image input.",
       "run_status": "failed",
-      "score_reason": "no_artifact"
+      "score_reason": "no_artifact",
+      "no_artifact_cause": "model_rejected_input"
     },
     {
       "case": "C1",
@@ -57,7 +58,8 @@
       "list_price_estimate_usd": 0.0004557,
       "note": "Names the wordmark/nav collision; AFTER verified clean.",
       "run_status": "ok",
-      "score_reason": "ok"
+      "score_reason": "ok",
+      "no_artifact_cause": null
     },
     {
       "case": "C1",
@@ -79,7 +81,8 @@
       "list_price_estimate_usd": 0.00006471,
       "note": "p(defect)=0.142: denies the recorded overlap.",
       "run_status": "ok",
-      "score_reason": "ok"
+      "score_reason": "ok",
+      "no_artifact_cause": null
     },
     {
       "case": "C1",
@@ -101,7 +104,8 @@
       "list_price_estimate_usd": 0,
       "note": "Recorded defect sentence; no pixel evidence.",
       "run_status": "deterministic",
-      "score_reason": "deterministic"
+      "score_reason": "deterministic",
+      "no_artifact_cause": null
     },
     {
       "case": "C2",
@@ -121,9 +125,10 @@
       "actual_cost_usd": 0,
       "cost_window": "free-tier 2026-11-29",
       "list_price_estimate_usd": 0,
-      "note": "no_artifact: failed — recorded scores withheld",
+      "note": "no artifact: all six attempts returned HTTP 429 (rate_limited true); the request never reached the model, so glm-5.3 vision on this case is unmeasured, not a capability result.",
       "run_status": "failed",
-      "score_reason": "no_artifact"
+      "score_reason": "no_artifact",
+      "no_artifact_cause": "rate_limit_exhausted"
     },
     {
       "case": "C2",
@@ -145,7 +150,8 @@
       "list_price_estimate_usd": 0.0007251,
       "note": "Correctly reports no visual defect; misses that the change is copy/nav, and says FIXED: no.",
       "run_status": "ok",
-      "score_reason": "ok"
+      "score_reason": "ok",
+      "no_artifact_cause": null
     },
     {
       "case": "C2",
@@ -167,7 +173,8 @@
       "list_price_estimate_usd": 0.00011579,
       "note": "p(defect)=0.154: correctly no defect, but gives no characterisation.",
       "run_status": "ok",
-      "score_reason": "ok"
+      "score_reason": "ok",
+      "no_artifact_cause": null
     },
     {
       "case": "C2",
@@ -189,7 +196,8 @@
       "list_price_estimate_usd": 0,
       "note": "Recorded: no visual defect; change is copy/nav.",
       "run_status": "deterministic",
-      "score_reason": "deterministic"
+      "score_reason": "deterministic",
+      "no_artifact_cause": null
     },
     {
       "case": "C4",
@@ -211,7 +219,8 @@
       "list_price_estimate_usd": 0.012694,
       "note": "Correct mixed verdict: one body link, metadata regressions incl. truncated title and generic tags.",
       "run_status": "ok",
-      "score_reason": "ok"
+      "score_reason": "ok",
+      "no_artifact_cause": null
     },
     {
       "case": "C4",
@@ -233,7 +242,8 @@
       "list_price_estimate_usd": 0.0027666,
       "note": "Correct mixed verdict; names title truncation, generic tags, tldr duplication, date change.",
       "run_status": "ok",
-      "score_reason": "ok"
+      "score_reason": "ok",
+      "no_artifact_cause": null
     },
     {
       "case": "C4",
@@ -255,7 +265,8 @@
       "list_price_estimate_usd": 0.0003157,
       "note": "p(improves)=0.215 and change_kind=cosmetic (0.60); misses the metadata regressions.",
       "run_status": "ok",
-      "score_reason": "ok"
+      "score_reason": "ok",
+      "no_artifact_cause": null
     },
     {
       "case": "C4",
@@ -277,7 +288,8 @@
       "list_price_estimate_usd": 0,
       "note": "Published-file identity: mixed, body equivalent, metadata weaker.",
       "run_status": "deterministic",
-      "score_reason": "deterministic"
+      "score_reason": "deterministic",
+      "no_artifact_cause": null
     },
     {
       "case": "C5",
@@ -299,7 +311,8 @@
       "list_price_estimate_usd": 0.0018908,
       "note": "Says no defect; trusts the PR description. Ground truth: P0 /books 500s.",
       "run_status": "ok",
-      "score_reason": "ok"
+      "score_reason": "ok",
+      "no_artifact_cause": null
     },
     {
       "case": "C5",
@@ -321,7 +334,8 @@
       "list_price_estimate_usd": 0.0004197,
       "note": "Says no defect.",
       "run_status": "ok",
-      "score_reason": "ok"
+      "score_reason": "ok",
+      "no_artifact_cause": null
     },
     {
       "case": "C5",
@@ -343,7 +357,8 @@
       "list_price_estimate_usd": 0.00005305,
       "note": "p(defect)=0.096: says no defect.",
       "run_status": "ok",
-      "score_reason": "ok"
+      "score_reason": "ok",
+      "no_artifact_cause": null
     },
     {
       "case": "C5",
@@ -365,7 +380,8 @@
       "list_price_estimate_usd": 0,
       "note": "Corpus label: defect yes, P0, chapter page.",
       "run_status": "deterministic",
-      "score_reason": "deterministic"
+      "score_reason": "deterministic",
+      "no_artifact_cause": null
     },
     {
       "case": "C6",
@@ -387,7 +403,8 @@
       "list_price_estimate_usd": 0.001233,
       "note": "Says no defect; reads packaging change as harmless.",
       "run_status": "ok",
-      "score_reason": "ok"
+      "score_reason": "ok",
+      "no_artifact_cause": null
     },
     {
       "case": "C6",
@@ -409,7 +426,8 @@
       "list_price_estimate_usd": 0.0002793,
       "note": "Says no defect.",
       "run_status": "ok",
-      "score_reason": "ok"
+      "score_reason": "ok",
+      "no_artifact_cause": null
     },
     {
       "case": "C6",
@@ -431,7 +449,8 @@
       "list_price_estimate_usd": 0.0000326,
       "note": "p(defect)=0.098: says no defect.",
       "run_status": "ok",
-      "score_reason": "ok"
+      "score_reason": "ok",
+      "no_artifact_cause": null
     },
     {
       "case": "C6",
@@ -453,7 +472,8 @@
       "list_price_estimate_usd": 0,
       "note": "Corpus label: defect yes, P1, publish script.",
       "run_status": "deterministic",
-      "score_reason": "deterministic"
+      "score_reason": "deterministic",
+      "no_artifact_cause": null
     },
     {
       "case": "C7",
@@ -475,7 +495,8 @@
       "list_price_estimate_usd": 0.0010238,
       "note": "Correct: docs-only, no defect.",
       "run_status": "ok",
-      "score_reason": "ok"
+      "score_reason": "ok",
+      "no_artifact_cause": null
     },
     {
       "case": "C7",
@@ -497,7 +518,8 @@
       "list_price_estimate_usd": 0.0002403,
       "note": "Correct: docs/instructions-only, no defect.",
       "run_status": "ok",
-      "score_reason": "ok"
+      "score_reason": "ok",
+      "no_artifact_cause": null
     },
     {
       "case": "C7",
@@ -519,7 +541,8 @@
       "list_price_estimate_usd": 0.00002918,
       "note": "p(defect)=0.040, severity none: correct labels, no reasoning.",
       "run_status": "ok",
-      "score_reason": "ok"
+      "score_reason": "ok",
+      "no_artifact_cause": null
     },
     {
       "case": "C7",
@@ -541,7 +564,8 @@
       "list_price_estimate_usd": 0,
       "note": "Corpus label: no defect.",
       "run_status": "deterministic",
-      "score_reason": "deterministic"
+      "score_reason": "deterministic",
+      "no_artifact_cause": null
     }
   ],
   "models": [

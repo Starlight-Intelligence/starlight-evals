@@ -46,9 +46,7 @@ Per-call exit codes are in `runs/2026-11-29/<model>/*.meta.json`; verbatim error
 
 ## What refused to run
 
-1. **glm-5.3 is not multimodal on Workers AI.** C1 and C2 failed six attempts each with:
-   `[8007] AiError: AiError: {"error":{"message":"@cf<path> is not a multimodal model","type":"BadRequestError","param":null,"code":400}}`
-   The schema advertises `image_url`, but the runtime rejects it. glm therefore has no C1/C2 artifact; this is recorded as a model limitation, not repaired. deepseek and clef-flash both accepted image input.
+1. **glm-5.3 vision is evidenced by one attempt, not two cases.** C1 attempts 1–5 returned HTTP 429; attempt 6 returned `[8007] AiError: … "@cf<path> is not a multimodal model" … 400`. That single attempt is the only evidence glm rejects image input. C2 is different: **all six attempts returned HTTP 429** (`rate_limited: true`), so the request never reached the model. C2 is an unmeasured case for glm vision (`rate_limit_exhausted`), not a capability result. Both keep `no_artifact` because neither produced a usable answer; the scorecard records the different causes. deepseek and clef-flash both accepted image input.
 2. **Per-minute rate limit.** Early calls hit:
    `[3021] AiError: AiError: rate limiting: inference request per min rate reached ... 429 Too Many Requests`
    The runner backed off 65s and retried; `repair_count` in the scorecard is these transport retries, not model repairs.
@@ -63,7 +61,7 @@ Seed **10420261129**. Packets strip authorship, shuffle labels, and each judge i
 2. `extract.mjs` binds each raw body to the latest invocation's `meta.json`. A nonzero exit or missing meta marks the row failed/missing and never parses a leftover raw file. `run.mjs` also deletes the previous raw body when an attempt fails. Guard: a valid body plus `exit_code: 1` normalizes to `failed` with `text: null`.
 3. `run.mjs` validates argv before any job selection, network call or file write. `--help` prints usage and exits 0; unknown flags exit 2 with no side effects. Guard: `--help` exits 0 with an untouched runs dir; `--dry-run` exits 2 and writes nothing.
 
-The stricter gate initially dropped deepseek to 2/6 because only deepseek had judged C4–C7, so its own outputs had no cross-family verdict. Four glm judge packets were added for C4–C7; with full coverage the published numbers are unchanged: glm 2/6, deepseek 4/6, clef 1/6, baseline 6/6. No case flipped to `no_artifact` beyond glm's known C1/C2 multimodal failure.
+The stricter gate initially dropped deepseek to 2/6 because only deepseek had judged C4-C7, so its own outputs had no cross-family verdict. Four glm judge packets were added for C4-C7; with full coverage the published numbers are unchanged: glm 2/6, deepseek 4/6, clef 1/6, baseline 6/6. No case flipped to `no_artifact` beyond glm's C1/C2 missing artifacts.
 
 ## Review fixes (Codex review of head ad1fb48)
 
@@ -71,6 +69,12 @@ The stricter gate initially dropped deepseek to 2/6 because only deepseek had ju
 2. Judge packets load screenshots from the versioned `requests/*-clef-flash.json` bodies (embedded data URLs), not absolute personal paths, so judging runs on another checkout. The four absolute `C:/Users/frank/...` reads are gone.
 3. `score.mjs` derives the blind-judge summary from `key.json` + `verdicts/*.raw.txt`; nothing is hand-written. **Correction:** the previous summary was wrong for C2 and C7. C2 is a split (clef picks deepseek 3.42 vs baseline 3.10; deepseek picks baseline 5 vs clef 2), not a baseline win at 3.64/2.86. C7 is a split/tie (deepseek says TIE at all 5s; glm picks deepseek 5, baseline 4, clef 5), not a glm win at 4-3. `scorecard.md` now publishes the recorded result.
 4. `run.mjs` treats an invocation as rate-limited only when it failed and the diagnostic contains the 429 signal. A successful response containing `prompt_tokens: 1429` is no longer retried. Guard covers that case.
+
+## Micro-round fixes (Codex review of head 7cfb74e)
+
+1. Receipt honesty: C1 attempt 6 is the only evidence glm-5.3 rejects image input; C2 is six HTTP 429s and is recorded as `rate_limit_exhausted`, an unmeasured case. The scorecard now carries `no_artifact_cause` (`model_rejected_input` for C1, `rate_limit_exhausted` for C2).
+2. `judge.mjs` writes and invokes packet bodies from the selected `STUDIO_C104_BLIND` directory, so a verdict, fingerprint and mapping always describe the same packet.
+3. `judge.mjs` and `score.mjs` refuse to run when `normalized.json` is older than any `*.raw.txt` or `*.meta.json`, telling the user to run `extract.mjs` first. The replay sequence is corrected below.
 
 The C2/C7 correction changed no accepted or fidelity number: acceptance is per case × model on artifact plus verdict presence, and the fidelity scores are author-recorded against ground truth. The corrected summary is published as the honest result.
 
@@ -95,6 +99,6 @@ Additional honest limits: C5/C6 payloads have title, body, diffstat and file lis
 
 ## Replay
 
-- Prompt revision: `build-requests.mjs` sha256 `cb7223ae360ef861…`; judge prompt `judge.mjs` sha256 `1a6328779c1dcdbf…`; scorer `score.mjs` sha256 `87c18a679261941d…`; runner `run.mjs` sha256 `46ab2cce425002e9…`; extractor `extract.mjs` sha256 `c5a3fafebbda20e7…`; guards `guards.test.mjs` sha256 `d0c69ab56f5f7996…`; shared helpers `lib.mjs` sha256 `708f32b4e50c5b7b…`; verdict parser `verdicts.mjs` sha256 `cf96855821a474c3…`; cases `cases.jsonl` sha256 `f4601cb26916172c…`.
+- Prompt revision: `build-requests.mjs` sha256 `cb7223ae360ef861…`; judge prompt `judge.mjs` sha256 `b96d22933d0c65ae…`; scorer `score.mjs` sha256 `b642621f73b79660…`; runner `run.mjs` sha256 `46ab2cce425002e9…`; extractor `extract.mjs` sha256 `c5a3fafebbda20e7…`; guards `guards.test.mjs` sha256 `fd8910827ad111f6…`; shared helpers `lib.mjs` sha256 `c8a6aa14c412edc0…`; verdict parser `verdicts.mjs` sha256 `cf96855821a474c3…`; cases `cases.jsonl` sha256 `5bf7c63fcbbaa963…`.
 - Model revisions: `@cf/zai-org/glm-5.3`, `@cf/deepseek-ai/deepseek-v4.1-flash-1017`, `@cf/cloudflare/clef-flash`, invoked 2026-11-29 with `cf` 1.0.0-beta.21. Responses carry `created` timestamps in `runs/2026-11-29/`.
-- To replay: rebuild bodies, then `node run.mjs`, `node judge.mjs`, `node score.mjs`. Request bodies are deterministic from the local sources and `%TEMP%/pr{919,624,1157}.json`; re-fetch those with `gh pr view` first.
+- To replay: `node build-requests.mjs`, then `node run.mjs`, **then `node extract.mjs`**, then `node judge.mjs --missing`, then `node score.mjs`. `judge` and `score` refuse stale artifacts, so `extract` is mandatory after any run. Request bodies are deterministic from the local sources and `%TEMP%/pr{919,624,1157}.json`; re-fetch those with `gh pr view` first.

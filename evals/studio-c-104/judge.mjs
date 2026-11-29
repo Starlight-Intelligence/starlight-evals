@@ -4,7 +4,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
-import { packetFingerprint, shouldReuseVerdict, writeFingerprint, isRateLimitFailure } from "./lib.mjs";
+import { packetFingerprint, shouldReuseVerdict, writeFingerprint, isRateLimitFailure, assertNormalizedFresh } from "./lib.mjs";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(here, "../..");
@@ -14,6 +14,12 @@ fs.mkdirSync(path.join(outDir, "packets"), { recursive: true });
 fs.mkdirSync(path.join(outDir, "verdicts"), { recursive: true });
 
 const SEED = 10420261129;
+try {
+  assertNormalizedFresh(runDir);
+} catch (err) {
+  console.error(err.message);
+  process.exit(1);
+}
 const rows = JSON.parse(fs.readFileSync(path.join(runDir, "normalized.json"), "utf8"));
 
 const GROUND_TRUTH = {
@@ -174,7 +180,7 @@ Do not reward confidence or length. Penalise claims contradicted by the ground t
     const bfile = `${caseId.toLowerCase()}-judge-${slug(judge)}.json`;
     fs.writeFileSync(path.join(outDir, "packets", bfile), JSON.stringify(body, null, 2));
     const fingerprint = packetFingerprint(packet, mapping);
-    jobs.push({ case: caseId, judge, bfile: `blind-judge/packets/${bfile}`, packet: pfile, fingerprint });
+    jobs.push({ case: caseId, judge, bodyPath: path.join(outDir, "packets", bfile), packet: pfile, fingerprint });
   }
 }
 fs.writeFileSync(path.join(outDir, "key.json"), JSON.stringify(key, null, 2));
@@ -182,7 +188,7 @@ fs.writeFileSync(path.join(outDir, "key.json"), JSON.stringify(key, null, 2));
 // Build-only mode exists so guards can assert that packet construction does
 // not write verdict fingerprints (only a real judge run may bind one).
 if (process.argv.includes("--build-only")) {
-  console.log(`built ${jobs.length} packets, no inference`);
+  console.log(JSON.stringify({ packets: jobs.length, bodyPathExample: jobs[0]?.bodyPath ?? null }));
   process.exit(0);
 }
 
@@ -204,7 +210,7 @@ for (const job of jobs) {
   let done = false;
   for (let attempt = 1; attempt <= 6 && !done; attempt++) {
     const started = Date.now();
-    const res = spawnSync("cf", ["ai", "run", job.judge, "--body", `@${path.join(here, job.bfile)}`], {
+    const res = spawnSync("cf", ["ai", "run", job.judge, "--body", `@${job.bodyPath}`], {
       cwd: root, encoding: "utf8", shell: true, maxBuffer: 64 * 1024 * 1024, timeout: 180000,
     });
     const elapsed = Date.now() - started;
