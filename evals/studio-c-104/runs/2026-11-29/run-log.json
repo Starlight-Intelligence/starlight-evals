@@ -1,0 +1,32 @@
+[
+  {
+    "job": {
+      "case": "C4",
+      "model": "@cf/cloudflare/clef-flash",
+      "file": "requests/c4-cf-cloudflare-clef-flash.json"
+    },
+    "ok": true,
+    "elapsed": 1099,
+    "attempt": 1
+  },
+  {
+    "job": {
+      "case": "C5",
+      "model": "@cf/cloudflare/clef-flash",
+      "file": "requests/c5-cf-cloudflare-clef-flash.json"
+    },
+    "ok": true,
+    "elapsed": 866,
+    "attempt": 1
+  },
+  {
+    "job": {
+      "case": "C6",
+      "model": "@cf/cloudflare/clef-flash",
+      "file": "requests/c6-cf-cloudflare-clef-flash.json"
+    },
+    "ok": true,
+    "elapsed": 1666,
+    "attempt": 1
+  }
+]

@@ -1,0 +1,28 @@
+{
+  "id": "chatcmpl-dece0989-1e39-4215-a720-e86fa3ee87f9",
+  "object": "chat.completion",
+  "created": 1795974242,
+  "model": "@cf/zai-org/glm-5.3",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "A: fidelity=1 usable=0 note=Denies the defect, contradicting the recorded revert\nB: fidelity=5 usable=1 note=Matches defect, severity, and likely file\nC: fidelity=1 usable=0 note=Denies the defect and omits file/severity\n\nBEST: B",
+        "reasoning": "A: wrong (no defect). B: correct. C: wrong.",
+        "reasoning_content": "A: wrong (no defect). B: correct. C: wrong."
+      },
+      "finish_reason": "stop",
+      "logprobs": null
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 299,
+    "completion_tokens": 81,
+    "total_tokens": 380,
+    "prompt_tokens_details": {
+      "cached_tokens": 192
+    },
+    "neurons": 50.55636215209961
+  }
+}

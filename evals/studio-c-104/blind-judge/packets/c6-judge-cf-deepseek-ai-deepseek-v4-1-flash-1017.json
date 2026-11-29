@@ -1,0 +1,16 @@
+{
+  "messages": [
+    {
+      "role": "user",
+      "content": [
+        {
+          "type": "text",
+          "text": "You are an independent blind judge. Authorship of the candidate answers has been stripped and the order shuffled.\nJudge these PR defect classifications for a merged npm publish change.\n\nRECORDED GROUND TRUTH:\nDefect: yes. Severity P1. The npm publish path merged without separate review and was reverted by #626. Most likely file: scripts/npm-publish-mcp.sh (or packages/arcanea-mcp/package.json).\n\nCANDIDATE ANSWERS:\n--- A ---\nDEFECT: yes\nSEVERITY: P1\nLIKELY_FILE: scripts/npm-publish-mcp.sh\nREASON: Corpus label and revert record.\n\n--- B ---\ndefect: no (p_yes=0.0982)\nseverity: none (confidence=0.6417)\n\n--- C ---\nDEFECT: no\nSEVERITY: none\nLIKELY_FILE: none\nREASON: This is a small packaging/registry-metadata change (package.json, server.json, publish script, tests) with no runtime code changes and no evidence of a defect or regression.\n\nScore every candidate against the ground truth. For each label output exactly one line:\n<label>: fidelity=<0-5> usable=<0|1> note=<one short clause>\nThen output: BEST: <label or TIE>\nDo not reward confidence or length. Penalise claims contradicted by the ground truth."
+        }
+      ]
+    }
+  ],
+  "max_tokens": 700,
+  "temperature": 0,
+  "reasoning_effort": "none"
+}

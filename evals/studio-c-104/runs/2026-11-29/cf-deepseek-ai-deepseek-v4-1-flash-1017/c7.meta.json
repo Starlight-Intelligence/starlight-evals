@@ -1,0 +1,10 @@
+{
+  "case": "C7",
+  "model": "@cf/deepseek-ai/deepseek-v4.1-flash-1017",
+  "request_file": "requests/c7-cf-deepseek-ai-deepseek-v4-1-flash-1017.json",
+  "attempt": 1,
+  "exit_code": 0,
+  "elapsed_ms": 2263,
+  "ran_at": "2026-11-29T15:31:26.540Z",
+  "rate_limited": false
+}
