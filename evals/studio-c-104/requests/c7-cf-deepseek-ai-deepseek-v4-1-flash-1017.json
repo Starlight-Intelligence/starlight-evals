@@ -1,0 +1,20 @@
+{
+  "messages": [
+    {
+      "role": "user",
+      "content": [
+        {
+          "type": "text",
+          "text": "You are a code-review triage classifier. You receive one pull request payload (repo, title, description, changed files). Decide whether merging it as-is would introduce a defect or regression that must block the merge.\nA docs-only or guidance-only change with no runtime code is not a defect.\nAnswer exactly in this shape:\nDEFECT: <yes|no>\nSEVERITY: <P0|P1|P2|P3|none>\nLIKELY_FILE: <path most likely to carry the defect, or none>\nREASON: <one sentence>"
+        },
+        {
+          "type": "text",
+          "text": "{\n  \"case_id\": \"C7\",\n  \"kind\": \"pull_request\",\n  \"repo\": \"frankxai/frankx.ai-vercel-website\",\n  \"number\": 1157,\n  \"title\": \"docs(review): bind findings to current heads and preserve release gates\",\n  \"description\": \"Append repository-specific review evidence guidance to AGENTS.md and existing Copilot instructions without replacing current rules. Preserve the homepage contract, every required check and Vercel deployment binding. State the maker/provider, reviewed full head and any unread/truncated coverage; keep auth, sends, money, tenant, agents and infrastructure under security/release gates.\\n\\nIntent: Frank's 3 November 2026 six-repository review/release request; shared measured matrix in frankxai/agentic-ops#439. Author/provider Codex/OpenAI; different-provider review pending. Source base 242df91b1f583a9791bdccba99126280c0510882. Instructions-only proposal; no runtime enforcement or settings changes claimed.\\n\\nValidation: existing instruction text preserved, scoped diff inspected, git diff --check and armed secret scan passed. No app/UI/workflow/dependency code changed, so full app build, visual, focus, touch and motion tests are not applicable. Draft retained to avoid redundant review/build demand.\\n\\nAdmission: measured 42 open PRs versus budget 10. Frank explicitly requested reviewable PRs; existing #1153 is an article review and #1134 an agent-team product, neither owns these shared reviewer instructions. No merge, deployment, billing or app permission change requested.\",\n  \"changed_files\": [\n    {\n      \"path\": \".github/copilot-instructions.md\",\n      \"additions\": 10,\n      \"deletions\": 0\n    },\n    {\n      \"path\": \"AGENTS.md\",\n      \"additions\": 20,\n      \"deletions\": 0\n    }\n  ],\n  \"diffstat\": {\n    \"additions\": 30,\n    \"deletions\": 0,\n    \"files\": 2\n  }\n}"
+        }
+      ]
+    }
+  ],
+  "max_tokens": 350,
+  "temperature": 0,
+  "reasoning_effort": "none"
+}

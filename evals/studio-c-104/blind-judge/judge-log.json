@@ -1,0 +1,74 @@
+[
+  {
+    "case": "C1",
+    "judge": "@cf/cloudflare/clef-flash",
+    "attempt": 1,
+    "exit_code": 0,
+    "elapsed_ms": 964,
+    "ran_at": "2026-11-29T16:01:15.120Z",
+    "ok": true
+  },
+  {
+    "case": "C1",
+    "judge": "@cf/deepseek-ai/deepseek-v4.1-flash-1017",
+    "attempt": 1,
+    "exit_code": 0,
+    "elapsed_ms": 7194,
+    "ran_at": "2026-11-29T16:01:54.317Z",
+    "ok": true
+  },
+  {
+    "case": "C2",
+    "judge": "@cf/cloudflare/clef-flash",
+    "attempt": 1,
+    "exit_code": 0,
+    "elapsed_ms": 1375,
+    "ran_at": "2026-11-29T16:02:27.698Z",
+    "ok": true
+  },
+  {
+    "case": "C2",
+    "judge": "@cf/deepseek-ai/deepseek-v4.1-flash-1017",
+    "attempt": 1,
+    "exit_code": 0,
+    "elapsed_ms": 2337,
+    "ran_at": "2026-11-29T16:03:02.039Z",
+    "ok": true
+  },
+  {
+    "case": "C4",
+    "judge": "@cf/deepseek-ai/deepseek-v4.1-flash-1017",
+    "attempt": 1,
+    "exit_code": 0,
+    "elapsed_ms": 2071,
+    "ran_at": "2026-11-29T16:03:36.125Z",
+    "ok": true
+  },
+  {
+    "case": "C5",
+    "judge": "@cf/deepseek-ai/deepseek-v4.1-flash-1017",
+    "attempt": 1,
+    "exit_code": 0,
+    "elapsed_ms": 2810,
+    "ran_at": "2026-11-29T16:04:10.943Z",
+    "ok": true
+  },
+  {
+    "case": "C6",
+    "judge": "@cf/deepseek-ai/deepseek-v4.1-flash-1017",
+    "attempt": 1,
+    "exit_code": 0,
+    "elapsed_ms": 2806,
+    "ran_at": "2026-11-29T16:04:45.753Z",
+    "ok": true
+  },
+  {
+    "case": "C7",
+    "judge": "@cf/deepseek-ai/deepseek-v4.1-flash-1017",
+    "attempt": 1,
+    "exit_code": 0,
+    "elapsed_ms": 2443,
+    "ran_at": "2026-11-29T16:05:20.199Z",
+    "ok": true
+  }
+]

@@ -1,0 +1,26 @@
+{
+  "id": "chatcmpl-5ecd801f-9121-4d3f-a08a-2ea514b6bedd",
+  "object": "chat.completion",
+  "created": 1795968320,
+  "model": "@cf/deepseek-ai/deepseek-v4.1-flash-1017",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "A: fidelity=4 usable=1 note=Correct defect and severity labels, but no reasoning given.\nB: fidelity=3 usable=1 note=Correct labels but \"Corpus label\" is uninformative circular reasoning.\nC: fidelity=5 usable=1 note=Correct labels with accurate, ground-truth-consistent justification.\nBEST: C"
+      },
+      "finish_reason": "stop",
+      "logprobs": null
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 245,
+    "completion_tokens": 73,
+    "total_tokens": 318,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "neurons": 14.645454406738281
+  }
+}

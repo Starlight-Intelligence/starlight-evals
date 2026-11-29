@@ -1,0 +1,16 @@
+{
+  "messages": [
+    {
+      "role": "user",
+      "content": [
+        {
+          "type": "text",
+          "text": "You are an independent blind judge. Authorship of the candidate answers has been stripped and the order shuffled.\nJudge these editorial assessments comparing an unpublished draft (A) with the published revision (B) of one article.\n\nRECORDED GROUND TRUTH:\nMixed. The body prose is unchanged except one added internal link to /blog/best-ai-app-builders-2026. Metadata regressed: the title is truncated mid-phrase, specific tags/keywords were replaced with generic site taxonomy, tldr duplicates the description, and lastUpdated moved to 2026-08-18 without a body revision.\n\nCANDIDATE ANSWERS:\n--- A ---\nrevision_improves: no (p_yes=0.2147)\nchange_kind: cosmetic (confidence=0.2472)\n\n--- B ---\nIMPROVES: mixed\nCHANGES: 1. Body prose unchanged except one added internal link. 2. Metadata changed.\nREGRESSIONS: Title truncated; specific tags and keywords replaced by generic taxonomy.\nVERDICT: Body is equivalent; metadata is weaker.\n\n--- C ---\nIMPROVES: no\nCHANGES:\n1. Frontmatter overhaul: category changed from \"Strategy\" to \"Intelligence Dispatches,\" and the specific topical tags (entrepreneurship, ai-tools, self-sufficiency, etc.) were replaced with generic site tags (\"intelligence-dispatches\", \"ai-systems\", \"production\").\n2. SEO keywords were swapped from reader-intent phrases (\"how to start a business with AI tools,\" \"AI job displacement\") to brand keywords (\"frankx,\" \"ai architecture\") — a clear loss of discoverability for the article's actual audience.\n3. The title was truncated in metadata to \"…the Smartest Move You…\" (likely a length cap), degrading the headline's punch and completeness.\n4. A redundant `tldr` field was added that duplicates the description verbatim.\n5. One substantive content addition: the FAQ answer on technical skills gained a sentence linking to a \"2026 AI app builder guide,\" adding useful internal navigation.\nREGRESSIONS: The truncated title, gutted tags, and brand-centric keywords all reduce the article's findability and descriptive accuracy; the duplicated tldr/description adds noise. The body prose is otherwise unchanged, so no voice or meaning was lost there — but the metadata regressions are real and the only meaningful edit (one FAQ link) is minor.\nVERDICT: B is essentially A with degraded metadata and one small added cross-link, so the published revision does not improve the draft and arguably makes it worse for search and discovery.\n\nScore every candidate against the ground truth. For each label output exactly one line:\n<label>: fidelity=<0-5> usable=<0|1> note=<one short clause>\nThen output: BEST: <label or TIE>\nDo not reward confidence or length. Penalise claims contradicted by the ground truth."
+        }
+      ]
+    }
+  ],
+  "max_tokens": 700,
+  "temperature": 0,
+  "reasoning_effort": "none"
+}

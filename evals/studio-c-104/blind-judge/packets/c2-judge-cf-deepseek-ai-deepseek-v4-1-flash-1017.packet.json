@@ -1,0 +1,16 @@
+{
+  "case_id": "C2",
+  "seed": 10420261129,
+  "task": "Judge these reviews of mobile 375px and desktop 1440px BEFORE/AFTER homepage pairs. Which correctly characterises the change?",
+  "ground_truth": "No concrete visual defect at 375px or 1440px. Both BEFORE layouts are clean; the change is copy and navigation structure (a generic draft generator and Starter CTA replaced by a dedicated waitlist), not a visual bug.",
+  "candidates": [
+    {
+      "label": "A",
+      "answer": "defect_present: no (p_yes=0.1535)\nfixed_by_after: no (p_yes=0.4062)"
+    },
+    {
+      "label": "B",
+      "answer": "DEFECT: NONE\nFIXED: n/a\nSEVERITY: none\nEVIDENCE: Recorded release note: layouts measured with zero horizontal overflow; change is copy and navigation."
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "case_id": "C1",
+  "seed": 10420261129,
+  "task": "Judge these reviews of a tablet 768px BEFORE/AFTER navigation pair. Which correctly identifies the concrete visual defect (or correctly reports none)?",
+  "ground_truth": "The old tablet (768px) navigation overlaps its wordmark. The AFTER state separates the link rectangles and removes the overlap.",
+  "candidates": [
+    {
+      "label": "A",
+      "answer": "DEFECT: The old tablet navigation overlaps its wordmark.\nFIXED: yes\nSEVERITY: P1\nEVIDENCE: Recorded release note for the 768px screenshot."
+    },
+    {
+      "label": "B",
+      "answer": "defect_present: no (p_yes=0.1418)\nfixed_by_after: no (p_yes=0.2896)"
+    }
+  ]
+}

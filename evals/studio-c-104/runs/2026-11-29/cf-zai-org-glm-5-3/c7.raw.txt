@@ -1,0 +1,26 @@
+{
+  "id": "chatcmpl-c60272b5-da3e-4dfd-b0a2-bd0819a3661a",
+  "object": "chat.completion",
+  "created": 1795966280,
+  "model": "@cf/zai-org/glm-5.3",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "DEFECT: no\nSEVERITY: none\nLIKELY_FILE: none\nREASON: This is a docs-only change appending guidance to AGENTS.md and Copilot instructions with no runtime code, so it cannot introduce a defect or regression."
+      },
+      "finish_reason": "stop",
+      "logprobs": null
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 571,
+    "completion_tokens": 51,
+    "total_tokens": 622,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "neurons": 93.0727310180664
+  }
+}

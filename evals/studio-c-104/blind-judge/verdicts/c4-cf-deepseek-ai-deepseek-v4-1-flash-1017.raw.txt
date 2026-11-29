@@ -1,0 +1,26 @@
+{
+  "id": "chatcmpl-8847c99c-3652-48e0-8204-3ebda7f89901",
+  "object": "chat.completion",
+  "created": 1795968216,
+  "model": "@cf/deepseek-ai/deepseek-v4.1-flash-1017",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "A: fidelity=1 usable=0 note=Misses the mixed verdict and all metadata regressions, calling it merely cosmetic.\nB: fidelity=4 usable=1 note=Correctly captures mixed verdict, added link, and metadata regressions, though omits tldr duplication and lastUpdated change.\nC: fidelity=5 usable=1 note=Matches ground truth fully: added link, truncated title, generic tags/keywords, duplicated tldr, and mixed verdict.\nBEST: C"
+      },
+      "finish_reason": "stop",
+      "logprobs": null
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 621,
+    "completion_tokens": 102,
+    "total_tokens": 723,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "neurons": 28.063636779785156
+  }
+}

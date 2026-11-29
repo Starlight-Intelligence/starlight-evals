@@ -1,0 +1,82 @@
+# studio-c-104 model benchmark receipt
+
+- Author: OpenCode (harness), running DeepSeek V4.1 Flash; created 2026-11-29, revision 1.
+- Product plan: https://github.com/frankxai/product-plans/issues/104
+- Lane: `starlight-evals`, branch `agent/opencode/evals-104-20261129`, base `e8cee24` (origin/main).
+- State: artifacts written, benchmark executed, draft PR opened. Not reviewed, not merged.
+
+## Budget authority
+
+Frank authorized Workers AI spend for 2026-11-29; inference ran inside the free window.
+
+Actual cost recorded for every call is $0.00 with `cost_window: "free-tier 2026-11-29"`. List-price estimates are reported beside it. They are computed from the token counts in each response and these per-million prices: glm-5.3 in $1.40 / out $4.40; deepseek-v4.1-flash in $0.30 / out $1.20; clef-flash $0.038.
+
+## Schema
+
+`starlight-evals/studio-c-104.scorecard.v1` in `scorecard.json`. One row per case × model with `usable_artifact`, `fidelity`, `accessibility` (visual cases only), `functionality`, `user_acceptance`, `elapsed_ms`, `repair_count`, `tokens_in`, `tokens_out`, `actual_cost_usd`, `cost_window`, `list_price_estimate_usd`. `scorecard.md` carries the comparison table.
+
+`accepted = usable_artifact=1 AND fidelity>=4 AND functionality=1`. `cost_per_accepted_output_usd = list_price_estimate_usd / accepted count`.
+
+## Cases and rights
+
+Six cases, all Frank-owned (gencreator.ai, frankx.ai-vercel-website, Arcanea-Labs/arcanea-ai-app). No third-party material. **No redaction pass was performed**; the rights statement says so rather than claiming one.
+
+- C1 tablet 768 before/after — defect true, "The old tablet navigation overlaps its wordmark."
+- C2 mobile 375 + desktop 1440 before/after — **clean control**: the recorded evidence shows zero horizontal overflow and no overlap at those widths; the change is copy and navigation. The recon implied a defect here; the screenshots and `layout-smoke.json` do not support one, so it is scored as a false-positive probe.
+- C4 writing — draft (257 lines) vs published (237 lines, 36 differing lines). Ground truth: mixed; body unchanged except one added internal link; metadata regressed.
+- C5 web-919 — defect true, P0, reverted by #934.
+- C6 arc-624 — defect true, P1, reverted by #626.
+- C7 web-1157 — defect false, docs-only.
+
+## Commands and exit codes
+
+| Command | Result |
+|---|---|
+| `cf ai run "@cf/zai-org/glm-5.3" --dry-run --body @evals/studio-c-104/requests/c1-cf-zai-org-glm-5-3.json` | exit 0, body validated (dry run echoed the request) |
+| `node evals/studio-c-104/build-requests.mjs` | exit 0, wrote 18 request bodies + `jobs.json` |
+| `node evals/studio-c-104/run.mjs --only C7` | exit 0, 3/3 calls ok |
+| `node evals/studio-c-104/run.mjs --only C1,C2,C4,C5,C6` | partially completed inside a 25-minute tool timeout; 12/15 ok, glm C1/C2 failed (400), the last three clef calls were resumed separately |
+| `node evals/studio-c-104/run.mjs --only C4,C5,C6 --model clef` | 3/3 ok (PowerShell wrapper printed exit 1 from a Node DEP0190 stderr warning; the runner reported `done: 3/3 ok`) |
+| `node evals/studio-c-104/extract.mjs` | exit 0, 18 rows normalized |
+| `node evals/studio-c-104/judge.mjs` | exit 0, 8/8 judge calls ok |
+| `node evals/studio-c-104/score.mjs` | exit 0, wrote scorecard.json + scorecard.md |
+
+Per-call exit codes are in `runs/2026-11-29/<model>/*.meta.json`; verbatim errors are in `*.attemptN.err.txt`.
+
+## What refused to run
+
+1. **glm-5.3 is not multimodal on Workers AI.** C1 and C2 failed six attempts each with:
+   `[8007] AiError: AiError: {"error":{"message":"@cf<path> is not a multimodal model","type":"BadRequestError","param":null,"code":400}}`
+   The schema advertises `image_url`, but the runtime rejects it. glm therefore has no C1/C2 artifact; this is recorded as a model limitation, not repaired. deepseek and clef-flash both accepted image input.
+2. **Per-minute rate limit.** Early calls hit:
+   `[3021] AiError: AiError: rate limiting: inference request per min rate reached ... 429 Too Many Requests`
+   The runner backed off 65s and retried; `repair_count` in the scorecard is these transport retries, not model repairs.
+
+## Blind judging
+
+Seed **10420261129**. Packets strip authorship, shuffle labels, and each judge is from a different family than every candidate it scores; no model judged its own output. Packet → label mapping is in `blind-judge/key.json`; raw verdicts are in `blind-judge/verdicts/`. C1/C2 packets include the screenshots so the judge can check pixels.
+
+## Results
+
+| Model | Accepted | Usable | Mean fidelity | List estimate | Actual | Cost / accepted |
+|---|---|---|---|---|---|---|
+| glm-5.3 | 2/6 | 4/6 | 1.67 | $0.016842 | $0.00 | $0.008421 |
+| deepseek-v4.1-flash | 4/6 | 6/6 | 3.17 | $0.004887 | $0.00 | $0.001222 |
+| clef-flash | 1/6 | 6/6 | 1.67 | $0.000611 | $0.00 | $0.000611 |
+| deterministic baseline | 6/6 | 6/6 | 4.83 | $0.00 | $0.00 | $0.00 |
+
+Per-case detail is in `scorecard.md`. The headline: every model missed both PR defect cases (C5, C6), and the payload carried no diff hunks, so that is partly a case-design limit. C1 separated vision (deepseek named the collision, clef denied it); C4 separated editorial reading (glm and deepseek found the metadata regressions, clef called it cosmetic).
+
+## Recorded gaps
+
+1. **n=6, descriptive only.** No significance claim is made. `held_out: none`.
+2. **No character-revision case exists.** Writing coverage is one article pair; it cannot show character-level edit quality.
+3. **No train/test duplicate screen was run.** The cases were not screened for overlap with model training data.
+
+Additional honest limits: C5/C6 payloads have title, body, diffstat and file list but no diff hunks, which likely caused the universal false negative; judge calls are single-sample with no agreement statistic; C2's label was corrected against the evidence rather than the recon's assumption.
+
+## Replay
+
+- Prompt revision: `build-requests.mjs` sha256 `cb7223ae360ef861…`; judge prompt `judge.mjs` sha256 `d4129780551fa8c0…`; scorer `score.mjs` sha256 `cb632f0a2f6b59ab…`; cases `cases.jsonl` sha256 `f4601cb26916172c…`.
+- Model revisions: `@cf/zai-org/glm-5.3`, `@cf/deepseek-ai/deepseek-v4.1-flash-1017`, `@cf/cloudflare/clef-flash`, invoked 2026-11-29 with `cf` 1.0.0-beta.21. Responses carry `created` timestamps in `runs/2026-11-29/`.
+- To replay: rebuild bodies, then `node run.mjs`, `node judge.mjs`, `node score.mjs`. Request bodies are deterministic from the local sources and `%TEMP%/pr{919,624,1157}.json`; re-fetch those with `gh pr view` first.

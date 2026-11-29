@@ -1,0 +1,6 @@
+
+
+┌ APIError
+│ [8007] AiError: AiError: {"error":{"message":"@cf<path> is not a multimodal model","type":"BadRequestError","param":null,"code":400}} (dfd18177-7b58-496a-8983-5b2f11016f9b)
+│ 400 Bad Request · HTTP /accounts/0b5c0d4435bdb220b9ed28efa0a98554/ai/run
+└

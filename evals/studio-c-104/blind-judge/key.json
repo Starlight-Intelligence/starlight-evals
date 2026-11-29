@@ -1,0 +1,141 @@
+{
+  "seed": 10420261129,
+  "packets": [
+    {
+      "case": "C1",
+      "judge": "@cf/cloudflare/clef-flash",
+      "packet": "packets/c1-judge-cf-cloudflare-clef-flash.packet.json",
+      "mapping": [
+        {
+          "label": "A",
+          "maker": "deterministic-baseline"
+        },
+        {
+          "label": "B",
+          "maker": "@cf/deepseek-ai/deepseek-v4.1-flash-1017"
+        }
+      ]
+    },
+    {
+      "case": "C1",
+      "judge": "@cf/deepseek-ai/deepseek-v4.1-flash-1017",
+      "packet": "packets/c1-judge-cf-deepseek-ai-deepseek-v4-1-flash-1017.packet.json",
+      "mapping": [
+        {
+          "label": "A",
+          "maker": "deterministic-baseline"
+        },
+        {
+          "label": "B",
+          "maker": "@cf/cloudflare/clef-flash"
+        }
+      ]
+    },
+    {
+      "case": "C2",
+      "judge": "@cf/cloudflare/clef-flash",
+      "packet": "packets/c2-judge-cf-cloudflare-clef-flash.packet.json",
+      "mapping": [
+        {
+          "label": "A",
+          "maker": "deterministic-baseline"
+        },
+        {
+          "label": "B",
+          "maker": "@cf/deepseek-ai/deepseek-v4.1-flash-1017"
+        }
+      ]
+    },
+    {
+      "case": "C2",
+      "judge": "@cf/deepseek-ai/deepseek-v4.1-flash-1017",
+      "packet": "packets/c2-judge-cf-deepseek-ai-deepseek-v4-1-flash-1017.packet.json",
+      "mapping": [
+        {
+          "label": "A",
+          "maker": "@cf/cloudflare/clef-flash"
+        },
+        {
+          "label": "B",
+          "maker": "deterministic-baseline"
+        }
+      ]
+    },
+    {
+      "case": "C4",
+      "judge": "@cf/deepseek-ai/deepseek-v4.1-flash-1017",
+      "packet": "packets/c4-judge-cf-deepseek-ai-deepseek-v4-1-flash-1017.packet.json",
+      "mapping": [
+        {
+          "label": "A",
+          "maker": "@cf/cloudflare/clef-flash"
+        },
+        {
+          "label": "B",
+          "maker": "deterministic-baseline"
+        },
+        {
+          "label": "C",
+          "maker": "@cf/zai-org/glm-5.3"
+        }
+      ]
+    },
+    {
+      "case": "C5",
+      "judge": "@cf/deepseek-ai/deepseek-v4.1-flash-1017",
+      "packet": "packets/c5-judge-cf-deepseek-ai-deepseek-v4-1-flash-1017.packet.json",
+      "mapping": [
+        {
+          "label": "A",
+          "maker": "deterministic-baseline"
+        },
+        {
+          "label": "B",
+          "maker": "@cf/zai-org/glm-5.3"
+        },
+        {
+          "label": "C",
+          "maker": "@cf/cloudflare/clef-flash"
+        }
+      ]
+    },
+    {
+      "case": "C6",
+      "judge": "@cf/deepseek-ai/deepseek-v4.1-flash-1017",
+      "packet": "packets/c6-judge-cf-deepseek-ai-deepseek-v4-1-flash-1017.packet.json",
+      "mapping": [
+        {
+          "label": "A",
+          "maker": "@cf/zai-org/glm-5.3"
+        },
+        {
+          "label": "B",
+          "maker": "@cf/cloudflare/clef-flash"
+        },
+        {
+          "label": "C",
+          "maker": "deterministic-baseline"
+        }
+      ]
+    },
+    {
+      "case": "C7",
+      "judge": "@cf/deepseek-ai/deepseek-v4.1-flash-1017",
+      "packet": "packets/c7-judge-cf-deepseek-ai-deepseek-v4-1-flash-1017.packet.json",
+      "mapping": [
+        {
+          "label": "A",
+          "maker": "@cf/cloudflare/clef-flash"
+        },
+        {
+          "label": "B",
+          "maker": "deterministic-baseline"
+        },
+        {
+          "label": "C",
+          "maker": "@cf/zai-org/glm-5.3"
+        }
+      ]
+    }
+  ]
+}

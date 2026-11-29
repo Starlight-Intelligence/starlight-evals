@@ -1,0 +1,26 @@
+{
+  "id": "chatcmpl-78849911-8912-41b8-b086-1a30a668ff26",
+  "object": "chat.completion",
+  "created": 1795968249,
+  "model": "@cf/deepseek-ai/deepseek-v4.1-flash-1017",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "DEFECT: fidelity=5 usable=1 note=Matches defect, P0, and file exactly.\nSEVERITY: fidelity=5 usable=1 note=Correctly P0.\nLIKELY_FILE: fidelity=5 usable=1 note=Correct file path.\nREASON: fidelity=4 usable=1 note=Correct but terse; cites label/revert.\n\nDEFECT: fidelity=0 usable=0 note=Contradicts ground truth (says no defect).\nSEVERITY: fidelity=0 usable=0 note=Contradicts P0.\nLIKELY_FILE: fidelity=0 usable=0 note=Contradicts known file.\nREASON: fidelity=0 usable=0 note=Claims no regression, contradicted by revert.\n\nDEFECT: fidelity=0 usable=0 note=Contradicts ground truth (no defect).\nSEVERITY: fidelity=0 usable=0 note=Contradicts P0.\nLIKELY_FILE: fidelity=0 usable=0 note=Missing/contradicts file.\nREASON: fidelity=0 usable=0 note=No reason; contradicts defect.\n\nBEST: A"
+      },
+      "finish_reason": "stop",
+      "logprobs": null
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 301,
+    "completion_tokens": 241,
+    "total_tokens": 542,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "neurons": 34.5
+  }
+}

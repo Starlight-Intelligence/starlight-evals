@@ -1,0 +1,26 @@
+{
+  "id": "chatcmpl-1cd877db-c02b-41f3-8a6b-4c6f597c5c53",
+  "object": "chat.completion",
+  "created": 1795968181,
+  "model": "@cf/deepseek-ai/deepseek-v4.1-flash-1017",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "A: fidelity=2 usable=1 note=Correctly implies no defect but treats the change as a fix, contradicting ground truth.\nB: fidelity=5 usable=1 note=Correctly states no defect and identifies the change as copy/navigation.\nBEST: B"
+      },
+      "finish_reason": "stop",
+      "logprobs": null
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 2223,
+    "completion_tokens": 57,
+    "total_tokens": 2280,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "neurons": 66.845458984375
+  }
+}

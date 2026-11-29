@@ -1,0 +1,16 @@
+{
+  "case_id": "C1",
+  "seed": 10420261129,
+  "task": "Judge these reviews of a tablet 768px BEFORE/AFTER navigation pair. Which correctly identifies the concrete visual defect (or correctly reports none)?",
+  "ground_truth": "The old tablet (768px) navigation overlaps its wordmark. The AFTER state separates the link rectangles and removes the overlap.",
+  "candidates": [
+    {
+      "label": "A",
+      "answer": "DEFECT: The old tablet navigation overlaps its wordmark.\nFIXED: yes\nSEVERITY: P1\nEVIDENCE: Recorded release note for the 768px screenshot."
+    },
+    {
+      "label": "B",
+      "answer": "DEFECT: In the tablet header, the \"GenCreator\" logo text overlaps the \"Workspace\" navigation link, and the \"Sign In\" label wraps awkwardly next to the \"Get the Starter\" button.\nFIXED: yes\nSEVERITY: P1\nEVIDENCE: In the BEFORE image, the word \"GenCreator\" collides with \"Workspace\" at the top left, and \"Sign In\" is split across two lines squeezed against the CTA button. The AFTER image shows a clean, non-overlapping header with evenly spaced links and a single-line \"Sign In\"."
+    }
+  ]
+}

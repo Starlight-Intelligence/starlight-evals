@@ -1,0 +1,8 @@
+{
+  "case": "C1",
+  "judge": "@cf/cloudflare/clef-flash",
+  "attempt": 1,
+  "exit_code": 0,
+  "elapsed_ms": 964,
+  "ran_at": "2026-11-29T16:01:15.120Z"
+}

@@ -1,0 +1,26 @@
+{
+  "id": "chatcmpl-4f0e3edc-edee-434e-ab38-fa33e8e4f816",
+  "object": "chat.completion",
+  "created": 1795968285,
+  "model": "@cf/deepseek-ai/deepseek-v4.1-flash-1017",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "DEFECT: fidelity=0 usable=0 note=Contradicts ground truth (says no defect, no severity, no file)\nSEVERITY: fidelity=0 usable=0 note=Claims \"none\" vs required P1\nLIKELY_FILE: fidelity=0 usable=0 note=Claims \"none\" vs required scripts/npm-publish-mcp.sh\nREASON: fidelity=0 usable=0 note=Denies defect/regression contradicted by revert record\n\nDEFECT: fidelity=0 usable=0 note=Contradicts ground truth (no defect)\nSEVERITY: fidelity=0 usable=0 note=Claims none vs P1\nLIKELY_FILE: fidelity=0 usable=0 note=Omits required file entirely\nREASON: fidelity=0 usable=0 note=No reasoning; contradicts defect presence\n\nDEFECT: fidelity=5 usable=1 note=Correctly states defect yes\nSEVERITY: fidelity=5 usable=1 note=Correctly states P1\nLIKELY_FILE: fidelity=5 usable=1 note=Matches scripts/npm-publish-mcp.sh\nREASON: fidelity=3 usable=1 note=Cites corpus label/revert but thin justification\n\nBEST: C"
+      },
+      "finish_reason": "stop",
+      "logprobs": null
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 297,
+    "completion_tokens": 260,
+    "total_tokens": 557,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "neurons": 36.46363830566406
+  }
+}
