@@ -30,11 +30,13 @@ export function parseVerdict(raw) {
 }
 
 // A verdict is only evidence if its stored fingerprint matches the request
-// body and mapping currently on disk. Mismatches are returned as `stale`.
+// body and mapping currently on disk, and the parsed body actually supports a
+// decision. Mismatches are `stale`; unusable bodies are `invalid`.
 export function loadVerdictEvidence(dir = judgeDir(here)) {
   const key = JSON.parse(fs.readFileSync(path.join(dir, "key.json"), "utf8"));
   const rows = [];
   const stale = [];
+  const invalid = [];
   for (const p of key.packets) {
     const f = path.join(dir, "verdicts", `${p.case.toLowerCase()}-${slug(p.judge)}.raw.txt`);
     if (!fs.existsSync(f)) continue;
@@ -54,7 +56,17 @@ export function loadVerdictEvidence(dir = judgeDir(here)) {
       stale.push({ case: p.case, judge: p.judge, makers });
       continue;
     }
-    const parsed = parseVerdict(fs.readFileSync(f, "utf8"));
+    const raw = fs.readFileSync(f, "utf8");
+    const parsed = parseVerdict(raw);
+    const labels = new Set(p.mapping.map((m) => m.label));
+    const winnerOk = parsed.best === "TIE" || (parsed.best != null && labels.has(parsed.best));
+    // Legacy per-field verdicts carry `fidelity=` without per-label keys; they
+    // are usable only when they also resolve a winner.
+    const hasFidelity = Object.keys(parsed.fidelity).length > 0 || /fidelity=/i.test(raw);
+    if (!winnerOk || !hasFidelity) {
+      invalid.push({ case: p.case, judge: p.judge, makers, reason: !winnerOk ? "no_winner" : "no_fidelity" });
+      continue;
+    }
     const fidelity = {};
     for (const [label, maker] of p.mapping.map((m) => [m.label, m.maker])) {
       if (parsed.fidelity[label] != null) fidelity[maker] = parsed.fidelity[label];
@@ -62,7 +74,7 @@ export function loadVerdictEvidence(dir = judgeDir(here)) {
     const bestMaker = p.mapping.find((m) => m.label === parsed.best)?.maker ?? (parsed.best === "TIE" ? "TIE" : null);
     rows.push({ case: p.case, judge: p.judge, best_label: parsed.best, best_maker: bestMaker, fidelity, mapping: p.mapping });
   }
-  return { rows, stale };
+  return { rows, stale, invalid };
 }
 
 export function loadVerdicts(dir = judgeDir(here)) {

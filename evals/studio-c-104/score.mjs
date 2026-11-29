@@ -25,7 +25,8 @@ const slugOf = (m) => m.replace(/[@/.]/g, "-").replace(/^-/, "");
 const jDir = judgeDir(here);
 const judgeCoverage = new Map(); // case -> Set(maker) with a fingerprint-valid verdict
 const staleJudges = new Map(); // case -> Set(maker) whose cached verdict is stale
-let blindEvidence = { rows: [], stale: [] };
+const invalidJudges = new Map(); // case -> Set(maker) whose verdict body is unusable
+let blindEvidence = { rows: [], stale: [], invalid: [] };
 try {
   blindEvidence = loadVerdictEvidence(jDir);
   for (const r of blindEvidence.rows) {
@@ -35,6 +36,10 @@ try {
   for (const s of blindEvidence.stale) {
     if (!staleJudges.has(s.case)) staleJudges.set(s.case, new Set());
     for (const m of s.makers) staleJudges.get(s.case).add(m);
+  }
+  for (const s of blindEvidence.invalid) {
+    if (!invalidJudges.has(s.case)) invalidJudges.set(s.case, new Set());
+    for (const m of s.makers) invalidJudges.get(s.case).add(m);
   }
 } catch {
   // no judge key: every inference row will be marked no_verdict
@@ -104,6 +109,7 @@ for (const caseId of CASES) {
     const artifactOk = Boolean(run && run.status === "ok" && ((run.text && run.text.trim()) || run.answers));
     const verdictOk = Boolean(judgeCoverage.get(caseId)?.has(m.id));
     const isStale = Boolean(staleJudges.get(caseId)?.has(m.id));
+    const isInvalid = Boolean(invalidJudges.get(caseId)?.has(m.id));
     const scored = artifactOk && verdictOk;
     const s = scored
       ? recorded
@@ -119,7 +125,9 @@ for (const caseId of CASES) {
               : `no_artifact: ${run?.status ?? "missing"} — recorded scores withheld`
             : isStale
               ? "stale_verdict: cached verdict fingerprint does not match the current request — judgment evidence withheld"
-              : "no_verdict: blind-judge verdict missing — recorded scores withheld",
+              : isInvalid
+                ? "invalid_verdict: judge body has no resolvable winner or fidelity evidence — judgment withheld"
+                : "no_verdict: blind-judge verdict missing — recorded scores withheld",
         };
     caseRows.push({
       case: caseId,
@@ -141,7 +149,7 @@ for (const caseId of CASES) {
       list_price_estimate_usd: run?.list_price_estimate_usd ?? 0,
       note: s.note,
       run_status: run?.status ?? "missing",
-      score_reason: !artifactOk ? "no_artifact" : !verdictOk ? (isStale ? "stale_verdict" : "no_verdict") : "ok",
+      score_reason: !artifactOk ? "no_artifact" : !verdictOk ? (isStale ? "stale_verdict" : isInvalid ? "invalid_verdict" : "no_verdict") : "ok",
       no_artifact_cause: !artifactOk ? (NO_ARTIFACT_CAUSE[caseId]?.[m.id] ?? run?.status ?? "missing") : null,
     });
   }
