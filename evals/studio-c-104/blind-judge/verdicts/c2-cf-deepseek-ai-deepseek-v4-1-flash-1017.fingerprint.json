@@ -1,5 +1,5 @@
 {
-  "fingerprint": "b957c529ac76f7d86dad8f5e65a0b5364a4806ae6723c6809f8f03740ea7dcad",
+  "fingerprint": "3df5b1f932f78c9c1cd421b7d225de1365e2f19cabcf2d179e4c264a420c4472",
   "case": "C2",
   "judge": "@cf/deepseek-ai/deepseek-v4.1-flash-1017",
   "packet": "c2-judge-cf-deepseek-ai-deepseek-v4-1-flash-1017.packet.json"

@@ -44,7 +44,7 @@ Seed 10420261129. Packets are in `blind-judge/packets/`, verdicts in `blind-judg
 |---|---|---|---|
 | C1 | cloudflare/clef-flash, deepseek-ai/deepseek-v4.1-flash-1017 | cloudflare/clef-flash → deepseek-ai/deepseek-v4.1-flash-1017<br>deepseek-ai/deepseek-v4.1-flash-1017 → deterministic-baseline | split |
 | C2 | cloudflare/clef-flash, deepseek-ai/deepseek-v4.1-flash-1017 | cloudflare/clef-flash → deepseek-ai/deepseek-v4.1-flash-1017<br>deepseek-ai/deepseek-v4.1-flash-1017 → deterministic-baseline | split |
-| C4 | deepseek-ai/deepseek-v4.1-flash-1017, zai-org/glm-5.3 | deepseek-ai/deepseek-v4.1-flash-1017 → zai-org/glm-5.3<br>zai-org/glm-5.3 → TIE | split |
+| C4 | deepseek-ai/deepseek-v4.1-flash-1017, zai-org/glm-5.3 | deepseek-ai/deepseek-v4.1-flash-1017 → zai-org/glm-5.3<br>zai-org/glm-5.3 → deterministic-baseline | split |
 | C5 | deepseek-ai/deepseek-v4.1-flash-1017, zai-org/glm-5.3 | deepseek-ai/deepseek-v4.1-flash-1017 → deterministic-baseline<br>zai-org/glm-5.3 → deterministic-baseline | unanimous |
 | C6 | deepseek-ai/deepseek-v4.1-flash-1017, zai-org/glm-5.3 | deepseek-ai/deepseek-v4.1-flash-1017 → deterministic-baseline<br>zai-org/glm-5.3 → deterministic-baseline | unanimous |
 | C7 | deepseek-ai/deepseek-v4.1-flash-1017, zai-org/glm-5.3 | deepseek-ai/deepseek-v4.1-flash-1017 → TIE<br>zai-org/glm-5.3 → deepseek-ai/deepseek-v4.1-flash-1017 | split |

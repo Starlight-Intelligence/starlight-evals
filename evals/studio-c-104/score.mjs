@@ -5,7 +5,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { loadVerdicts } from "./verdicts.mjs";
-import { summarizeVerdicts, assertNormalizedFresh } from "./lib.mjs";
+import { summarizeVerdicts, assertNormalizedFresh, judgeDir } from "./lib.mjs";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const runDir = process.env.STUDIO_C104_RUNS || path.join(here, "runs", "2026-11-29");
@@ -22,11 +22,12 @@ const rows = JSON.parse(fs.readFileSync(path.join(runDir, "normalized.json"), "u
 // existed for it and the judge produced a verdict. Missing coverage is recorded,
 // never silently accepted.
 const slugOf = (m) => m.replace(/[@/.]/g, "-").replace(/^-/, "");
+const jDir = judgeDir(here);
 const judgeCoverage = new Map(); // case -> Set(maker)
 try {
-  const key = JSON.parse(fs.readFileSync(path.join(here, "blind-judge", "key.json"), "utf8"));
+  const key = JSON.parse(fs.readFileSync(path.join(jDir, "key.json"), "utf8"));
   for (const p of key.packets) {
-    const verdict = path.join(here, "blind-judge", "verdicts", `${p.case.toLowerCase()}-${slugOf(p.judge)}.raw.txt`);
+    const verdict = path.join(jDir, "verdicts", `${p.case.toLowerCase()}-${slugOf(p.judge)}.raw.txt`);
     if (!fs.existsSync(verdict)) continue;
     if (!judgeCoverage.has(p.case)) judgeCoverage.set(p.case, new Set());
     for (const m of p.mapping) judgeCoverage.get(p.case).add(m.maker);
@@ -181,6 +182,12 @@ const modelSummary = [...MODELS.map((m) => m.id), "deterministic-baseline"].map(
   };
 });
 
+let blindCases = [];
+try {
+  blindCases = summarizeVerdicts(loadVerdicts(jDir));
+} catch {
+  // no key/verdicts in the selected directory: record empty rather than crash
+}
 const scorecard = {
   schema: "starlight-evals/studio-c-104.scorecard.v1",
   run_date: "2026-11-29",
@@ -203,7 +210,7 @@ const scorecard = {
     seed: 10420261129,
     protocol: "authorship stripped, labels shuffled by seed, judge is from a different family than each candidate it scores; a model never judges its own output",
     derived_from: "blind-judge/key.json + blind-judge/verdicts/*.raw.txt (no hand-written summary)",
-    cases: summarizeVerdicts(loadVerdicts()),
+    cases: blindCases,
   },
   budget_authority: "Frank authorized Workers AI spend for 2026-11-29; inference ran inside the free window",
 };

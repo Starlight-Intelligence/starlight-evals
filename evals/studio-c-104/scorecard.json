@@ -684,7 +684,7 @@
         "consensus": "split",
         "winners": [
           "@cf/zai-org/glm-5.3",
-          "TIE"
+          "deterministic-baseline"
         ],
         "verdicts": [
           {
@@ -699,12 +699,12 @@
           },
           {
             "judge": "@cf/zai-org/glm-5.3",
-            "best_label": "TIE",
-            "best_maker": "TIE",
+            "best_label": "C",
+            "best_maker": "deterministic-baseline",
             "fidelity": {
               "@cf/deepseek-ai/deepseek-v4.1-flash-1017": 4,
-              "@cf/cloudflare/clef-flash": 2,
-              "deterministic-baseline": 4
+              "@cf/cloudflare/clef-flash": 1,
+              "deterministic-baseline": 5
             }
           }
         ]
@@ -748,8 +748,9 @@
             "best_label": "B",
             "best_maker": "deterministic-baseline",
             "fidelity": {
+              "@cf/deepseek-ai/deepseek-v4.1-flash-1017": 1,
               "deterministic-baseline": 5,
-              "@cf/cloudflare/clef-flash": 0
+              "@cf/cloudflare/clef-flash": 1
             }
           }
         ]
@@ -779,7 +780,7 @@
             "fidelity": {
               "@cf/deepseek-ai/deepseek-v4.1-flash-1017": 5,
               "deterministic-baseline": 4,
-              "@cf/cloudflare/clef-flash": 5
+              "@cf/cloudflare/clef-flash": 4
             }
           }
         ]

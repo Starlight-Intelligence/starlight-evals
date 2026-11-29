@@ -1,14 +1,14 @@
 {
-  "id": "chatcmpl-03473d04-6fff-48c4-9369-ce0fe9b506aa",
+  "id": "chatcmpl-b8e0c7e7-61ab-4817-a0c5-a4f05d8d225d",
   "object": "chat.completion",
-  "created": 1795972405,
+  "created": 1795974141,
   "model": "@cf/deepseek-ai/deepseek-v4.1-flash-1017",
   "choices": [
     {
       "index": 0,
       "message": {
         "role": "assistant",
-        "content": "DEFECT: fidelity=5 usable=1 note=Matches defect, severity, and likely file exactly.\nSEVERITY: fidelity=5 usable=1 note=P1 correct.\nLIKELY_FILE: fidelity=5 usable=1 note=scripts/npm-publish-mcp.sh matches ground truth.\nREASON: fidelity=4 usable=1 note=Cites corpus label and revert, consistent though terse.\n\nDEFECT: fidelity=0 usable=0 note=Contradicts ground truth (says no defect).\nSEVERITY: fidelity=0 usable=0 note=Contradicts P1.\nLIKELY_FILE: fidelity=0 usable=0 note=No file given, contradicted.\nREASON: fidelity=0 usable=0 note=No reason, contradicted.\n\nDEFECT: fidelity=0 usable=0 note=Contradicts ground truth (says no defect).\nSEVERITY: fidelity=0 usable=0 note=Contradicts P1.\nLIKELY_FILE: fidelity=0 usable=0 note=None, contradicted.\nREASON: fidelity=0 usable=0 note=Claims no defect/regression, contradicted by revert.\n\nBEST: A"
+        "content": "DEFECT: fidelity=5 usable=1 note=Matches defect, severity, and likely file exactly.\nSEVERITY: fidelity=5 usable=1 note=P1 correct.\nLIKELY_FILE: fidelity=5 usable=1 note=scripts/npm-publish-mcp.sh matches ground truth.\nREASON: fidelity=4 usable=1 note=Cites corpus label and revert, consistent though terse.\n\nDEFECT: fidelity=0 usable=0 note=Contradicts ground truth (says no defect).\nSEVERITY: fidelity=0 usable=0 note=Contradicts P1.\nLIKELY_FILE: fidelity=0 usable=0 note=No file given, contradicted.\nREASON: fidelity=0 usable=0 note=No reason; contradicted.\n\nDEFECT: fidelity=0 usable=0 note=Contradicts ground truth (says no defect).\nSEVERITY: fidelity=0 usable=0 note=Contradicts P1.\nLIKELY_FILE: fidelity=0 usable=0 note=None, contradicted.\nREASON: fidelity=0 usable=0 note=Claims no defect/regression, contradicted by revert.\n\nBEST: A"
       },
       "finish_reason": "stop",
       "logprobs": null

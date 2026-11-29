@@ -3,10 +3,9 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { judgeDir } from "./lib.mjs";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
-const outDir = path.join(here, "blind-judge");
-const key = JSON.parse(fs.readFileSync(path.join(outDir, "key.json"), "utf8"));
 const slug = (m) => m.replace(/[@/.]/g, "-").replace(/^-/, "");
 
 export function parseVerdict(raw) {
@@ -30,10 +29,11 @@ export function parseVerdict(raw) {
   return out;
 }
 
-export function loadVerdicts() {
+export function loadVerdicts(dir = judgeDir(here)) {
+  const key = JSON.parse(fs.readFileSync(path.join(dir, "key.json"), "utf8"));
   const rows = [];
   for (const p of key.packets) {
-    const f = path.join(outDir, "verdicts", `${p.case.toLowerCase()}-${slug(p.judge)}.raw.txt`);
+    const f = path.join(dir, "verdicts", `${p.case.toLowerCase()}-${slug(p.judge)}.raw.txt`);
     if (!fs.existsSync(f)) continue;
     const parsed = parseVerdict(fs.readFileSync(f, "utf8"));
     const fidelity = {};

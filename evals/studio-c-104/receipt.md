@@ -65,7 +65,7 @@ The stricter gate initially dropped deepseek to 2/6 because only deepseek had ju
 
 ## Review fixes (Codex review of head ad1fb48)
 
-1. `judge.mjs --missing` binds each cached verdict to a SHA-256 fingerprint of the packet plus its label mapping, written only when a judge run succeeds. A changed answer set or shuffle no longer reuses an old verdict. Guard: a mismatched fingerprint is rejected; `--build-only` writes packets but no fingerprint.
+1. `judge.mjs --missing` binds each cached verdict to a SHA-256 fingerprint of the **submitted request body plus label mapping** (instructions, scoring questions, embedded images and candidates), written only when a judge run succeeds. A changed answer set, shuffle, prompt or image invalidates the verdict. Guard: a mismatched fingerprint is rejected; `--build-only` writes packets but no fingerprint.
 2. Judge packets load screenshots from the versioned `requests/*-clef-flash.json` bodies (embedded data URLs), not absolute personal paths, so judging runs on another checkout. The four absolute `C:/Users/frank/...` reads are gone.
 3. `score.mjs` derives the blind-judge summary from `key.json` + `verdicts/*.raw.txt`; nothing is hand-written. **Correction:** the previous summary was wrong for C2 and C7. C2 is a split (clef picks deepseek 3.42 vs baseline 3.10; deepseek picks baseline 5 vs clef 2), not a baseline win at 3.64/2.86. C7 is a split/tie (deepseek says TIE at all 5s; glm picks deepseek 5, baseline 4, clef 5), not a glm win at 4-3. `scorecard.md` now publishes the recorded result.
 4. `run.mjs` treats an invocation as rate-limited only when it failed and the diagnostic contains the 429 signal. A successful response containing `prompt_tokens: 1429` is no longer retried. Guard covers that case.
@@ -77,6 +77,12 @@ The stricter gate initially dropped deepseek to 2/6 because only deepseek had ju
 3. `judge.mjs` and `score.mjs` refuse to run when `normalized.json` is older than any `*.raw.txt` or `*.meta.json`, telling the user to run `extract.mjs` first. The replay sequence is corrected below.
 
 The C2/C7 correction changed no accepted or fidelity number: acceptance is per case × model on artifact plus verdict presence, and the fidelity scores are author-recorded against ground truth. The corrected summary is published as the honest result.
+
+## Final micro-round (Codex review of head b904e33)
+
+1. `judgeDir(here)` in `lib.mjs` is the single resolution point for the judge directory. `judge.mjs`, `score.mjs` and `loadVerdicts` all use it, so `STUDIO_C104_BLIND` selects coverage, verdicts and the summary together. Guard: score with an empty selected dir records no blind cases and never reads the committed one.
+2. Fingerprints now cover the complete submitted request body plus label mapping (instructions, scoring questions, embedded images), not just packet candidates. Every fingerprint changed, so all 12 verdicts were re-judged for real on 2026-11-29. 11 of 12 recorded the same pick; C4's glm judge changed from TIE to baseline, which is still a split. No accepted, fidelity or cost number moved.
+3. `judge.mjs` validates argv before any write or inference: `--help` exits 0 with usage, unknown flags exit 2. Guard covers both.
 
 ## Results
 
@@ -99,6 +105,6 @@ Additional honest limits: C5/C6 payloads have title, body, diffstat and file lis
 
 ## Replay
 
-- Prompt revision: `build-requests.mjs` sha256 `cb7223ae360ef861…`; judge prompt `judge.mjs` sha256 `b96d22933d0c65ae…`; scorer `score.mjs` sha256 `b642621f73b79660…`; runner `run.mjs` sha256 `46ab2cce425002e9…`; extractor `extract.mjs` sha256 `c5a3fafebbda20e7…`; guards `guards.test.mjs` sha256 `fd8910827ad111f6…`; shared helpers `lib.mjs` sha256 `c8a6aa14c412edc0…`; verdict parser `verdicts.mjs` sha256 `cf96855821a474c3…`; cases `cases.jsonl` sha256 `5bf7c63fcbbaa963…`.
+- Prompt revision: `build-requests.mjs` sha256 `cb7223ae360ef861…`; judge prompt `judge.mjs` sha256 `fa094a8aebc4e4b4…`; scorer `score.mjs` sha256 `83ee59ef04fabcbd…`; runner `run.mjs` sha256 `46ab2cce425002e9…`; extractor `extract.mjs` sha256 `c5a3fafebbda20e7…`; guards `guards.test.mjs` sha256 `519bd1dd73b1711d…`; shared helpers `lib.mjs` sha256 `6593d7e844aff50a…`; verdict parser `verdicts.mjs` sha256 `3d233cd77f8ec190…`; cases `cases.jsonl` sha256 `5bf7c63fcbbaa963…`.
 - Model revisions: `@cf/zai-org/glm-5.3`, `@cf/deepseek-ai/deepseek-v4.1-flash-1017`, `@cf/cloudflare/clef-flash`, invoked 2026-11-29 with `cf` 1.0.0-beta.21. Responses carry `created` timestamps in `runs/2026-11-29/`.
 - To replay: `node build-requests.mjs`, then `node run.mjs`, **then `node extract.mjs`**, then `node judge.mjs --missing`, then `node score.mjs`. `judge` and `score` refuse stale artifacts, so `extract` is mandatory after any run. Request bodies are deterministic from the local sources and `%TEMP%/pr{919,624,1157}.json`; re-fetch those with `gh pr view` first.

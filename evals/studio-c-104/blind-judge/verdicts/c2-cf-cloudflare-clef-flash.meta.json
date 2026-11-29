@@ -3,6 +3,6 @@
   "judge": "@cf/cloudflare/clef-flash",
   "attempt": 1,
   "exit_code": 0,
-  "elapsed_ms": 1174,
-  "ran_at": "2026-11-29T17:09:58.337Z"
+  "elapsed_ms": 951,
+  "ran_at": "2026-11-29T17:37:46.074Z"
 }

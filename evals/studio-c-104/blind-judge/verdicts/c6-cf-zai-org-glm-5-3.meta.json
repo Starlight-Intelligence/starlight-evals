@@ -1,8 +1,8 @@
 {
   "case": "C6",
   "judge": "@cf/zai-org/glm-5.3",
-  "attempt": 1,
+  "attempt": 2,
   "exit_code": 0,
-  "elapsed_ms": 2359,
-  "ran_at": "2026-11-29T17:14:00.773Z"
+  "elapsed_ms": 2715,
+  "ran_at": "2026-11-29T17:44:03.197Z"
 }

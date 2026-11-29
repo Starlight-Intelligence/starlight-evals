@@ -4,12 +4,43 @@ import fs from "node:fs";
 import path from "node:path";
 import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
-import { packetFingerprint, shouldReuseVerdict, writeFingerprint, isRateLimitFailure, assertNormalizedFresh } from "./lib.mjs";
+import { requestFingerprint, shouldReuseVerdict, writeFingerprint, isRateLimitFailure, assertNormalizedFresh, judgeDir } from "./lib.mjs";
+
+const USAGE = `Usage: node evals/studio-c-104/judge.mjs [--missing] [--build-only]
+
+  --missing     Reuse a verdict only when its request fingerprint matches
+  --build-only  Write packets and exit; no inference
+  --help, -h    Show this help and exit
+
+Unknown flags exit 2 with no writes and no inference.`;
+
+function parseArgs(argv) {
+  const out = { missing: false, buildOnly: false, help: false };
+  for (const a of argv) {
+    if (a === "--help" || a === "-h") out.help = true;
+    else if (a === "--missing") out.missing = true;
+    else if (a === "--build-only") out.buildOnly = true;
+    else throw Object.assign(new Error(`unknown flag: ${a}`), { exitCode: 2 });
+  }
+  return out;
+}
+
+let args;
+try {
+  args = parseArgs(process.argv.slice(2));
+} catch (err) {
+  console.error(`${err.message}\n\n${USAGE}`);
+  process.exit(err.exitCode || 2);
+}
+if (args.help) {
+  console.log(USAGE);
+  process.exit(0);
+}
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(here, "../..");
 const runDir = process.env.STUDIO_C104_RUNS || path.join(here, "runs", "2026-11-29");
-const outDir = process.env.STUDIO_C104_BLIND || path.join(here, "blind-judge");
+const outDir = judgeDir(here);
 fs.mkdirSync(path.join(outDir, "packets"), { recursive: true });
 fs.mkdirSync(path.join(outDir, "verdicts"), { recursive: true });
 
@@ -179,7 +210,7 @@ Do not reward confidence or length. Penalise claims contradicted by the ground t
     if (!body.reasoning_effort) delete body.reasoning_effort;
     const bfile = `${caseId.toLowerCase()}-judge-${slug(judge)}.json`;
     fs.writeFileSync(path.join(outDir, "packets", bfile), JSON.stringify(body, null, 2));
-    const fingerprint = packetFingerprint(packet, mapping);
+    const fingerprint = requestFingerprint(body, mapping);
     jobs.push({ case: caseId, judge, bodyPath: path.join(outDir, "packets", bfile), packet: pfile, fingerprint });
   }
 }
@@ -187,13 +218,13 @@ fs.writeFileSync(path.join(outDir, "key.json"), JSON.stringify(key, null, 2));
 
 // Build-only mode exists so guards can assert that packet construction does
 // not write verdict fingerprints (only a real judge run may bind one).
-if (process.argv.includes("--build-only")) {
+if (args.buildOnly) {
   console.log(JSON.stringify({ packets: jobs.length, bodyPathExample: jobs[0]?.bodyPath ?? null }));
   process.exit(0);
 }
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
-const onlyMissing = process.argv.includes("--missing");
+const onlyMissing = args.missing;
 const results = [];
 for (const job of jobs) {
   const verdictPath = path.join(outDir, "verdicts", `${job.case.toLowerCase()}-${slug(job.judge)}.raw.txt`);

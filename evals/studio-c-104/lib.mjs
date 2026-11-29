@@ -5,10 +5,17 @@ import path from "node:path";
 
 export const sha256 = (s) => createHash("sha256").update(s).digest("hex");
 
-// A cached verdict is only valid for the exact packet and label mapping it
-// assessed. Any change to the answer set or shuffle invalidates it.
-export function packetFingerprint(packet, mapping) {
-  return sha256(JSON.stringify({ packet, mapping }));
+// One resolution point for the judge output directory. judge.mjs, score.mjs
+// and loadVerdicts must all agree, including under STUDIO_C104_BLIND.
+export function judgeDir(here) {
+  return process.env.STUDIO_C104_BLIND || path.join(here, "blind-judge");
+}
+
+// A cached verdict is only valid for the exact submitted request body and
+// label mapping it assessed. The body covers instructions, scoring questions
+// and embedded images, so any of those changing invalidates the verdict.
+export function requestFingerprint(body, mapping) {
+  return sha256(JSON.stringify({ body, mapping }));
 }
 
 export function shouldReuseVerdict(verdictPath, fingerprintPath, fingerprint) {

@@ -10,7 +10,7 @@ import { mkdtempSync, mkdirSync, writeFileSync, readdirSync, readFileSync, rmSyn
 import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { shouldReuseVerdict, writeFingerprint, isRateLimitFailure, summarizeVerdicts } from "./lib.mjs";
+import { shouldReuseVerdict, writeFingerprint, isRateLimitFailure, summarizeVerdicts, requestFingerprint } from "./lib.mjs";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const NODE = process.execPath;
@@ -209,4 +209,51 @@ test("judge and score refuse stale normalized artifacts", () => {
   rmSync(runs, { recursive: true, force: true });
   rmSync(blind, { recursive: true, force: true });
   rmSync(out, { recursive: true, force: true });
+});
+
+test("score reads the judge directory selected by STUDIO_C104_BLIND", () => {
+  const runs = temp();
+  const blind = temp();
+  const out = temp();
+  writeFileSync(join(runs, "normalized.json"), "[]");
+  const r = spawnSync(NODE, [join(HERE, "score.mjs")], {
+    encoding: "utf8",
+    env: { ...process.env, STUDIO_C104_RUNS: runs, STUDIO_C104_BLIND: blind, STUDIO_C104_OUT: out },
+  });
+  assert.equal(r.status, 0, r.stderr);
+  const card = JSON.parse(readFileSync(join(out, "scorecard.json"), "utf8"));
+  assert.deepEqual(card.blind_judging.cases, [], "must not read the committed blind-judge dir");
+  const inference = card.cases.filter((c) => c.model !== "deterministic-baseline");
+  assert.ok(inference.every((c) => c.score_reason === "no_verdict" || c.score_reason === "no_artifact"));
+  rmSync(runs, { recursive: true, force: true });
+  rmSync(blind, { recursive: true, force: true });
+  rmSync(out, { recursive: true, force: true });
+});
+
+test("request fingerprint changes when the submitted body image array changes", () => {
+  const mapping = [{ label: "A", maker: "model-x" }];
+  const base = { model: "clef-flash", state: "s", questions: {}, images: ["data:image/jpeg;base64,AAA"] };
+  const changed = { ...base, images: ["data:image/jpeg;base64,BBB"] };
+  assert.notEqual(requestFingerprint(base, mapping), requestFingerprint(changed, mapping));
+  assert.equal(requestFingerprint(base, mapping), requestFingerprint(structuredClone(base), mapping));
+});
+
+test("judge --help exits 0 and unknown flags exit 2 with no writes", () => {
+  const blind = temp();
+  const h = spawnSync(NODE, [join(HERE, "judge.mjs"), "--help"], {
+    encoding: "utf8",
+    env: { ...process.env, STUDIO_C104_BLIND: blind },
+  });
+  assert.equal(h.status, 0);
+  assert.match(h.stdout, /Usage:/);
+  assert.deepEqual(readdirSync(blind), []);
+
+  const u = spawnSync(NODE, [join(HERE, "judge.mjs"), "--dry-run"], {
+    encoding: "utf8",
+    env: { ...process.env, STUDIO_C104_BLIND: blind },
+  });
+  assert.equal(u.status, 2);
+  assert.match(u.stderr, /unknown flag: --dry-run/);
+  assert.deepEqual(readdirSync(blind), []);
+  rmSync(blind, { recursive: true, force: true });
 });

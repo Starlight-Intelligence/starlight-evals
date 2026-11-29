@@ -1,14 +1,14 @@
 {
-  "id": "chatcmpl-04b4b482-cfea-4469-8e45-c1f27e0df958",
+  "id": "chatcmpl-8a040ab0-84b8-4767-b83b-7e0cf15a1015",
   "object": "chat.completion",
-  "created": 1795972336,
+  "created": 1795974005,
   "model": "@cf/deepseek-ai/deepseek-v4.1-flash-1017",
   "choices": [
     {
       "index": 0,
       "message": {
         "role": "assistant",
-        "content": "DEFECT: fidelity=0 usable=0 note=Contradicts ground truth (says no defect, no severity)\nSEVERITY: fidelity=0 usable=0 note=Contradicts P0 ground truth\nBEST: C\n\nDEFECT: fidelity=0 usable=0 note=Denies defect contradicted by ground truth\nSEVERITY: fidelity=0 usable=0 note=Denies severity contradicted by P0\nLIKELY_FILE: fidelity=0 usable=0 note=Claims none, contradicts known file\nBEST: C\n\nDEFECT: fidelity=5 usable=1 note=Matches yes\nSEVERITY: fidelity=5 usable=1 note=Matches P0\nLIKELY_FILE: fidelity=5 usable=1 note=Matches exact file\nBEST: C"
+        "content": "DEFECT: fidelity=0 usable=0 note=Contradicts ground truth (says no defect, no severity)\nSEVERITY: fidelity=0 usable=0 note=Contradicts P0 ground truth\nBEST: C\n\n--- C ---\nDEFECT: fidelity=5 usable=1 note=Matches yes\nSEVERITY: fidelity=5 usable=1 note=Matches P0\nLIKELY_FILE: fidelity=5 usable=1 note=Matches exact file path\nBEST: C\n\n--- B ---\nDEFECT: fidelity=0 usable=0 note=Contradicts ground truth, claims no defect\nSEVERITY: fidelity=0 usable=0 note=Contradicts P0\nLIKELY_FILE: fidelity=0 usable=0 note=Wrongly says none\nBEST: C"
       },
       "finish_reason": "stop",
       "logprobs": null
@@ -16,11 +16,11 @@
   ],
   "usage": {
     "prompt_tokens": 301,
-    "completion_tokens": 170,
-    "total_tokens": 471,
+    "completion_tokens": 177,
+    "total_tokens": 478,
     "prompt_tokens_details": {
       "cached_tokens": 192
     },
-    "neurons": 21.622907638549805
+    "neurons": 22.386545181274414
   }
 }

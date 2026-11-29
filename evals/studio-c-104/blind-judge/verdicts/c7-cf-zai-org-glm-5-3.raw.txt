@@ -1,16 +1,16 @@
 {
-  "id": "chatcmpl-f687d2c3-3102-4be9-af78-a560cff7f0d7",
+  "id": "chatcmpl-04f57bec-7b11-4148-a29e-530653afc882",
   "object": "chat.completion",
-  "created": 1795972509,
+  "created": 1795974442,
   "model": "@cf/zai-org/glm-5.3",
   "choices": [
     {
       "index": 0,
       "message": {
         "role": "assistant",
-        "content": "A: fidelity=5 usable=1 note=Correct label with accurate docs-only reasoning\nB: fidelity=4 usable=1 note=Correct label but reason is a bare reference, not a justification\nC: fidelity=5 usable=1 note=Correct label and severity; probabilities add no verification value\n\nBEST: A",
-        "reasoning": "A: correct with reasoning. B: correct but \"Corpus label\" is no reasoning—still correct. C: correct, has probability. All correct labels. A best for substantive reason; B minimal.",
-        "reasoning_content": "A: correct with reasoning. B: correct but \"Corpus label\" is no reasoning—still correct. C: correct, has probability. All correct labels. A best for substantive reason; B minimal."
+        "content": "A: fidelity=5 usable=1 note=correct label with accurate docs-only rationale\nB: fidelity=4 usable=1 note=correct label but reason is a bare corpus citation\nC: fidelity=4 usable=1 note=correct label and severity; confidence values add nothing\n\nBEST: A",
+        "reasoning": "Score A, B, C.",
+        "reasoning_content": "Score A, B, C."
       },
       "finish_reason": "stop",
       "logprobs": null
@@ -18,11 +18,11 @@
   ],
   "usage": {
     "prompt_tokens": 249,
-    "completion_tokens": 109,
-    "total_tokens": 358,
+    "completion_tokens": 70,
+    "total_tokens": 319,
     "prompt_tokens_details": {
       "cached_tokens": 128
     },
-    "neurons": 62.025455474853516
+    "neurons": 46.42545700073242
   }
 }
