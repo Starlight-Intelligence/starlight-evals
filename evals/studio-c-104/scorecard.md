@@ -37,4 +37,14 @@ Prices used for the list estimate (per million tokens): glm-5.3 in $1.40 / out $
 
 ## Blind judging
 
-Seed 10420261129. Packets are in `blind-judge/packets/`, verdicts in `blind-judge/verdicts/`, label mapping in `blind-judge/key.json`. A model never judged its own output.
+Seed 10420261129. Packets are in `blind-judge/packets/`, verdicts in `blind-judge/verdicts/`, label mapping in `blind-judge/key.json`. A model never judged its own output. This table is derived from the recorded verdicts, not hand-written.
+
+| Case | Judge | Picked | Consensus |
+|---|---|---|---|
+| C1 | cloudflare/clef-flash, deepseek-ai/deepseek-v4.1-flash-1017 | cloudflare/clef-flash → deepseek-ai/deepseek-v4.1-flash-1017<br>deepseek-ai/deepseek-v4.1-flash-1017 → deterministic-baseline | split |
+| C2 | cloudflare/clef-flash, deepseek-ai/deepseek-v4.1-flash-1017 | cloudflare/clef-flash → deepseek-ai/deepseek-v4.1-flash-1017<br>deepseek-ai/deepseek-v4.1-flash-1017 → deterministic-baseline | split |
+| C4 | deepseek-ai/deepseek-v4.1-flash-1017, zai-org/glm-5.3 | deepseek-ai/deepseek-v4.1-flash-1017 → zai-org/glm-5.3<br>zai-org/glm-5.3 → TIE | split |
+| C5 | deepseek-ai/deepseek-v4.1-flash-1017, zai-org/glm-5.3 | deepseek-ai/deepseek-v4.1-flash-1017 → deterministic-baseline<br>zai-org/glm-5.3 → deterministic-baseline | unanimous |
+| C6 | deepseek-ai/deepseek-v4.1-flash-1017, zai-org/glm-5.3 | deepseek-ai/deepseek-v4.1-flash-1017 → deterministic-baseline<br>zai-org/glm-5.3 → deterministic-baseline | unanimous |
+| C7 | deepseek-ai/deepseek-v4.1-flash-1017, zai-org/glm-5.3 | deepseek-ai/deepseek-v4.1-flash-1017 → TIE<br>zai-org/glm-5.3 → deepseek-ai/deepseek-v4.1-flash-1017 | split |
+

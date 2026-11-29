@@ -10,6 +10,7 @@ import { mkdtempSync, mkdirSync, writeFileSync, readdirSync, readFileSync, rmSyn
 import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { shouldReuseVerdict, writeFingerprint, isRateLimitFailure, summarizeVerdicts } from "./lib.mjs";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const NODE = process.execPath;
@@ -113,4 +114,53 @@ test("score.mjs awards zero accepted when normalized input is empty", () => {
   assert.ok(rows.every((c) => c.score_reason === "no_artifact" && c.usable_artifact === 0 && c.accepted === 0));
   rmSync(runs, { recursive: true, force: true });
   rmSync(out, { recursive: true, force: true });
+});
+
+test("cached verdict is reused only on a matching packet fingerprint", () => {
+  const dir = temp();
+  const verdict = join(dir, "c2.raw.txt");
+  const fp = join(dir, "c2.fingerprint.json");
+  writeFileSync(verdict, "{}");
+  writeFingerprint(fp, "old-packet-hash");
+  assert.equal(shouldReuseVerdict(verdict, fp, "new-packet-hash"), false);
+  assert.equal(shouldReuseVerdict(verdict, fp, "old-packet-hash"), true);
+  rmSync(dir, { recursive: true, force: true });
+});
+
+test("blind-judge summary is derived from verdicts and records a split", () => {
+  // C2's two judges actually disagree: clef picks deepseek, deepseek picks baseline.
+  const rows = [
+    { case: "C2", judge: "clef-flash", best_label: "A", best_maker: "deepseek-v4.1-flash", fidelity: { "deepseek-v4.1-flash": 3.42, baseline: 3.1 } },
+    { case: "C2", judge: "deepseek-v4.1-flash", best_label: "B", best_maker: "baseline", fidelity: { clef: 2, baseline: 5 } },
+  ];
+  const summary = summarizeVerdicts(rows);
+  assert.equal(summary.length, 1);
+  assert.equal(summary[0].consensus, "split");
+  assert.deepEqual(new Set(summary[0].winners), new Set(["deepseek-v4.1-flash", "baseline"]));
+  // C7 is a unanimous tie, not a glm win.
+  const tie = summarizeVerdicts([
+    { case: "C7", judge: "deepseek-v4.1-flash", best_maker: "TIE", fidelity: {} },
+    { case: "C7", judge: "glm-5.3", best_maker: "TIE", fidelity: {} },
+  ]);
+  assert.equal(tie[0].consensus, "tie");
+});
+
+test("a successful response containing 1429 tokens is not treated as a rate limit", () => {
+  assert.equal(isRateLimitFailure(0, '{"usage":{"prompt_tokens":1429}}'), false);
+  assert.equal(isRateLimitFailure(0, "429 tokens"), false);
+  assert.equal(isRateLimitFailure(1, "[3021] rate limiting: inference request per min rate reached 429 Too Many Requests"), true);
+  assert.equal(isRateLimitFailure(1, "some other failure"), false);
+});
+
+test("judge --build-only writes packets but never a verdict fingerprint", () => {
+  const blind = temp();
+  const r = spawnSync(NODE, [join(HERE, "judge.mjs"), "--build-only"], {
+    encoding: "utf8",
+    env: { ...process.env, STUDIO_C104_BLIND: blind },
+  });
+  assert.equal(r.status, 0, r.stderr);
+  const verdicts = readdirSync(join(blind, "verdicts"));
+  assert.ok(verdicts.every((f) => !f.endsWith(".fingerprint.json")), "packet build must not bind a verdict");
+  assert.ok(readdirSync(join(blind, "packets")).length > 0);
+  rmSync(blind, { recursive: true, force: true });
 });

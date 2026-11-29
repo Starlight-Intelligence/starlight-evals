@@ -6,6 +6,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
+import { isRateLimitFailure } from "./lib.mjs";
 
 const USAGE = `Usage: node evals/studio-c-104/run.mjs [--only C1,C5] [--model glm]
 
@@ -88,7 +89,7 @@ async function runOne(job) {
     const stderr = res.stderr || "";
     const code = res.status;
     const combined = stdout + "\n" + stderr;
-    const rateLimited = /429|rate limiting|Too Many Requests/i.test(combined);
+    const rateLimited = isRateLimitFailure(code, combined);
 
     const meta = {
       case: job.case,

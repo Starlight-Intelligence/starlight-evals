@@ -1,0 +1,6 @@
+{
+  "fingerprint": "c120dfe08ad8dbeba841dd07cd13e307607daa0c63d5db78a6b820efa4a77794",
+  "case": "C1",
+  "judge": "@cf/cloudflare/clef-flash",
+  "packet": "c1-judge-cf-cloudflare-clef-flash.packet.json"
+}

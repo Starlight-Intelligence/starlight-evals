@@ -1,0 +1,6 @@
+{
+  "fingerprint": "20ed081fcd26ff17f4760eaea063e68c04f3a5ebb58d4956ec15b87111e369b6",
+  "case": "C1",
+  "judge": "@cf/deepseek-ai/deepseek-v4.1-flash-1017",
+  "packet": "c1-judge-cf-deepseek-ai-deepseek-v4-1-flash-1017.packet.json"
+}

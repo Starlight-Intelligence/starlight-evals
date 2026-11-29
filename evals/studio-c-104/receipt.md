@@ -38,9 +38,9 @@ Six cases, all Frank-owned (gencreator.ai, frankx.ai-vercel-website, Arcanea-Lab
 | `node evals/studio-c-104/run.mjs --only C1,C2,C4,C5,C6` | partially completed inside a 25-minute tool timeout; 12/15 ok, glm C1/C2 failed (400), the last three clef calls were resumed separately |
 | `node evals/studio-c-104/run.mjs --only C4,C5,C6 --model clef` | 3/3 ok (PowerShell wrapper printed exit 1 from a Node DEP0190 stderr warning; the runner reported `done: 3/3 ok`) |
 | `node evals/studio-c-104/extract.mjs` | exit 0, 18 rows normalized |
-| `node evals/studio-c-104/judge.mjs` | exit 0, 12/12 judge calls ok (two judges per text case, cross-family coverage) |
-| `node evals/studio-c-104/score.mjs` | exit 0, wrote scorecard.json + scorecard.md |
-| `node --test evals/studio-c-104/guards.test.mjs` | exit 0, 6/6 guards pass |
+| `node evals/studio-c-104/judge.mjs --missing` | exit 0, 12/12 re-judged because no verdict fingerprint matched; a second run skips all 12 |
+| `node evals/studio-c-104/score.mjs` | exit 0, wrote scorecard.json + scorecard.md from recorded verdicts |
+| `node --test evals/studio-c-104/guards.test.mjs` | exit 0, 10/10 guards pass |
 
 Per-call exit codes are in `runs/2026-11-29/<model>/*.meta.json`; verbatim errors are in `*.attemptN.err.txt`.
 
@@ -55,7 +55,7 @@ Per-call exit codes are in `runs/2026-11-29/<model>/*.meta.json`; verbatim error
 
 ## Blind judging
 
-Seed **10420261129**. Packets strip authorship, shuffle labels, and each judge is from a different family than every candidate it scores; no model judged its own output. Packet → label mapping is in `blind-judge/key.json`; raw verdicts are in `blind-judge/verdicts/`. C1/C2 packets include the screenshots so the judge can check pixels.
+Seed **10420261129**. Packets strip authorship, shuffle labels, and each judge is from a different family than every candidate it scores; no model judged its own output. Packet → label mapping is in `blind-judge/key.json`; raw verdicts are in `blind-judge/verdicts/`, each bound to its packet by a fingerprint. C1/C2 images are read from the versioned request bodies. The summary is derived from those files; C1, C2, C4 and C7 are recorded as split and C5/C6 as unanimous baseline.
 
 ## Review fixes (Codex review of head 5af0d0b)
 
@@ -64,6 +64,15 @@ Seed **10420261129**. Packets strip authorship, shuffle labels, and each judge i
 3. `run.mjs` validates argv before any job selection, network call or file write. `--help` prints usage and exits 0; unknown flags exit 2 with no side effects. Guard: `--help` exits 0 with an untouched runs dir; `--dry-run` exits 2 and writes nothing.
 
 The stricter gate initially dropped deepseek to 2/6 because only deepseek had judged C4–C7, so its own outputs had no cross-family verdict. Four glm judge packets were added for C4–C7; with full coverage the published numbers are unchanged: glm 2/6, deepseek 4/6, clef 1/6, baseline 6/6. No case flipped to `no_artifact` beyond glm's known C1/C2 multimodal failure.
+
+## Review fixes (Codex review of head ad1fb48)
+
+1. `judge.mjs --missing` binds each cached verdict to a SHA-256 fingerprint of the packet plus its label mapping, written only when a judge run succeeds. A changed answer set or shuffle no longer reuses an old verdict. Guard: a mismatched fingerprint is rejected; `--build-only` writes packets but no fingerprint.
+2. Judge packets load screenshots from the versioned `requests/*-clef-flash.json` bodies (embedded data URLs), not absolute personal paths, so judging runs on another checkout. The four absolute `C:/Users/frank/...` reads are gone.
+3. `score.mjs` derives the blind-judge summary from `key.json` + `verdicts/*.raw.txt`; nothing is hand-written. **Correction:** the previous summary was wrong for C2 and C7. C2 is a split (clef picks deepseek 3.42 vs baseline 3.10; deepseek picks baseline 5 vs clef 2), not a baseline win at 3.64/2.86. C7 is a split/tie (deepseek says TIE at all 5s; glm picks deepseek 5, baseline 4, clef 5), not a glm win at 4-3. `scorecard.md` now publishes the recorded result.
+4. `run.mjs` treats an invocation as rate-limited only when it failed and the diagnostic contains the 429 signal. A successful response containing `prompt_tokens: 1429` is no longer retried. Guard covers that case.
+
+The C2/C7 correction changed no accepted or fidelity number: acceptance is per case × model on artifact plus verdict presence, and the fidelity scores are author-recorded against ground truth. The corrected summary is published as the honest result.
 
 ## Results
 
@@ -86,6 +95,6 @@ Additional honest limits: C5/C6 payloads have title, body, diffstat and file lis
 
 ## Replay
 
-- Prompt revision: `build-requests.mjs` sha256 `cb7223ae360ef861…`; judge prompt `judge.mjs` sha256 `5dadbbc1ec7fc496…`; scorer `score.mjs` sha256 `3013f6a41a786c5b…`; runner `run.mjs` sha256 `86505c9b4d267f3f…`; extractor `extract.mjs` sha256 `c5a3fafebbda20e7…`; guards `guards.test.mjs` sha256 `655563e8c235220e…`; cases `cases.jsonl` sha256 `f4601cb26916172c…`.
+- Prompt revision: `build-requests.mjs` sha256 `cb7223ae360ef861…`; judge prompt `judge.mjs` sha256 `1a6328779c1dcdbf…`; scorer `score.mjs` sha256 `87c18a679261941d…`; runner `run.mjs` sha256 `46ab2cce425002e9…`; extractor `extract.mjs` sha256 `c5a3fafebbda20e7…`; guards `guards.test.mjs` sha256 `d0c69ab56f5f7996…`; shared helpers `lib.mjs` sha256 `708f32b4e50c5b7b…`; verdict parser `verdicts.mjs` sha256 `cf96855821a474c3…`; cases `cases.jsonl` sha256 `f4601cb26916172c…`.
 - Model revisions: `@cf/zai-org/glm-5.3`, `@cf/deepseek-ai/deepseek-v4.1-flash-1017`, `@cf/cloudflare/clef-flash`, invoked 2026-11-29 with `cf` 1.0.0-beta.21. Responses carry `created` timestamps in `runs/2026-11-29/`.
 - To replay: rebuild bodies, then `node run.mjs`, `node judge.mjs`, `node score.mjs`. Request bodies are deterministic from the local sources and `%TEMP%/pr{919,624,1157}.json`; re-fetch those with `gh pr view` first.

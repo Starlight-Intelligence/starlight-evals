@@ -1,14 +1,14 @@
 {
-  "id": "chatcmpl-b4e2f1c2-7c4c-4a64-b461-660ca51fb072",
+  "id": "chatcmpl-c0ab8c09-a35a-4413-9b6c-57e901ae60e4",
   "object": "chat.completion",
-  "created": 1795971219,
+  "created": 1795972267,
   "model": "@cf/deepseek-ai/deepseek-v4.1-flash-1017",
   "choices": [
     {
       "index": 0,
       "message": {
         "role": "assistant",
-        "content": "A: fidelity=5 usable=1 note=Matches ground truth precisely, including the added link, truncated title, generic tags, duplicated tldr, and metadata-only regression.\nB: fidelity=2 usable=1 note=Correctly says no improvement but mislabels the change as cosmetic and omits the metadata regressions.\nC: fidelity=4 usable=1 note=Correct on body equivalence and metadata weakening but omits the tldr duplication and lastUpdated shift.\nBEST: A"
+        "content": "A: fidelity=5 usable=1 note=Matches ground truth on all points: unchanged body, one added link, truncated title, generic tags, duplicated tldr, keyword swap.\nB: fidelity=2 usable=1 note=Correctly says no improvement but mislabels change as cosmetic and omits all specific metadata regressions.\nC: fidelity=4 usable=1 note=Correct on body/link and title/tags regressions but omits tldr duplication, keyword swap, and lastUpdated change.\nBEST: A"
       },
       "finish_reason": "stop",
       "logprobs": null
@@ -16,11 +16,11 @@
   ],
   "usage": {
     "prompt_tokens": 621,
-    "completion_tokens": 101,
-    "total_tokens": 722,
+    "completion_tokens": 110,
+    "total_tokens": 731,
     "prompt_tokens_details": {
-      "cached_tokens": 0
+      "cached_tokens": 512
     },
-    "neurons": 27.954547882080078
+    "neurons": 15.251997947692871
   }
 }

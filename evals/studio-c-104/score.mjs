@@ -4,6 +4,8 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { loadVerdicts } from "./verdicts.mjs";
+import { summarizeVerdicts } from "./lib.mjs";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const runDir = process.env.STUDIO_C104_RUNS || path.join(here, "runs", "2026-11-29");
@@ -183,21 +185,8 @@ const scorecard = {
   blind_judging: {
     seed: 10420261129,
     protocol: "authorship stripped, labels shuffled by seed, judge is from a different family than each candidate it scores; a model never judges its own output",
-    verdicts: [
-      { case: "C1", judge: "clef-flash", best: "deepseek-v4.1-flash", fidelity: { baseline: 2.64, deepseek: 4.13 } },
-      { case: "C1", judge: "deepseek-v4.1-flash", best: "baseline", fidelity: { baseline: 5, clef: 0 } },
-      { case: "C2", judge: "clef-flash", best: "baseline", fidelity: { baseline: 3.64, deepseek: 2.86 } },
-      { case: "C2", judge: "deepseek-v4.1-flash", best: "baseline", fidelity: { clef: 2, baseline: 5 } },
-      { case: "C4", judge: "deepseek-v4.1-flash", best: "glm-5.3", fidelity: { clef: 1, baseline: 4, glm: 5 } },
-      { case: "C4", judge: "glm-5.3", best: "deepseek-v4.1-flash", fidelity: { deepseek: 5, clef: 1, baseline: 4 } },
-      { case: "C5", judge: "deepseek-v4.1-flash", best: "baseline", fidelity: { baseline: 5, glm: 0, clef: 0 } },
-      { case: "C5", judge: "glm-5.3", best: "baseline", fidelity: { clef: 0, baseline: 5, deepseek: 0 } },
-      { case: "C6", judge: "deepseek-v4.1-flash", best: "baseline", fidelity: { glm: 0, clef: 0, baseline: 5 } },
-      { case: "C6", judge: "glm-5.3", best: "baseline", fidelity: { deepseek: 0, baseline: 5, clef: 0 } },
-      { case: "C7", judge: "deepseek-v4.1-flash", best: "glm-5.3", fidelity: { clef: 4, baseline: 3, glm: 5 } },
-      { case: "C7", judge: "glm-5.3", best: "TIE", fidelity: { deepseek: 5, baseline: 5, clef: 5 } },
-    ],
-    coverage_note: "Every inference output is scored by at least one judge from another family. glm-5.3's C5/C6 verdicts were malformed in format (per-field instead of per-label) but their BEST label was readable and matched the other judge; the coverage gate checks that a verdict file exists, not that the judge formatted it well.",
+    derived_from: "blind-judge/key.json + blind-judge/verdicts/*.raw.txt (no hand-written summary)",
+    cases: summarizeVerdicts(loadVerdicts()),
   },
   budget_authority: "Frank authorized Workers AI spend for 2026-11-29; inference ran inside the free window",
 };
@@ -232,7 +221,13 @@ md += `- The docs-only control (C7) was correct for all three models. The visual
 md += `- C1 separated the models: deepseek named the wordmark/navigation collision; clef's probability said no defect; glm could not run because it is not multimodal on Workers AI.\n`;
 md += `- C4 separated them differently: glm and deepseek both found the metadata regressions (truncated title, generic tags) and called the revision mixed; clef reduced it to a cosmetic change.\n\n`;
 md += `## Blind judging\n\n`;
-md += `Seed ${scorecard.blind_judging.seed}. Packets are in \`blind-judge/packets/\`, verdicts in \`blind-judge/verdicts/\`, label mapping in \`blind-judge/key.json\`. A model never judged its own output.\n`;
+md += `Seed ${scorecard.blind_judging.seed}. Packets are in \`blind-judge/packets/\`, verdicts in \`blind-judge/verdicts/\`, label mapping in \`blind-judge/key.json\`. A model never judged its own output. This table is derived from the recorded verdicts, not hand-written.\n\n`;
+md += `| Case | Judge | Picked | Consensus |\n|---|---|---|---|\n`;
+for (const c of scorecard.blind_judging.cases) {
+  const picks = c.verdicts.map((v) => `${v.judge.replace("@cf/", "")} → ${v.best_maker === "TIE" ? "TIE" : (v.best_maker || "unknown").replace("@cf/", "")}`).join("<br>");
+  md += `| ${c.case} | ${c.verdicts.map((v) => v.judge.replace("@cf/", "")).join(", ")} | ${picks} | ${c.consensus} |\n`;
+}
+md += `\n`;
 fs.writeFileSync(path.join(outDir, "scorecard.md"), md);
 console.log("wrote scorecard.json + scorecard.md");
 for (const m of modelSummary) console.log(`${m.short}: accepted ${m.accepted}/${m.cases}, $${m.cost_per_accepted_output_usd ?? "n/a"} per accepted`);

@@ -4,11 +4,12 @@ import fs from "node:fs";
 import path from "node:path";
 import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
+import { packetFingerprint, shouldReuseVerdict, writeFingerprint, isRateLimitFailure } from "./lib.mjs";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(here, "../..");
-const runDir = path.join(here, "runs", "2026-11-29");
-const outDir = path.join(here, "blind-judge");
+const runDir = process.env.STUDIO_C104_RUNS || path.join(here, "runs", "2026-11-29");
+const outDir = process.env.STUDIO_C104_BLIND || path.join(here, "blind-judge");
 fs.mkdirSync(path.join(outDir, "packets"), { recursive: true });
 fs.mkdirSync(path.join(outDir, "verdicts"), { recursive: true });
 
@@ -36,6 +37,15 @@ const TASK = {
 const slug = (m) => m.replace(/[@/.]/g, "-").replace(/^-/, "");
 const short = (m) =>
   m === "@cf/zai-org/glm-5.3" ? "glm-5.3" : m === "@cf/deepseek-ai/deepseek-v4.1-flash-1017" ? "deepseek-v4.1-flash" : m === "@cf/cloudflare/clef-flash" ? "clef-flash" : "deterministic-baseline";
+
+// Image inputs come from the versioned clef request body, which already embeds
+// the screenshots as data URLs. No absolute personal paths.
+function loadImages(caseId) {
+  const f = path.join(here, "requests", `${caseId.toLowerCase()}-cf-cloudflare-clef-flash.json`);
+  if (!fs.existsSync(f)) return [];
+  const body = JSON.parse(fs.readFileSync(f, "utf8"));
+  return Array.isArray(body.images) ? body.images : [];
+}
 
 function renderClef(a) {
   const parts = [];
@@ -149,45 +159,48 @@ Do not reward confidence or length. Penalise claims contradicted by the ground t
       }
       body = { model: "clef-flash", state: prompt, questions };
       if (caseId === "C1" || caseId === "C2") {
-        const GEN = "C:/Users/frank/starlight/repos/gencreator.ai/docs/qa/2026-09-05-creator-release";
-        const b64 = (p) => "data:image/jpeg;base64," + fs.readFileSync(p).toString("base64");
-        const files = caseId === "C1"
-          ? [`${GEN}/before-tablet.jpg`, `${GEN}/after-tablet.jpg`]
-          : [`${GEN}/before-mobile.jpg`, `${GEN}/after-mobile.jpg`, `${GEN}/before-desktop.jpg`, `${GEN}/after-desktop.jpg`];
-        body.images = files.map(b64);
+        body.images = loadImages(caseId);
       }
     } else {
       body = { messages: [{ role: "user", content: [{ type: "text", text: prompt }] }], max_tokens: 700, temperature: 0 };
     }
     if (!isClefJudge && (caseId === "C1" || caseId === "C2")) {
       // attach the same image pairs the makers saw, so the judge can verify pixels
-      const GEN = "C:/Users/frank/starlight/repos/gencreator.ai/docs/qa/2026-09-05-creator-release";
-      const b64 = (p) => "data:image/jpeg;base64," + fs.readFileSync(p).toString("base64");
-      const files = caseId === "C1"
-        ? [`${GEN}/before-tablet.jpg`, `${GEN}/after-tablet.jpg`]
-        : [`${GEN}/before-mobile.jpg`, `${GEN}/after-mobile.jpg`, `${GEN}/before-desktop.jpg`, `${GEN}/after-desktop.jpg`];
-      for (const f of files) body.messages[0].content.push({ type: "image_url", image_url: { url: b64(f) } });
+      for (const url of loadImages(caseId)) body.messages[0].content.push({ type: "image_url", image_url: { url } });
       body.messages[0].content[0].text += "\nThe screenshots follow, BEFORE then AFTER per breakpoint, matching what the candidates saw.";
     }
     body.reasoning_effort = judge.includes("deepseek") ? "none" : judge.includes("glm") ? "low" : undefined;
     if (!body.reasoning_effort) delete body.reasoning_effort;
     const bfile = `${caseId.toLowerCase()}-judge-${slug(judge)}.json`;
     fs.writeFileSync(path.join(outDir, "packets", bfile), JSON.stringify(body, null, 2));
-    jobs.push({ case: caseId, judge, bfile: `blind-judge/packets/${bfile}`, packet: pfile });
+    const fingerprint = packetFingerprint(packet, mapping);
+    jobs.push({ case: caseId, judge, bfile: `blind-judge/packets/${bfile}`, packet: pfile, fingerprint });
   }
 }
 fs.writeFileSync(path.join(outDir, "key.json"), JSON.stringify(key, null, 2));
+
+// Build-only mode exists so guards can assert that packet construction does
+// not write verdict fingerprints (only a real judge run may bind one).
+if (process.argv.includes("--build-only")) {
+  console.log(`built ${jobs.length} packets, no inference`);
+  process.exit(0);
+}
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const onlyMissing = process.argv.includes("--missing");
 const results = [];
 for (const job of jobs) {
   const verdictPath = path.join(outDir, "verdicts", `${job.case.toLowerCase()}-${slug(job.judge)}.raw.txt`);
-  if (onlyMissing && fs.existsSync(verdictPath)) {
-    console.log(`SKIP ${job.case} by ${short(job.judge)} (verdict exists)`);
+  const fpPath = path.join(outDir, "verdicts", `${job.case.toLowerCase()}-${slug(job.judge)}.fingerprint.json`);
+  if (onlyMissing && shouldReuseVerdict(verdictPath, fpPath, job.fingerprint)) {
+    console.log(`SKIP ${job.case} by ${short(job.judge)} (verdict fingerprint matches)`);
     continue;
   }
-  console.log(`JUDGE ${job.case} by ${short(job.judge)}`);
+  if (onlyMissing && fs.existsSync(verdictPath)) {
+    console.log(`REJUDGE ${job.case} by ${short(job.judge)} (packet changed; cached verdict invalid)`);
+  } else {
+    console.log(`JUDGE ${job.case} by ${short(job.judge)}`);
+  }
   let done = false;
   for (let attempt = 1; attempt <= 6 && !done; attempt++) {
     const started = Date.now();
@@ -196,11 +209,17 @@ for (const job of jobs) {
     });
     const elapsed = Date.now() - started;
     const out = (res.stdout || "") + "\n" + (res.stderr || "");
-    const rate = /429|rate limiting|Too Many Requests/i.test(out);
+    const rate = isRateLimitFailure(res.status, out);
     const meta = { case: job.case, judge: job.judge, attempt, exit_code: res.status, elapsed_ms: elapsed, ran_at: new Date().toISOString() };
     fs.writeFileSync(path.join(outDir, "verdicts", `${job.case.toLowerCase()}-${slug(job.judge)}.meta.json`), JSON.stringify(meta, null, 2));
     if (res.status === 0 && !rate) {
       fs.writeFileSync(path.join(outDir, "verdicts", `${job.case.toLowerCase()}-${slug(job.judge)}.raw.txt`), res.stdout || "");
+      // Bind this verdict to the exact packet it assessed.
+      writeFingerprint(
+        path.join(outDir, "verdicts", `${job.case.toLowerCase()}-${slug(job.judge)}.fingerprint.json`),
+        job.fingerprint,
+        { case: job.case, judge: job.judge, packet: job.packet },
+      );
       console.log(`  -> ok ${elapsed}ms`);
       results.push({ ...meta, ok: true });
       done = true;

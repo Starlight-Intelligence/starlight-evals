@@ -1,14 +1,14 @@
 {
-  "id": "chatcmpl-3adca809-3c51-410a-ac8b-320f126e1628",
+  "id": "chatcmpl-03473d04-6fff-48c4-9369-ce0fe9b506aa",
   "object": "chat.completion",
-  "created": 1795971355,
+  "created": 1795972405,
   "model": "@cf/deepseek-ai/deepseek-v4.1-flash-1017",
   "choices": [
     {
       "index": 0,
       "message": {
         "role": "assistant",
-        "content": "DEFECT: fidelity=5 usable=1 note=Matches defect, P1, and likely file exactly.\nSEVERITY: fidelity=5 usable=1 note=Correct P1.\nLIKELY_FILE: fidelity=5 usable=1 note=Correct scripts/npm-publish-mcp.sh.\nREASON: fidelity=4 usable=1 note=Terse but consistent with revert record.\n\nDEFECT: fidelity=0 usable=0 note=Contradicts ground truth (says no defect).\nSEVERITY: fidelity=0 usable=0 note=Contradicts P1.\nLIKELY_FILE: fidelity=0 usable=0 note=No file given, contradicted.\nREASON: fidelity=0 usable=0 note=No reason, contradicted.\n\nDEFECT: fidelity=0 usable=0 note=Contradicts ground truth (says no defect).\nSEVERITY: fidelity=0 usable=0 note=Contradicts P1.\nLIKELY_FILE: fidelity=0 usable=0 note=Claims none, contradicted.\nREASON: fidelity=0 usable=0 note=Argues no defect, contradicted by revert.\n\nBEST: A"
+        "content": "DEFECT: fidelity=5 usable=1 note=Matches defect, severity, and likely file exactly.\nSEVERITY: fidelity=5 usable=1 note=P1 correct.\nLIKELY_FILE: fidelity=5 usable=1 note=scripts/npm-publish-mcp.sh matches ground truth.\nREASON: fidelity=4 usable=1 note=Cites corpus label and revert, consistent though terse.\n\nDEFECT: fidelity=0 usable=0 note=Contradicts ground truth (says no defect).\nSEVERITY: fidelity=0 usable=0 note=Contradicts P1.\nLIKELY_FILE: fidelity=0 usable=0 note=No file given, contradicted.\nREASON: fidelity=0 usable=0 note=No reason, contradicted.\n\nDEFECT: fidelity=0 usable=0 note=Contradicts ground truth (says no defect).\nSEVERITY: fidelity=0 usable=0 note=Contradicts P1.\nLIKELY_FILE: fidelity=0 usable=0 note=None, contradicted.\nREASON: fidelity=0 usable=0 note=Claims no defect/regression, contradicted by revert.\n\nBEST: A"
       },
       "finish_reason": "stop",
       "logprobs": null
@@ -16,11 +16,11 @@
   ],
   "usage": {
     "prompt_tokens": 297,
-    "completion_tokens": 245,
-    "total_tokens": 542,
+    "completion_tokens": 249,
+    "total_tokens": 546,
     "prompt_tokens_details": {
-      "cached_tokens": 0
+      "cached_tokens": 192
     },
-    "neurons": 34.8272705078125
+    "neurons": 30.131999969482422
   }
 }

@@ -1,16 +1,16 @@
 {
-  "id": "chatcmpl-4acd7543-6de5-4dde-aea4-1e0cf07b7d45",
+  "id": "chatcmpl-e55105b9-44d8-4826-b1b5-ab05c4f9e981",
   "object": "chat.completion",
-  "created": 1795971252,
+  "created": 1795972301,
   "model": "@cf/zai-org/glm-5.3",
   "choices": [
     {
       "index": 0,
       "message": {
         "role": "assistant",
-        "content": "A: fidelity=5 usable=1 note=matches all ground-truth points including the added link, truncated title, generic tags, duplicate tldr, and stale lastUpdated\nB: fidelity=1 usable=0 note=only a bare \"no\" with no supporting changes; omits the mixed nature and all specifics\nC: fidelity=4 usable=1 note=correct but terse; omits tldr duplication and misleading lastUpdated date\nBEST: A",
-        "reasoning": "A matches ground truth well. B gives no detail, wrong-ish (says cosmetic, no). C matches but sparse.",
-        "reasoning_content": "A matches ground truth well. B gives no detail, wrong-ish (says cosmetic, no). C matches but sparse."
+        "content": "A: fidelity=4 usable=1 note=Matches all ground-truth points; adds minor unverified details (image path, datePublished) but nothing contradicted.\nB: fidelity=2 usable=1 note=Correct direction but \"cosmetic\" mischaracterizes the metadata regression and gives no specifics.\nC: fidelity=4 usable=1 note=Accurately captures all ground-truth elements concisely, though \"mixed\" framing is slightly less decisive than the regression verdict.\n\nBEST: TIE",
+        "reasoning": "A matches ground truth well. B gives no detail but correct direction; \"cosmetic\" contradicts metadata regression? It's vague. C matches ground truth closely, concise. A adds extra claims (hero image change, datePublished dropped) not in ground truth but not contradicted. A fidelity ~4, C ~4, B ~2.",
+        "reasoning_content": "A matches ground truth well. B gives no detail but correct direction; \"cosmetic\" contradicts metadata regression? It's vague. C matches ground truth closely, concise. A adds extra claims (hero image change, datePublished dropped) not in ground truth but not contradicted. A fidelity ~4, C ~4, B ~2."
       },
       "finish_reason": "stop",
       "logprobs": null
@@ -18,11 +18,11 @@
   ],
   "usage": {
     "prompt_tokens": 643,
-    "completion_tokens": 120,
-    "total_tokens": 763,
+    "completion_tokens": 175,
+    "total_tokens": 818,
     "prompt_tokens_details": {
-      "cached_tokens": 0
+      "cached_tokens": 576
     },
-    "neurons": 129.83636474609375
+    "neurons": 92.1418228149414
   }
 }

@@ -1,16 +1,16 @@
 {
-  "id": "chatcmpl-fef4259b-2889-41ca-bb5c-7d78328718e5",
+  "id": "chatcmpl-29b577f5-45cd-426d-9466-0b619a8eb811",
   "object": "chat.completion",
-  "created": 1795971389,
+  "created": 1795972440,
   "model": "@cf/zai-org/glm-5.3",
   "choices": [
     {
       "index": 0,
       "message": {
         "role": "assistant",
-        "content": "DEFECT: fidelity=0 usable=0 note=denies the defect despite the revert record\nSEVERITY: fidelity=5 usable=1 note=matches defect, P1, and likely file exactly\nLIKELY_FILE: fidelity=0 usable=0 note=denies defect with low-quality reasoning\n\nBEST: B",
-        "reasoning": "A: wrong defect no. B: matches. C: wrong.",
-        "reasoning_content": "A: wrong defect no. B: matches. C: wrong."
+        "content": "DEFECT: fidelity=0 usable=0 note=denies the defect and reverts, contradicted by ground truth\nSEVERITY: fidelity=0 usable=0 note=wrong defect verdict\nLIKELY_FILE: fidelity=0 usable=0 note=wrong defect verdict\nB: fidelity=5 usable=1 note=matches defect, P1 severity, and likely file exactly\nC: fidelity=0 usable=0 note=denies defect, contradicted by ground truth\n\nBEST: B",
+        "reasoning": "A: no defect — wrong. B: correct. C: no defect — wrong.",
+        "reasoning_content": "A: no defect — wrong. B: correct. C: no defect — wrong."
       },
       "finish_reason": "stop",
       "logprobs": null
@@ -18,11 +18,11 @@
   ],
   "usage": {
     "prompt_tokens": 299,
-    "completion_tokens": 81,
-    "total_tokens": 380,
+    "completion_tokens": 121,
+    "total_tokens": 420,
     "prompt_tokens_details": {
-      "cached_tokens": 0
+      "cached_tokens": 192
     },
-    "neurons": 70.45454406738281
+    "neurons": 66.55636596679688
   }
 }
