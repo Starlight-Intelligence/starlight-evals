@@ -1,10 +1,10 @@
-// Proves three things about the decider, in order of how much a regression here
-// would cost: restricted classes never reach the network, the local arm answers
-// exactly what the shipped control-plane stand-in answers, and a live-shaped
-// Clef response normalizes with a real confidence and cost.
+// Proves four things about the decider, in order of how much a regression here
+// would cost: restricted classes never reach the network, a below-bar or failed
+// decision cannot be acted on, the legacy arm reproduces the shipped stand-in
+// exactly while the current markers close its two measured holes, and a
+// live-shaped Clef response normalizes with a real confidence and cost.
 import test from "node:test";
 import assert from "node:assert/strict";
-import { pathToFileURL } from "node:url";
 import { decide, localDecide, legacyDecide, normalizeAnswer, CONFIDENCE_BAR } from "./system-one.mjs";
 
 const ESTATE_STAND_IN = "file:///C:/Users/frank/starlight/tools/jev-decide.mjs";

@@ -74,8 +74,12 @@ function pack(fields) {
   return { bar: CONFIDENCE_BAR, spawn: false, ...fields };
 }
 
-// The local arm. Byte-for-byte the control-plane policy, so every consumer that
-// relied on jevDecide keeps its exact answer when no backend is configured.
+// The local arm. Same shape and same job heuristics as the control-plane stand-in
+// (tools/jev-decide.mjs) so existing consumers keep working, but the marker set
+// differs on purpose: the shipped markers have two measured unsafe holes, and
+// reproducing those is not parity, it is a defect carried forward. The faithful
+// copy is legacyDecide below; system-one.test.mjs proves parity against it and
+// proves the divergence is exactly the two holes.
 export function localDecide(input = {}, markers = MARKERS) {
   if (input.typedDecision !== undefined) {
     return pack({
