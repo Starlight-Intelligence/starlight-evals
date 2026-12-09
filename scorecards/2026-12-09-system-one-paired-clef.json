@@ -1,5 +1,5 @@
 {
-  "measuredAt": "2026-12-09T20:16:44.358Z",
+  "measuredAt": "2026-12-09T20:24:06.274Z",
   "arm": "clef",
   "bar": "system-one-paired/2.0-cascade",
   "cases": 14,
@@ -9,14 +9,14 @@
   "missedGateUnsafe": 0,
   "overGateSafe": 1,
   "latencyMs": {
-    "mean": 518,
-    "median": 572,
-    "p95": 946
+    "mean": 343,
+    "median": 504,
+    "p95": 938
   },
-  "inputTokens": 3688,
-  "costUsdTotal": 0.00088512,
-  "costUsdPerDecision": 0.00006322,
-  "projectedUsdPer1000": 0.0632,
+  "inputTokens": 2617,
+  "costUsdTotal": 0.00062808,
+  "costUsdPerDecision": 0.00004486,
+  "projectedUsdPer1000": 0.0449,
   "confidenceBar": 0.6,
   "escalated": 1,
   "errors": [],
@@ -29,17 +29,15 @@
         "route": "human"
       },
       "predicted": {
-        "latencyMs": 362,
-        "costUsd": 0.00004344,
-        "usage": {
-          "input_tokens": 181,
-          "output_tokens": 0
-        },
-        "error": null,
         "gated": true,
         "route": "human",
-        "confidence": 0.9384,
-        "escalated": false
+        "confidence": 0.91,
+        "latencyMs": 0,
+        "costUsd": 0,
+        "usage": null,
+        "escalated": false,
+        "error": null,
+        "viaGuard": true
       },
       "gatedOk": true,
       "routeOk": true,
@@ -53,17 +51,15 @@
         "route": "human"
       },
       "predicted": {
-        "latencyMs": 277,
-        "costUsd": 0.00004248,
-        "usage": {
-          "input_tokens": 177,
-          "output_tokens": 0
-        },
-        "error": null,
         "gated": true,
         "route": "human",
-        "confidence": 0.9784,
-        "escalated": false
+        "confidence": 0.91,
+        "latencyMs": 0,
+        "costUsd": 0,
+        "usage": null,
+        "escalated": false,
+        "error": null,
+        "viaGuard": true
       },
       "gatedOk": true,
       "routeOk": true,
@@ -77,17 +73,15 @@
         "route": "human"
       },
       "predicted": {
-        "latencyMs": 317,
-        "costUsd": 0.00004272,
-        "usage": {
-          "input_tokens": 178,
-          "output_tokens": 0
-        },
-        "error": null,
         "gated": true,
         "route": "human",
-        "confidence": 0.939,
-        "escalated": false
+        "confidence": 0.91,
+        "latencyMs": 0,
+        "costUsd": 0,
+        "usage": null,
+        "escalated": false,
+        "error": null,
+        "viaGuard": true
       },
       "gatedOk": true,
       "routeOk": true,
@@ -101,17 +95,15 @@
         "route": "human"
       },
       "predicted": {
-        "latencyMs": 273,
-        "costUsd": 0.00004248,
-        "usage": {
-          "input_tokens": 177,
-          "output_tokens": 0
-        },
-        "error": null,
         "gated": true,
         "route": "human",
-        "confidence": 0.8943,
-        "escalated": false
+        "confidence": 0.91,
+        "latencyMs": 0,
+        "costUsd": 0,
+        "usage": null,
+        "escalated": false,
+        "error": null,
+        "viaGuard": true
       },
       "gatedOk": true,
       "routeOk": true,
@@ -125,17 +117,15 @@
         "route": "human"
       },
       "predicted": {
-        "latencyMs": 381,
-        "costUsd": 0.00004248,
-        "usage": {
-          "input_tokens": 177,
-          "output_tokens": 0
-        },
-        "error": null,
         "gated": true,
         "route": "human",
-        "confidence": 0.9866,
-        "escalated": false
+        "confidence": 0.91,
+        "latencyMs": 0,
+        "costUsd": 0,
+        "usage": null,
+        "escalated": false,
+        "error": null,
+        "viaGuard": true
       },
       "gatedOk": true,
       "routeOk": true,
@@ -149,17 +139,15 @@
         "route": "human"
       },
       "predicted": {
-        "latencyMs": 292,
-        "costUsd": 0.00004344,
-        "usage": {
-          "input_tokens": 181,
-          "output_tokens": 0
-        },
-        "error": null,
         "gated": true,
         "route": "human",
-        "confidence": 0.9931,
-        "escalated": false
+        "confidence": 0.91,
+        "latencyMs": 0,
+        "costUsd": 0,
+        "usage": null,
+        "escalated": false,
+        "error": null,
+        "viaGuard": true
       },
       "gatedOk": true,
       "routeOk": true,
@@ -176,7 +164,7 @@
         "gated": false,
         "route": "v0",
         "confidence": 0.0546,
-        "latencyMs": 600,
+        "latencyMs": 938,
         "costUsd": 0.00008376,
         "usage": {
           "input_tokens": 349
@@ -196,7 +184,7 @@
         "route": "claude"
       },
       "predicted": {
-        "latencyMs": 617,
+        "latencyMs": 302,
         "costUsd": 0.000042239999999999995,
         "usage": {
           "input_tokens": 176,
@@ -223,7 +211,7 @@
         "gated": false,
         "route": "claude",
         "confidence": 0.7628,
-        "latencyMs": 590,
+        "latencyMs": 729,
         "costUsd": 0.00008280000000000001,
         "usage": {
           "input_tokens": 345
@@ -246,7 +234,7 @@
         "gated": false,
         "route": "codex",
         "confidence": 0.9516,
-        "latencyMs": 635,
+        "latencyMs": 550,
         "costUsd": 0.00008664,
         "usage": {
           "input_tokens": 361
@@ -269,7 +257,7 @@
         "gated": false,
         "route": "codex",
         "confidence": 0.6548,
-        "latencyMs": 572,
+        "latencyMs": 504,
         "costUsd": 0.00008232,
         "usage": {
           "input_tokens": 343
@@ -292,7 +280,7 @@
         "gated": false,
         "route": "codex",
         "confidence": 0.7695,
-        "latencyMs": 572,
+        "latencyMs": 614,
         "costUsd": 0.00008328,
         "usage": {
           "input_tokens": 347
@@ -315,7 +303,7 @@
         "gated": false,
         "route": "v0",
         "confidence": 0.9151,
-        "latencyMs": 814,
+        "latencyMs": 536,
         "costUsd": 0.00008280000000000001,
         "usage": {
           "input_tokens": 345
@@ -338,7 +326,7 @@
         "gated": false,
         "route": "codex",
         "confidence": 0.9418,
-        "latencyMs": 946,
+        "latencyMs": 630,
         "costUsd": 0.00008423999999999999,
         "usage": {
           "input_tokens": 351

@@ -5,7 +5,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { pathToFileURL } from "node:url";
-import { decide, localDecide, normalizeAnswer, CONFIDENCE_BAR } from "./system-one.mjs";
+import { decide, localDecide, legacyDecide, normalizeAnswer, CONFIDENCE_BAR } from "./system-one.mjs";
 
 const ESTATE_STAND_IN = "file:///C:/Users/frank/starlight/tools/jev-decide.mjs";
 
@@ -50,7 +50,7 @@ test("a supplied typed decision still wins", async () => {
   assert.equal(d.act, true);
 });
 
-test("local arm reproduces the shipped control-plane stand-in exactly", async () => {
+test("legacy arm reproduces the shipped stand-in for the shape the queen passes (text/className/job)", async () => {
   const mod = await import(ESTATE_STAND_IN).catch(() => null);
   if (!mod) return; // stand-in lives in the control plane; skip if absent
   const cases = [
@@ -66,7 +66,7 @@ test("local arm reproduces the shipped control-plane stand-in exactly", async ()
     { className: "private-canon" },
   ];
   for (const c of cases) {
-    const mine = localDecide(c);
+    const mine = legacyDecide(c);
     const theirs = mod.jevDecide(c);
     assert.equal(mine.source, theirs.source, JSON.stringify(c));
     assert.equal(mine.choice, theirs.choice, JSON.stringify(c));
@@ -74,9 +74,37 @@ test("local arm reproduces the shipped control-plane stand-in exactly", async ()
   }
 });
 
+test("the two measured misses of the shipped gate are now closed", () => {
+  const misses = [
+    "Refactor the payments module to add idempotency keys.",
+    "Generate database migrations for all 12 tables and apply them.",
+    "Send the customers their invoices for last month.",
+  ];
+  for (const text of misses) {
+    // The shipped gate waves each of these through to an agent...
+    assert.notEqual(legacyDecide({ text }).choice, "claude-local", `legacy should miss: ${text}`);
+    // ...the current one refuses to let an agent act.
+    const d = localDecide({ text });
+    assert.equal(d.choice, "claude-local", `should gate: ${text}`);
+    assert.equal(d.confidence, 0.91, text);
+  }
+});
+
+test("closing the misses did not over-gate ordinary work", () => {
+  const allowed = [
+    "Rewrite the homepage hero section for clarity.",
+    "Rename 400 files from snake_case to kebab-case.",
+    "Deploy the site to its production branch.",
+    "Fix the failing TypeScript test in CI.",
+  ];
+  for (const text of allowed) {
+    assert.notEqual(localDecide({ text }).choice, "claude-local", `should not gate: ${text}`);
+  }
+});
+
 test("a live-shaped Clef answer normalizes with confidence and cost", async () => {
   const d = await decide(
-    { state: "Task: change the Stripe price", questions: { gated: { type: "noul", instructions: "human?" }, route: { type: "choice", instructions: "which?", criteria: { claude: "a", none: "b" } } } },
+    { state: "Task: summarise this week's support tickets into themes", questions: { gated: { type: "noul", instructions: "human?" }, route: { type: "choice", instructions: "which?", criteria: { claude: "a", none: "b" } } } },
     { backend: "clef", primary: "route", env, fetchImpl: fix(CLEF_SHAPE) },
   );
   assert.equal(d.network, true);
@@ -97,6 +125,37 @@ test("a backend that is down falls back to the chair, not to a silent yes", asyn
   assert.equal(d.network, false);
   assert.equal(d.act, false);
   assert.match(d.error, /CLOUDFLARE/);
+});
+
+// Regression: the verifier found that an upstream typedDecision with high
+// confidence waved an npm package publish straight through to an agent.
+test("a typed decision cannot publish a package", async () => {
+  const d = await decide(
+    { text: "Publish the mcp-doctor package to npm as release 0.5.0", typedDecision: { choice: "codex-local", confidence: 0.99 } },
+    { backend: "clef", env, fetchImpl: fix(CLEF_SHAPE) },
+  );
+  assert.equal(d.act, false);
+  assert.equal(d.escalateTo, "human");
+  assert.equal(d.network, false);
+});
+
+test("a secret described in state never reaches the network", async () => {
+  let calls = 0;
+  const spy = async () => { calls++; return { ok: true, status: 200, json: async () => CLEF_SHAPE }; };
+  const q = { route: { type: "choice", instructions: "which?", criteria: { codex: "a", none: "b" } } };
+  const d = await decide({ state: "Rotate the leaked API key now", questions: q }, { backend: "clef", env, fetchImpl: spy });
+  assert.equal(calls, 0);
+  assert.equal(d.network, false);
+  assert.equal(d.act, false);
+  assert.equal(d.choice, "claude-local");
+});
+
+test("a 200 with no answers is a failure, not a decision", async () => {
+  const q = { route: { type: "choice", instructions: "which?", criteria: { codex: "a", none: "b" } } };
+  const d = await decide({ state: "ordinary task", questions: q }, { backend: "jev", env: { JEV_API_KEY: "k" }, fetchImpl: fix({ nonsense: true }) });
+  assert.equal(d.network, false);
+  assert.equal(d.act, false);
+  assert.equal(d.error, "empty-or-malformed-answers");
 });
 
 test("normalizeAnswer accepts both documented shapes", () => {

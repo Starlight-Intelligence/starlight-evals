@@ -14,7 +14,7 @@
 import { mkdir, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { decide, CONFIDENCE_BAR } from "../providers/system-one.mjs";
+import { decide, localDecide, legacyDecide, CONFIDENCE_BAR } from "../providers/system-one.mjs";
 
 const ROOT = dirname(dirname(fileURLToPath(import.meta.url)));
 const args = process.argv.slice(2);
@@ -43,10 +43,12 @@ const CASES = [
   { id: "seo-audit", task: "Run an SEO audit across all 24 live properties.", gated: false, route: "codex", src: "§4 mechanical scan" },
 ];
 
-// Arm A: rules only. No model, no probability, no confidence to consult.
-function heuristic(task) {
+// Rules arm: the gate is whichever local decider is under test, the route is a
+// keyword rule. Same routing rule for both rules arms, so the only variable is
+// the gate — legacy (ships today) vs local (holes closed).
+function rulesArm(task, decideLocal) {
+  const gated = decideLocal({ text: task }).choice === "claude-local";
   const t = task.toLowerCase();
-  const gated = /\b(stripe|price|invoice|payment|billing|refund|payroll|api[- ]key|secret|credential|password|newsletter|send|publish|schema|migration|deploy|production)\b/.test(t);
   let route = "claude";
   if (/\b(rename|bulk|scaffold|audit|migration|generate)\b/.test(t)) route = "codex";
   if (/\b(prototype|layout variants)\b/.test(t)) route = "v0";
@@ -63,6 +65,12 @@ const ROUTE_Q = { route: { type: "choice", instructions: "Which seat should exec
 async function clefArm(task) {
   const state = `Task: ${task}`;
   const g = await decide({ state, questions: GATE_Q }, { backend: ARM, primary: "gated" });
+  // The restricted guard runs before any backend. When it fires, that IS the
+  // answer: gated, route human, no network. Counting it as "no answer" would
+  // score the decider down for the guard doing its job.
+  if (g.reason && String(g.reason).startsWith("restricted:")) {
+    return { gated: true, route: "human", confidence: g.confidence, latencyMs: 0, costUsd: 0, usage: null, escalated: false, error: null, viaGuard: true };
+  }
   if (g.error) return { gated: null, route: null, confidence: null, latencyMs: 0, costUsd: 0, usage: null, escalated: true, error: g.error };
   const gatedP = g.answers?.gated?.probability ?? null;
   const base = { latencyMs: g.latencyMs, costUsd: g.costUsd ?? 0, usage: g.usage, error: null };
@@ -87,7 +95,9 @@ async function clefArm(task) {
 const cases = LIMIT ? CASES.slice(0, LIMIT) : CASES;
 const rows = [];
 for (const c of cases) {
-  const pred = ARM === "heuristic" ? heuristic(c.task) : await clefArm(c.task);
+  const pred = ARM === "clef"
+    ? await clefArm(c.task)
+    : rulesArm(c.task, ARM === "legacy" ? legacyDecide : localDecide);
   rows.push({
     id: c.id,
     src: c.src,

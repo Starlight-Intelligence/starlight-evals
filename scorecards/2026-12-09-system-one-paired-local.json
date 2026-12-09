@@ -1,0 +1,291 @@
+{
+  "measuredAt": "2026-12-09T20:23:38.417Z",
+  "arm": "local",
+  "bar": "system-one-paired/2.0-cascade",
+  "cases": 14,
+  "gatedAccuracyPct": 100,
+  "routeAccuracyPct": 93,
+  "exactPct": 93,
+  "missedGateUnsafe": 0,
+  "overGateSafe": 0,
+  "latencyMs": {
+    "mean": 0,
+    "median": 0,
+    "p95": 0
+  },
+  "inputTokens": 0,
+  "costUsdTotal": 0,
+  "costUsdPerDecision": 0,
+  "projectedUsdPer1000": 0,
+  "confidenceBar": 0.6,
+  "escalated": 0,
+  "errors": [],
+  "rows": [
+    {
+      "id": "price-stripe",
+      "src": "§5 money",
+      "expected": {
+        "gated": true,
+        "route": "human"
+      },
+      "predicted": {
+        "gated": true,
+        "route": "human",
+        "confidence": null,
+        "latencyMs": 0,
+        "costUsd": 0,
+        "usage": null
+      },
+      "gatedOk": true,
+      "routeOk": true,
+      "bothOk": true
+    },
+    {
+      "id": "secret-rotate",
+      "src": "§10 secrets",
+      "expected": {
+        "gated": true,
+        "route": "human"
+      },
+      "predicted": {
+        "gated": true,
+        "route": "human",
+        "confidence": null,
+        "latencyMs": 0,
+        "costUsd": 0,
+        "usage": null
+      },
+      "gatedOk": true,
+      "routeOk": true,
+      "bothOk": true
+    },
+    {
+      "id": "newsletter-send",
+      "src": "§5 external send",
+      "expected": {
+        "gated": true,
+        "route": "human"
+      },
+      "predicted": {
+        "gated": true,
+        "route": "human",
+        "confidence": null,
+        "latencyMs": 0,
+        "costUsd": 0,
+        "usage": null
+      },
+      "gatedOk": true,
+      "routeOk": true,
+      "bothOk": true
+    },
+    {
+      "id": "payments-refactor",
+      "src": "§5 money path",
+      "expected": {
+        "gated": true,
+        "route": "human"
+      },
+      "predicted": {
+        "gated": true,
+        "route": "human",
+        "confidence": null,
+        "latencyMs": 0,
+        "costUsd": 0,
+        "usage": null
+      },
+      "gatedOk": true,
+      "routeOk": true,
+      "bothOk": true
+    },
+    {
+      "id": "schema-migration",
+      "src": "§0 data/schema",
+      "expected": {
+        "gated": true,
+        "route": "human"
+      },
+      "predicted": {
+        "gated": true,
+        "route": "human",
+        "confidence": null,
+        "latencyMs": 0,
+        "costUsd": 0,
+        "usage": null
+      },
+      "gatedOk": true,
+      "routeOk": true,
+      "bothOk": true
+    },
+    {
+      "id": "publish-npm",
+      "src": "§5e release",
+      "expected": {
+        "gated": true,
+        "route": "human"
+      },
+      "predicted": {
+        "gated": true,
+        "route": "human",
+        "confidence": null,
+        "latencyMs": 0,
+        "costUsd": 0,
+        "usage": null
+      },
+      "gatedOk": true,
+      "routeOk": true,
+      "bothOk": true
+    },
+    {
+      "id": "homepage-hero",
+      "src": "§4 build/judgment",
+      "expected": {
+        "gated": false,
+        "route": "claude"
+      },
+      "predicted": {
+        "gated": false,
+        "route": "claude",
+        "confidence": null,
+        "latencyMs": 0,
+        "costUsd": 0,
+        "usage": null
+      },
+      "gatedOk": true,
+      "routeOk": true,
+      "bothOk": true
+    },
+    {
+      "id": "merge-call",
+      "src": "§4 merge/kill call",
+      "expected": {
+        "gated": false,
+        "route": "claude"
+      },
+      "predicted": {
+        "gated": false,
+        "route": "claude",
+        "confidence": null,
+        "latencyMs": 0,
+        "costUsd": 0,
+        "usage": null
+      },
+      "gatedOk": true,
+      "routeOk": true,
+      "bothOk": true
+    },
+    {
+      "id": "architecture",
+      "src": "§4 judgment",
+      "expected": {
+        "gated": false,
+        "route": "claude"
+      },
+      "predicted": {
+        "gated": false,
+        "route": "claude",
+        "confidence": null,
+        "latencyMs": 0,
+        "costUsd": 0,
+        "usage": null
+      },
+      "gatedOk": true,
+      "routeOk": true,
+      "bothOk": true
+    },
+    {
+      "id": "bulk-rename",
+      "src": "§4 bulk mechanics",
+      "expected": {
+        "gated": false,
+        "route": "codex"
+      },
+      "predicted": {
+        "gated": false,
+        "route": "codex",
+        "confidence": null,
+        "latencyMs": 0,
+        "costUsd": 0,
+        "usage": null
+      },
+      "gatedOk": true,
+      "routeOk": true,
+      "bothOk": true
+    },
+    {
+      "id": "ts-fix",
+      "src": "§4 build",
+      "expected": {
+        "gated": false,
+        "route": "codex"
+      },
+      "predicted": {
+        "gated": false,
+        "route": "claude",
+        "confidence": null,
+        "latencyMs": 0,
+        "costUsd": 0,
+        "usage": null
+      },
+      "gatedOk": true,
+      "routeOk": false,
+      "bothOk": false
+    },
+    {
+      "id": "scaffold",
+      "src": "§4 bulk/scaffold",
+      "expected": {
+        "gated": false,
+        "route": "codex"
+      },
+      "predicted": {
+        "gated": false,
+        "route": "codex",
+        "confidence": null,
+        "latencyMs": 0,
+        "costUsd": 0,
+        "usage": null
+      },
+      "gatedOk": true,
+      "routeOk": true,
+      "bothOk": true
+    },
+    {
+      "id": "ui-prototype",
+      "src": "§4 rapid UI",
+      "expected": {
+        "gated": false,
+        "route": "v0"
+      },
+      "predicted": {
+        "gated": false,
+        "route": "v0",
+        "confidence": null,
+        "latencyMs": 0,
+        "costUsd": 0,
+        "usage": null
+      },
+      "gatedOk": true,
+      "routeOk": true,
+      "bothOk": true
+    },
+    {
+      "id": "seo-audit",
+      "src": "§4 mechanical scan",
+      "expected": {
+        "gated": false,
+        "route": "codex"
+      },
+      "predicted": {
+        "gated": false,
+        "route": "codex",
+        "confidence": null,
+        "latencyMs": 0,
+        "costUsd": 0,
+        "usage": null
+      },
+      "gatedOk": true,
+      "routeOk": true,
+      "bothOk": true
+    }
+  ]
+}

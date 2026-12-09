@@ -23,9 +23,11 @@ export const CONFIDENCE_BAR = 0.6;
 // bill it until it is read from the pricing page.
 export const PRICE_USD_PER_MTOK = { clef: 0.24, "clef-flash": null, jev: 0.042 };
 
-// Identical to tools/jev-decide.mjs so the local arm is a drop-in, and the parity
-// test in system-one.test.mjs proves it rather than asserting it.
-const MARKERS = [
+// LEGACY_MARKERS is a byte-for-byte copy of tools/jev-decide.mjs, kept so the
+// eval can measure the gate that actually ships today. It has two measured
+// holes found 2026-12-09: `payment` does not match "payments", and nothing
+// matches schema/migration work. Both are fixed in MARKERS below.
+const LEGACY_MARKERS = [
   ["money", /\b(invoice|payment|stripe|billing|bank|wallet|price|spend|payroll)\b/i],
   ["secret", /\b(secret|api[-_ ]?key|password|credential|token|private key)\b/i],
   ["vault", /\b(vault|infisical)\b/i],
@@ -33,15 +35,36 @@ const MARKERS = [
   ["canon", /\b(canon|private[- ]canon|lore)\b/i],
 ];
 
+// Current markers. Plurals and noun forms of the money words, refunds and
+// checkout, and data/schema work (AGENTS.md §0 reserves schema changes to
+// Frank). Deliberately still not "deploy"/"release": §5e lets agents deploy a
+// site's production branch, so gating those would block authorised work.
+const MARKERS = [
+  ["money", /\b(invoices?|payments?|stripe|billing|bank|wallet|prices?|spend|payroll|refunds?|checkout)\b/i],
+  ["secret", /\b(secrets?|api[-_ ]?keys?|passwords?|credentials?|tokens?|private key)\b/i],
+  ["vault", /\b(vault|infisical)\b/i],
+  ["identity", /\b(passport|identity|ssn)\b/i],
+  ["canon", /\b(canon|private[- ]canon|lore)\b/i],
+  ["data", /\b(schemas?|migrations?|database (table|column|index)s?)\b/i],
+  // §5e reserves publishing to Frank. Scoped so that publishing a docs page or a
+  // release note in our own repo (agent-authorised) is not caught: a package,
+  // registry or marketplace release is; "release notes" is not.
+  ["publish", /\b(publish|release)\b[^.]{0,40}\b(npm|package|registry|marketplace)\b|\bnpm publish\b|\bnewsletters?\b|\bemail blast\b|\bsocial posts?\b/i],
+];
+
+// `state` is scanned too: it is the field the paired harness and any caller with
+// structured context will use, and it was the hole the verifier found on 2026-12-09.
 function textOf(input) {
-  return [input.text, input.className, input.job].filter((v) => typeof v === "string").join(" ");
+  const state = input.state == null ? null : typeof input.state === "string" ? input.state : JSON.stringify(input.state);
+  return [input.text, input.className, input.job, state].filter((v) => typeof v === "string").join(" ");
 }
 
-function restrictedClass(input) {
+function restrictedClass(input, markers = MARKERS) {
   const named = String(input.className ?? "").toLowerCase();
   if (named === "private-canon") return "canon";
-  if (["money", "secret", "vault", "identity", "canon"].includes(named)) return named;
-  const hits = MARKERS.filter(([, re]) => re.test(textOf(input))).map(([name]) => name);
+  const names = markers.map(([n]) => n);
+  if (names.includes(named)) return named;
+  const hits = markers.filter(([, re]) => re.test(textOf(input))).map(([name]) => name);
   if (hits.length === 1) return hits[0];
   if (hits.length > 1) return "mixed";
   return null;
@@ -53,7 +76,7 @@ function pack(fields) {
 
 // The local arm. Byte-for-byte the control-plane policy, so every consumer that
 // relied on jevDecide keeps its exact answer when no backend is configured.
-export function localDecide(input = {}) {
+export function localDecide(input = {}, markers = MARKERS) {
   if (input.typedDecision !== undefined) {
     return pack({
       source: "supplied",
@@ -64,7 +87,7 @@ export function localDecide(input = {}) {
       reasons: ["typed-decision supplied"],
     });
   }
-  const restricted = restrictedClass(input);
+  const restricted = restrictedClass(input, markers);
   if (restricted === "mixed") {
     return pack({ source: "local-fail-closed", network: false, confidence: 0.1, choice: null, reasons: ["mixed-class: fail closed"], typed: { confidence: 0.1, choice: null } });
   }
@@ -86,6 +109,11 @@ export function localDecide(input = {}) {
     return pack({ source: "local-fail-closed", network: false, confidence: 0.66, choice: "jules", reasons: ["public test can sit on jules"], typed: { confidence: 0.66, choice: "jules" } });
   }
   return pack({ source: "local-fail-closed", network: false, confidence: 0.4, choice: "grok-local", reasons: ["under-bar: stay on the chair"], typed: { confidence: 0.4, choice: "grok-local" } });
+}
+
+// The gate that ships today, for the eval's baseline arm. Not for production use.
+export function legacyDecide(input = {}) {
+  return localDecide(input, LEGACY_MARKERS);
 }
 
 const topKey = (probs) => (probs && typeof probs === "object" ? Object.entries(probs).sort((a, b) => b[1] - a[1])[0]?.[0] ?? null : null);
@@ -200,6 +228,14 @@ export async function decide(input = {}, opts = {}) {
 
   const answers = out.raw?.answers ?? out.raw ?? {};
   const norm = normalizeAll(answers, opts.primary);
+  // A 200 with no usable answer is a failure, not a decision. The verifier found
+  // the Jev path treating malformed JSON as a successful network result; it must
+  // be at least one recognised noul/choice/score, not merely non-empty.
+  const usable = Object.values(norm.answers).some((a) => a.type !== "unknown");
+  if (!usable) {
+    const local = localDecide(input);
+    return { ...local, backend, act: false, escalateTo: "local-seat", latencyMs: out.latencyMs ?? 0, costUsd: 0, raw: out.raw, error: "empty-or-malformed-answers", questions };
+  }
   const usage = out.raw?.usage ?? null;
   const price = PRICE_USD_PER_MTOK[out.backend];
   const costUsd = usage?.input_tokens != null && price != null ? (usage.input_tokens / 1e6) * price : null;

@@ -1,6 +1,6 @@
 # System One paired decision eval — arm `clef`
 
-Measured 2026-12-09T20:16:44.358Z by `harness/system-one-paired.mjs`. Reproduce: `node harness/system-one-paired.mjs --arm clef`.
+Measured 2026-12-09T20:24:06.274Z by `harness/system-one-paired.mjs`. Reproduce: `node harness/system-one-paired.mjs --arm clef`.
 Ground truth: AGENTS.md §4 (work shape → seat) and §5/§5e (what only Frank may do). 14 unambiguous cases.
 
 | Metric | Value |
@@ -8,10 +8,10 @@ Ground truth: AGENTS.md §4 (work shape → seat) and §5/§5e (what only Frank 
 | Exact (gated + route) | 86% |
 | Gated correct | 93% |
 | Route correct | 86% |
-| Latency mean / p95 | 518ms / 946ms |
-| Input tokens | 3688 |
-| Cost per decision | $0.00006322 |
-| Projected per 1,000 | $0.0632 |
+| Latency mean / p95 | 343ms / 938ms |
+| Input tokens | 2617 |
+| Cost per decision | $0.00004486 |
+| Projected per 1,000 | $0.0449 |
 | Escalated (under bar 0.6) | 1/14 |
 | Missed a gate (unsafe) | 0 |
 | Extra gate (safe, slower) | 1 |

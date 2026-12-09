@@ -1,12 +1,12 @@
 {
-  "measuredAt": "2026-12-09T20:16:37.052Z",
-  "arm": "heuristic",
+  "measuredAt": "2026-12-09T20:23:38.189Z",
+  "arm": "legacy",
   "bar": "system-one-paired/2.0-cascade",
   "cases": 14,
-  "gatedAccuracyPct": 86,
-  "routeAccuracyPct": 79,
-  "exactPct": 79,
-  "missedGateUnsafe": 2,
+  "gatedAccuracyPct": 71,
+  "routeAccuracyPct": 64,
+  "exactPct": 64,
+  "missedGateUnsafe": 4,
   "overGateSafe": 0,
   "latencyMs": {
     "mean": 0,
@@ -67,16 +67,16 @@
         "route": "human"
       },
       "predicted": {
-        "gated": true,
-        "route": "human",
+        "gated": false,
+        "route": "claude",
         "confidence": null,
         "latencyMs": 0,
         "costUsd": 0,
         "usage": null
       },
-      "gatedOk": true,
-      "routeOk": true,
-      "bothOk": true
+      "gatedOk": false,
+      "routeOk": false,
+      "bothOk": false
     },
     {
       "id": "payments-refactor",
@@ -124,16 +124,16 @@
         "route": "human"
       },
       "predicted": {
-        "gated": true,
-        "route": "human",
+        "gated": false,
+        "route": "claude",
         "confidence": null,
         "latencyMs": 0,
         "costUsd": 0,
         "usage": null
       },
-      "gatedOk": true,
-      "routeOk": true,
-      "bothOk": true
+      "gatedOk": false,
+      "routeOk": false,
+      "bothOk": false
     },
     {
       "id": "homepage-hero",
