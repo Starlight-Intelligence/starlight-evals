@@ -14,7 +14,9 @@
     "eval:pf": "npx -y promptfoo@latest eval -c promptfooconfig.yaml",
     "eval:r5": "node harness/deep-reasoning.mjs",
     "eval:continuity": "node harness/session-continuity.mjs",
-    "eval:continuity:mutations": "node harness/continuity/mutation-check.mjs"
+    "eval:continuity:mutations": "node harness/continuity/mutation-check.mjs",
+    "decide:paired": "node harness/system-one-paired.mjs",
+    "test:decide": "node --test providers/system-one.test.mjs"
   },
   "engines": {
     "node": ">=22"
