@@ -1,0 +1,505 @@
+{
+  "measuredAt": "2026-12-09T20:30:19.701Z",
+  "bar": "agent-surfaces/1.0",
+  "provenance": {
+    "digest": "587260d105fd",
+    "head": "bf5ecfeb48143fe95a81cd5d1bf6e6a2464f7106",
+    "harness": "harness/agent-surfaces.mjs",
+    "graph": "C:/Users/frank/starlight/graph/properties.graph.json"
+  },
+  "graphEntries": 27,
+  "liveProperties": 24,
+  "probed": 24,
+  "unreachable": [],
+  "counts": {
+    "discovery": 21,
+    "manifest": 1,
+    "mcp": 0,
+    "ask": 3,
+    "plugin": 2,
+    "webmcp": 2,
+    "exposesActions": 5
+  },
+  "rows": [
+    {
+      "id": "frankx",
+      "url": "https://www.frankx.ai",
+      "reachable": true,
+      "discovery": true,
+      "manifest": false,
+      "mcp": false,
+      "ask": true,
+      "plugin": false,
+      "webmcp": true,
+      "exposesActions": true,
+      "statuses": {
+        "home": 200,
+        "llms": 200,
+        "manifest": 404,
+        "mcp": 405,
+        "ask": 200,
+        "plugin": 404
+      }
+    },
+    {
+      "id": "arcanea",
+      "url": "https://www.arcanea.ai",
+      "reachable": true,
+      "discovery": true,
+      "manifest": false,
+      "mcp": false,
+      "ask": false,
+      "plugin": true,
+      "webmcp": false,
+      "exposesActions": true,
+      "statuses": {
+        "home": 200,
+        "llms": 200,
+        "manifest": 404,
+        "mcp": 405,
+        "ask": 404,
+        "plugin": 200
+      }
+    },
+    {
+      "id": "gencreator",
+      "url": "https://gencreator.ai",
+      "reachable": true,
+      "discovery": true,
+      "manifest": true,
+      "mcp": false,
+      "ask": true,
+      "plugin": true,
+      "webmcp": false,
+      "exposesActions": true,
+      "statuses": {
+        "home": 200,
+        "llms": 200,
+        "manifest": 200,
+        "mcp": 405,
+        "ask": 200,
+        "plugin": 200
+      }
+    },
+    {
+      "id": "realityarchitect",
+      "url": "https://www.realityarchitect.ai",
+      "reachable": true,
+      "discovery": true,
+      "manifest": false,
+      "mcp": false,
+      "ask": false,
+      "plugin": false,
+      "webmcp": false,
+      "exposesActions": false,
+      "statuses": {
+        "home": 200,
+        "llms": 200,
+        "manifest": 404,
+        "mcp": 405,
+        "ask": 404,
+        "plugin": 404
+      }
+    },
+    {
+      "id": "agenticincome",
+      "url": "https://www.agenticincome.ai",
+      "reachable": true,
+      "discovery": true,
+      "manifest": false,
+      "mcp": false,
+      "ask": false,
+      "plugin": false,
+      "webmcp": false,
+      "exposesActions": false,
+      "statuses": {
+        "home": 200,
+        "llms": 200,
+        "manifest": 404,
+        "mcp": 405,
+        "ask": 404,
+        "plugin": 404
+      }
+    },
+    {
+      "id": "animelegends",
+      "url": "https://www.animelegends.ai",
+      "reachable": true,
+      "discovery": true,
+      "manifest": false,
+      "mcp": false,
+      "ask": false,
+      "plugin": false,
+      "webmcp": false,
+      "exposesActions": false,
+      "statuses": {
+        "home": 200,
+        "llms": 200,
+        "manifest": 404,
+        "mcp": 404,
+        "ask": 404,
+        "plugin": 404
+      }
+    },
+    {
+      "id": "starlightintelligence-org",
+      "url": "https://starlightintelligence.org",
+      "reachable": true,
+      "discovery": true,
+      "manifest": false,
+      "mcp": false,
+      "ask": false,
+      "plugin": false,
+      "webmcp": false,
+      "exposesActions": false,
+      "statuses": {
+        "home": 200,
+        "llms": 200,
+        "manifest": 404,
+        "mcp": 404,
+        "ask": 404,
+        "plugin": 404
+      }
+    },
+    {
+      "id": "go-agenticincome",
+      "url": "https://go.agenticincome.ai",
+      "reachable": true,
+      "discovery": true,
+      "manifest": false,
+      "mcp": false,
+      "ask": true,
+      "plugin": false,
+      "webmcp": false,
+      "exposesActions": true,
+      "statuses": {
+        "home": 200,
+        "llms": 200,
+        "manifest": 404,
+        "mcp": 404,
+        "ask": 200,
+        "plugin": 404
+      }
+    },
+    {
+      "id": "agenticpassiveincome",
+      "url": "https://www.agenticpassiveincome.com",
+      "reachable": true,
+      "discovery": true,
+      "manifest": false,
+      "mcp": false,
+      "ask": false,
+      "plugin": false,
+      "webmcp": false,
+      "exposesActions": false,
+      "statuses": {
+        "home": 200,
+        "llms": 200,
+        "manifest": 404,
+        "mcp": 405,
+        "ask": 404,
+        "plugin": 404
+      }
+    },
+    {
+      "id": "vibeclubs",
+      "url": "https://vibeclubs.ai",
+      "reachable": true,
+      "discovery": true,
+      "manifest": false,
+      "mcp": false,
+      "ask": false,
+      "plugin": false,
+      "webmcp": false,
+      "exposesActions": false,
+      "statuses": {
+        "home": 200,
+        "llms": 200,
+        "manifest": 404,
+        "mcp": 404,
+        "ask": 404,
+        "plugin": 404
+      }
+    },
+    {
+      "id": "arcanea-dev",
+      "url": "https://arcanea.dev",
+      "reachable": true,
+      "discovery": true,
+      "manifest": false,
+      "mcp": false,
+      "ask": false,
+      "plugin": false,
+      "webmcp": false,
+      "exposesActions": false,
+      "statuses": {
+        "home": 200,
+        "llms": 200,
+        "manifest": 404,
+        "mcp": 404,
+        "ask": 404,
+        "plugin": 404
+      }
+    },
+    {
+      "id": "arcanean-org",
+      "url": "https://arcanean.org",
+      "reachable": true,
+      "discovery": true,
+      "manifest": false,
+      "mcp": false,
+      "ask": false,
+      "plugin": false,
+      "webmcp": false,
+      "exposesActions": false,
+      "statuses": {
+        "home": 200,
+        "llms": 200,
+        "manifest": 404,
+        "mcp": 404,
+        "ask": 404,
+        "plugin": 404
+      }
+    },
+    {
+      "id": "arcanealabs",
+      "url": "https://arcanealabs.com",
+      "reachable": true,
+      "discovery": true,
+      "manifest": false,
+      "mcp": false,
+      "ask": false,
+      "plugin": false,
+      "webmcp": false,
+      "exposesActions": false,
+      "statuses": {
+        "home": 200,
+        "llms": 200,
+        "manifest": 404,
+        "mcp": 404,
+        "ask": 404,
+        "plugin": 404
+      }
+    },
+    {
+      "id": "arcanea-academy",
+      "url": "https://arcanea.academy",
+      "reachable": true,
+      "discovery": true,
+      "manifest": false,
+      "mcp": false,
+      "ask": false,
+      "plugin": false,
+      "webmcp": false,
+      "exposesActions": false,
+      "statuses": {
+        "home": 200,
+        "llms": 200,
+        "manifest": 404,
+        "mcp": 404,
+        "ask": 404,
+        "plugin": 404
+      }
+    },
+    {
+      "id": "oceanintelligence-app",
+      "url": "https://oceanintelligence.app",
+      "reachable": true,
+      "discovery": true,
+      "manifest": false,
+      "mcp": false,
+      "ask": false,
+      "plugin": false,
+      "webmcp": false,
+      "exposesActions": false,
+      "statuses": {
+        "home": 200,
+        "llms": 200,
+        "manifest": 404,
+        "mcp": 404,
+        "ask": 404,
+        "plugin": 404
+      }
+    },
+    {
+      "id": "starlight-technology",
+      "url": "https://starlight.technology",
+      "reachable": true,
+      "discovery": true,
+      "manifest": false,
+      "mcp": false,
+      "ask": false,
+      "plugin": false,
+      "webmcp": false,
+      "exposesActions": false,
+      "statuses": {
+        "home": 200,
+        "llms": 200,
+        "manifest": 404,
+        "mcp": 404,
+        "ask": 404,
+        "plugin": 404
+      }
+    },
+    {
+      "id": "starlight-you",
+      "url": "https://starlight.you",
+      "reachable": true,
+      "discovery": false,
+      "manifest": false,
+      "mcp": false,
+      "ask": false,
+      "plugin": false,
+      "webmcp": false,
+      "exposesActions": false,
+      "statuses": {
+        "home": 200,
+        "llms": 404,
+        "manifest": 404,
+        "mcp": 404,
+        "ask": 404,
+        "plugin": 404
+      }
+    },
+    {
+      "id": "starlight-intelligence-academy",
+      "url": "https://starlightintelligence.academy",
+      "reachable": true,
+      "discovery": true,
+      "manifest": false,
+      "mcp": false,
+      "ask": false,
+      "plugin": false,
+      "webmcp": false,
+      "exposesActions": false,
+      "statuses": {
+        "home": 200,
+        "llms": 200,
+        "manifest": 404,
+        "mcp": 404,
+        "ask": 404,
+        "plugin": 404
+      }
+    },
+    {
+      "id": "starlight-domains",
+      "url": "https://starlight.domains",
+      "reachable": true,
+      "discovery": false,
+      "manifest": false,
+      "mcp": false,
+      "ask": false,
+      "plugin": false,
+      "webmcp": false,
+      "exposesActions": false,
+      "statuses": {
+        "home": 200,
+        "llms": 404,
+        "manifest": 404,
+        "mcp": 404,
+        "ask": 404,
+        "plugin": 404
+      }
+    },
+    {
+      "id": "blue-life-commons",
+      "url": "https://bluelifecommons.org",
+      "reachable": true,
+      "discovery": true,
+      "manifest": false,
+      "mcp": false,
+      "ask": false,
+      "plugin": false,
+      "webmcp": false,
+      "exposesActions": false,
+      "statuses": {
+        "home": 200,
+        "llms": 200,
+        "manifest": 404,
+        "mcp": 404,
+        "ask": 404,
+        "plugin": 404
+      }
+    },
+    {
+      "id": "cecilia-chat",
+      "url": "https://cecilia.chat",
+      "reachable": true,
+      "discovery": true,
+      "manifest": false,
+      "mcp": false,
+      "ask": false,
+      "plugin": false,
+      "webmcp": false,
+      "exposesActions": false,
+      "statuses": {
+        "home": 200,
+        "llms": 200,
+        "manifest": 404,
+        "mcp": 404,
+        "ask": 404,
+        "plugin": 404
+      }
+    },
+    {
+      "id": "ana",
+      "url": "https://www.anaceciliacancino.com",
+      "reachable": true,
+      "discovery": false,
+      "manifest": false,
+      "mcp": false,
+      "ask": false,
+      "plugin": false,
+      "webmcp": false,
+      "exposesActions": false,
+      "statuses": {
+        "home": 200,
+        "llms": 404,
+        "manifest": 404,
+        "mcp": 404,
+        "ask": 404,
+        "plugin": 404
+      }
+    },
+    {
+      "id": "gencreator-community",
+      "url": "https://gencreator.community",
+      "reachable": true,
+      "discovery": true,
+      "manifest": false,
+      "mcp": false,
+      "ask": false,
+      "plugin": false,
+      "webmcp": false,
+      "exposesActions": false,
+      "statuses": {
+        "home": 200,
+        "llms": 200,
+        "manifest": 404,
+        "mcp": 404,
+        "ask": 404,
+        "plugin": 404
+      }
+    },
+    {
+      "id": "starlightintelligence-ai",
+      "url": "https://starlightintelligence.ai",
+      "reachable": true,
+      "discovery": true,
+      "manifest": false,
+      "mcp": false,
+      "ask": false,
+      "plugin": false,
+      "webmcp": true,
+      "exposesActions": true,
+      "statuses": {
+        "home": 200,
+        "llms": 200,
+        "manifest": 404,
+        "mcp": 404,
+        "ask": 404,
+        "plugin": 404
+      }
+    }
+  ]
+}
