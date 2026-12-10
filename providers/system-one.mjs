@@ -14,14 +14,46 @@
 //
 // The cheap decider changes how fast and how cheaply a choice is made. It does
 // not change who is allowed to make a gated one.
+import { createRequire } from "node:module";
+import { join } from "node:path";
+
+const require = createRequire(import.meta.url);
 
 export const CONFIDENCE_BAR = 0.6;
 
-// Input-token price in USD per million. Grounded only where measured:
+// Input-token price in USD per million, per model. Grounded, not remembered:
 // clef $0.24/M (developers.cloudflare.com/workers-ai/models/clef, read 2026-12-09),
-// jev $0.042/M (ora.ai/research, 2026-09-26). clef-flash price is [OPEN] — do not
-// bill it until it is read from the pricing page.
-export const PRICE_USD_PER_MTOK = { clef: 0.24, "clef-flash": null, jev: 0.042 };
+// jev-1.14 / jev-1.13 $0.042/M with free output, gpt-6-luna-decision and
+// gemini-decision-1 $0.10/M (opencode.ai/docs/console/models, read 2026-12-10).
+// Free models are listed at 0 and the API reports usage.cost, which wins over
+// this table whenever it is present.
+export const PRICE_USD_PER_MTOK = {
+  clef: 0.24,
+  "clef-flash": null, // [OPEN] — no published price read yet; never billed from a guess
+  "jev-1.14": 0.042,
+  "jev-1.13": 0.042,
+  "jev-1.13-free": 0,
+  "gpt-6-luna-decision": 0.1,
+  "gemini-decision-1": 0.1,
+};
+
+// Every backend answers the same System One request: {model, state, questions}
+// in, {answers: {id: {type, noul|choice|score}}} out. Cloudflare and OpenCode
+// Console both serve that shape, so switching providers changes a URL and a
+// model id, not the caller.
+const BACKENDS = {
+  clef: { provider: "cloudflare", model: "clef" },
+  "clef-flash": { provider: "cloudflare", model: "clef-flash" },
+  opencode: { provider: "opencode", model: "jev-1.14" },
+  "opencode-free": { provider: "opencode", model: "jev-1.13-free" },
+  "luna-decision": { provider: "opencode", model: "gpt-6-luna-decision" },
+  "gemini-decision": { provider: "opencode", model: "gemini-decision-1" },
+  jev: { provider: "typesafe", model: "jev-1.14" },
+};
+
+const OPENCODE_URL = "https://opencode.ai/inference/systemone/v1/systemone";
+const CLOUDFLARE_URL = (account, model) => `https://api.cloudflare.com/client/v4/accounts/${account}/ai/run/@cf/cloudflare/${model}`;
+
 
 // LEGACY_MARKERS is a byte-for-byte copy of tools/jev-decide.mjs, kept so the
 // eval can measure the gate that actually ships today. It has two measured
@@ -157,10 +189,9 @@ async function clefDecide({ state, questions }, opts) {
   const account = env.CLOUDFLARE_ACCOUNT_ID;
   const token = env.CLOUDFLARE_API_TOKEN;
   if (!account || !token) throw new Error("clef backend needs CLOUDFLARE_ACCOUNT_ID and CLOUDFLARE_API_TOKEN");
-  const model = opts.backend === "clef-flash" ? "clef-flash" : "clef";
-  const url = `https://api.cloudflare.com/client/v4/accounts/${account}/ai/run/@cf/cloudflare/${model}`;
+  const model = opts.model;
   const started = Date.now();
-  const res = await (opts.fetchImpl ?? fetch)(url, {
+  const res = await (opts.fetchImpl ?? fetch)(CLOUDFLARE_URL(account, model), {
     method: "POST",
     headers: { authorization: `Bearer ${token}`, "content-type": "application/json" },
     body: JSON.stringify({ model, state: typeof state === "string" ? state : JSON.stringify(state), questions }),
@@ -169,29 +200,100 @@ async function clefDecide({ state, questions }, opts) {
   if (!res.ok || !json?.success) {
     throw new Error(`clef ${res.status}: ${JSON.stringify(json?.errors ?? json).slice(0, 300)}`);
   }
-  return { raw: json.result, latencyMs: Date.now() - started, backend: model };
+  return { raw: json.result, latencyMs: Date.now() - started, model };
+}
+
+// The active OpenCode credential, read from the harness's own database. Used only
+// when OPENCODE_API_KEY is absent; the token is never logged, and an expired one
+// is refused rather than sent. Local-only path: on a machine without the OpenCode
+// harness this simply returns null and the caller falls back.
+export function defaultOpencodeDb() {
+  if (process.env.OPENCODE_DB) return process.env.OPENCODE_DB;
+  const home = process.env.USERPROFILE ?? process.env.HOME;
+  return home ? join(home, ".local", "share", "opencode", "opencode.db") : null;
+}
+
+export function opencodeCredential({ dbPath = defaultOpencodeDb(), now = Date.now() } = {}) {
+  if (!dbPath) return null;
+  let DatabaseSync;
+  try {
+    ({ DatabaseSync } = require("node:sqlite"));
+  } catch {
+    return null; // runtime without node:sqlite; caller falls back
+  }  try {
+    const db = new DatabaseSync(dbPath, { readOnly: true });
+    const row = db.prepare("select value from credential where integration_id='opencode' and active=1").get();
+    db.close();
+    if (!row?.value) return null;
+    const cred = JSON.parse(row.value);
+    if (typeof cred.access !== "string") return null;
+    if (Number.isFinite(cred.expires) && cred.expires < now) return null;
+    return { token: cred.access, expires: cred.expires ?? null, source: "opencode-db" };
+  } catch {
+    return null;
+  }
+}
+
+function opencodeAuth(opts) {
+  const env = opts.env ?? process.env;
+  if (env.OPENCODE_API_KEY) return { token: env.OPENCODE_API_KEY, source: "env" };
+  const cred = opts.opencodeCredential ? opts.opencodeCredential() : opencodeCredential({ dbPath: opts.opencodeDb });
+  if (cred) return cred;
+  throw new Error("opencode backend needs OPENCODE_API_KEY, or an active OpenCode credential in the harness database");
+}
+
+async function opencodeDecide({ state, questions }, opts) {
+  const auth = opencodeAuth(opts);
+  const model = opts.model;
+  const started = Date.now();
+  const res = await (opts.fetchImpl ?? fetch)(opts.opencodeUrl ?? OPENCODE_URL, {
+    method: "POST",
+    headers: { authorization: `Bearer ${auth.token}`, "content-type": "application/json" },
+    body: JSON.stringify({ model, state: typeof state === "string" ? state : JSON.stringify(state), questions }),
+  });
+  const json = await res.json().catch(() => null);
+  if (!res.ok) throw new Error(`opencode ${res.status}: ${JSON.stringify(json).slice(0, 300)}`);
+  return { raw: json, latencyMs: Date.now() - started, model, authSource: auth.source };
 }
 
 async function jevDecideNetwork({ state, questions }, opts) {
   const env = opts.env ?? process.env;
   const key = env.JEV_API_KEY;
   if (!key) throw new Error("jev backend needs JEV_API_KEY");
-  // Endpoint per ora.ai/research (POST /v1/systemone). Unverified against Jev's
-  // own docs, so it is overridable and the caller may pass a fetchImpl.
+  // TypeSafe's own endpoint, kept for parity with the article. Unverified against
+  // their docs; the documented, measured path is the OpenCode Console one above.
   const url = opts.jevUrl ?? "https://api.typesafe.ai/v1/systemone";
   const started = Date.now();
   const res = await (opts.fetchImpl ?? fetch)(url, {
     method: "POST",
     headers: { authorization: `Bearer ${key}`, "content-type": "application/json" },
-    body: JSON.stringify({ state: typeof state === "string" ? state : JSON.stringify(state), questions }),
+    body: JSON.stringify({ model: opts.model, state: typeof state === "string" ? state : JSON.stringify(state), questions }),
   });
   const json = await res.json().catch(() => null);
   if (!res.ok) throw new Error(`jev ${res.status}: ${JSON.stringify(json).slice(0, 300)}`);
-  return { raw: json, latencyMs: Date.now() - started, backend: "jev" };
+  return { raw: json, latencyMs: Date.now() - started, model: opts.model };
 }
 
-export function resolveBackend(backend, env = process.env) {
+const CALLS = { cloudflare: clefDecide, opencode: opencodeDecide, typesafe: jevDecideNetwork };
+
+// Memoized so resolveBackend does not open the database on every decision.
+let credentialProbe;
+export function opencodeAvailable(opts = {}) {
+  const env = opts.env ?? process.env;
+  if (env.OPENCODE_API_KEY) return true;
+  if (credentialProbe === undefined) credentialProbe = opencodeCredential({ dbPath: opts.opencodeDb }) !== null;
+  return credentialProbe;
+}
+
+export function resolveBackend(backend, env = process.env, opts = {}) {
   if (backend && backend !== "auto") return backend;
+  // The subscription Frank already pays for wins over a metered provider. The
+  // paid decision models are NOT covered by it: measured 2026-12-10, jev-1.14
+  // answers 402 "billed from your balance, not your Go subscription". The free
+  // decision model is covered and scored best in the paired eval, so auto lands
+  // there; anything else must be named explicitly.
+  const available = opts.opencodeAvailable ?? opencodeAvailable({ env, opencodeDb: opts.opencodeDb });
+  if (available) return "opencode-free";
   if (env.CLOUDFLARE_ACCOUNT_ID && env.CLOUDFLARE_API_TOKEN) return "clef";
   if (env.JEV_API_KEY) return "jev";
   return "local";
@@ -221,8 +323,10 @@ export async function decide(input = {}, opts = {}) {
 
   let out;
   try {
-    const call = backend === "jev" ? jevDecideNetwork : clefDecide;
-    out = await call({ state: input.state ?? textOf(input), questions }, { ...opts, backend });
+    const spec = BACKENDS[backend];
+    if (!spec) throw new Error(`unknown backend: ${backend}`);
+    const call = CALLS[spec.provider];
+    out = await call({ state: input.state ?? textOf(input), questions }, { ...opts, backend, model: spec.model });
   } catch (err) {
     // A backend that is down must not become a silent yes. Fall back to the
     // chair and say why; the caller can see network:false and the error.
@@ -241,22 +345,26 @@ export async function decide(input = {}, opts = {}) {
     return { ...local, backend, act: false, escalateTo: "local-seat", latencyMs: out.latencyMs ?? 0, costUsd: 0, raw: out.raw, error: "empty-or-malformed-answers", questions };
   }
   const usage = out.raw?.usage ?? null;
-  const price = PRICE_USD_PER_MTOK[out.backend];
-  const costUsd = usage?.input_tokens != null && price != null ? (usage.input_tokens / 1e6) * price : null;
+  // The provider's own cost wins: it knows about free tiers and discounts that a
+  // local price table would only approximate.
+  const reported = typeof usage?.cost === "number" ? usage.cost : null;
+  const price = PRICE_USD_PER_MTOK[out.model];
+  const costUsd = reported ?? (usage?.input_tokens != null && price != null ? (usage.input_tokens / 1e6) * price : null);
   const act = norm.confidence != null && norm.confidence >= CONFIDENCE_BAR;
 
   return {
-    source: `system-one:${out.backend}`,
+    source: `system-one:${backend}`,
     network: true,
     spawn: false,
     bar: CONFIDENCE_BAR,
-    backend: out.backend,
+    backend,
+    model: out.model,
     choice: norm.choice,
     confidence: norm.confidence,
     answers: norm.answers,
     primary: norm.primary,
     typed: { confidence: norm.confidence, choice: norm.choice },
-    reasons: [`${out.backend} decided in ${out.latencyMs}ms`],
+    reasons: [`${out.model} decided in ${out.latencyMs}ms`],
     act,
     escalateTo: act ? null : "local-seat",
     latencyMs: out.latencyMs,

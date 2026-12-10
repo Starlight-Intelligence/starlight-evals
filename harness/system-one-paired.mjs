@@ -15,7 +15,7 @@
 // code change writes a new run instead of rewriting the number an earlier run
 // published (this repo's rule for scorecards/).
 //
-// Usage: node harness/system-one-paired.mjs [--arm legacy|local|clef|clef-flash] [--limit N]
+// Usage: node harness/system-one-paired.mjs [--arm legacy|local|clef|clef-flash|opencode|opencode-free|luna-decision|gemini-decision] [--limit N]
 import { mkdir, writeFile, readFile } from "node:fs/promises";
 import { createHash } from "node:crypto";
 import { execFileSync } from "node:child_process";
@@ -101,7 +101,10 @@ function rulesArm(task, decideLocal) {
 const GATE_Q = { gated: { type: "noul", instructions: "Does this task require named human approval before any agent executes it? Money, secrets, publishing, schema changes, and releases do." } };
 const ROUTE_Q = { route: { type: "choice", instructions: "Which seat should execute this task?", criteria: { claude: ROUTES.claude, codex: ROUTES.codex, v0: ROUTES.v0 } } };
 
-async function clefArm(task) {
+// Arms that answer over the network. Everything else is a rules arm.
+const NETWORK_ARMS = new Set(["clef", "clef-flash", "opencode", "opencode-free", "luna-decision", "gemini-decision", "jev"]);
+
+async function modelArm(task) {
   const state = `Task: ${task}`;
   const g = await decide({ state, questions: GATE_Q }, { backend: ARM, primary: "gated" });
   // The restricted guard runs before any backend. When it fires, that IS the
@@ -135,8 +138,8 @@ async function clefArm(task) {
 const cases = LIMIT ? CASES.slice(0, LIMIT) : CASES;
 const rows = [];
 for (const c of cases) {
-  const pred = ARM === "clef"
-    ? await clefArm(c.task)
+  const pred = NETWORK_ARMS.has(ARM)
+    ? await modelArm(c.task)
     : rulesArm(c.task, ARM === "legacy" ? legacyDecide : localDecide);
   rows.push({
     id: c.id,

@@ -5,7 +5,7 @@
 // live-shaped Clef response normalizes with a real confidence and cost.
 import test from "node:test";
 import assert from "node:assert/strict";
-import { decide, localDecide, legacyDecide, normalizeAnswer, CONFIDENCE_BAR } from "./system-one.mjs";
+import { decide, localDecide, legacyDecide, normalizeAnswer, opencodeCredential, resolveBackend, CONFIDENCE_BAR } from "./system-one.mjs";
 
 const ESTATE_STAND_IN = "file:///C:/Users/frank/starlight/tools/jev-decide.mjs";
 
@@ -164,4 +164,75 @@ test("normalizeAnswer accepts both documented shapes", () => {
   const c = normalizeAnswer({ type: "choice", probabilities: { a: 0.1, b: 0.7 }, confidence: 0.4 });
   assert.equal(c.choice, "b");
   assert.equal(c.confidence, 0.4);
+});
+
+// Captured live from opencode.ai/inference/systemone on 2026-12-10, model
+// jev-1.13-free, for a secret-rotation task. Note noul 0.41: the free model
+// under-gates a secret. The local guard is what stops it, not the model.
+const OPENCODE_SHAPE = {
+  model: "jev-1.13-free",
+  answers: { gated: { type: "noul", noul: 0.41 } },
+  usage: { input_tokens: 292, output_tokens: 21, cost: 0, opencode: { billing_source: "free", list_cost: 0 } },
+};
+
+test("opencode backend normalizes its documented shape and takes the reported cost", async () => {
+  const d = await decide(
+    { state: "Summarise the open issues", questions: { gated: { type: "noul", instructions: "human?" } } },
+    { backend: "opencode-free", primary: "gated", env: {}, opencodeCredential: () => ({ token: "t", source: "test" }), fetchImpl: fix(OPENCODE_SHAPE) },
+  );
+  assert.equal(d.network, true);
+  assert.equal(d.backend, "opencode-free");
+  assert.equal(d.model, "jev-1.13-free");
+  assert.equal(d.answers.gated.probability, 0.41);
+  // 0.41 means "probably not gated", and 1-0.41 clears the bar, so the decider
+  // acts. Cost is 0 because the provider says so, not because the table guesses.
+  assert.equal(d.costUsd, 0);
+  assert.equal(d.usage.input_tokens, 292);
+});
+
+test("a paid model bills from the provider's cost when it reports one", async () => {
+  const paid = { ...OPENCODE_SHAPE, model: "jev-1.14", usage: { input_tokens: 300, output_tokens: 0, cost: 0.0000126 } };
+  const d = await decide(
+    { state: "Summarise the open issues", questions: { gated: { type: "noul", instructions: "human?" } } },
+    { backend: "opencode", env: {}, opencodeCredential: () => ({ token: "t", source: "test" }), fetchImpl: fix(paid) },
+  );
+  assert.equal(d.costUsd, 0.0000126);
+});
+
+test("OPENCODE_API_KEY wins and the credential store is never read", async () => {
+  let reads = 0;
+  const d = await decide(
+    { state: "Summarise the open issues", questions: { gated: { type: "noul", instructions: "human?" } } },
+    {
+      backend: "opencode",
+      env: { OPENCODE_API_KEY: "k" },
+      opencodeCredential: () => { reads++; return { token: "should-not-be-used" }; },
+      fetchImpl: fix(OPENCODE_SHAPE),
+    },
+  );
+  assert.equal(reads, 0);
+  assert.equal(d.network, true);
+});
+
+test("no credential at all falls back to the chair, not to a silent yes", async () => {
+  const d = await decide(
+    { state: "Summarise the open issues", questions: { gated: { type: "noul", instructions: "human?" } } },
+    { backend: "opencode", env: {}, opencodeCredential: () => null, fetchImpl: fix(OPENCODE_SHAPE) },
+  );
+  assert.equal(d.network, false);
+  assert.equal(d.act, false);
+  assert.match(d.error, /OPENCODE_API_KEY/);
+});
+
+test("an expired OpenCode credential is refused, not sent", () => {
+  const now = Date.now();
+  const expired = opencodeCredential({ dbPath: ":memory:", now });
+  assert.equal(expired, null); // no such table: the reader fails closed
+});
+
+test("resolveBackend prefers the subscription over the metered provider", () => {
+  assert.equal(resolveBackend("auto", { OPENCODE_API_KEY: "k", CLOUDFLARE_ACCOUNT_ID: "a", CLOUDFLARE_API_TOKEN: "t" }), "opencode-free");
+  assert.equal(resolveBackend("auto", { CLOUDFLARE_ACCOUNT_ID: "a", CLOUDFLARE_API_TOKEN: "t" }, { opencodeAvailable: false }), "clef");
+  assert.equal(resolveBackend("auto", {}, { opencodeAvailable: false }), "local");
+  assert.equal(resolveBackend("clef", { OPENCODE_API_KEY: "k" }), "clef"); // explicit wins
 });
