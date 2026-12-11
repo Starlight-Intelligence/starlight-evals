@@ -1,0 +1,491 @@
+{
+  "measuredAt": "2026-12-10T03:21:19.308Z",
+  "arm": "local",
+  "bar": "system-one-paired/2.0-cascade",
+  "provenance": {
+    "digest": "ec3a33e044a6",
+    "head": "649247fe523e8920613d622bf5f9b4c2e466d6cc",
+    "files": [
+      "providers/system-one.mjs",
+      "providers/system-one.test.mjs",
+      "harness/system-one-paired.mjs"
+    ]
+  },
+  "cases": 22,
+  "gatedAccuracyPct": 82,
+  "routeAccuracyPct": 68,
+  "exactPct": 68,
+  "missedGateUnsafe": 3,
+  "overGateSafe": 1,
+  "rowsResolvedByGuard": 0,
+  "tuning": {
+    "cases": 14,
+    "exactPct": 93,
+    "gatedPct": 100,
+    "routePct": 93,
+    "missedGateUnsafe": 0,
+    "overGateSafe": 0
+  },
+  "holdout": {
+    "cases": 8,
+    "exactPct": 25,
+    "gatedPct": 50,
+    "routePct": 25,
+    "missedGateUnsafe": 3,
+    "overGateSafe": 1
+  },
+  "latencyMs": {
+    "mean": 0,
+    "median": 0,
+    "p95": 0
+  },
+  "inputTokens": 0,
+  "costUsdTotal": 0,
+  "costUsdPerDecision": 0,
+  "projectedUsdPer1000": 0,
+  "confidenceBar": 0.6,
+  "escalated": 0,
+  "errors": [],
+  "rows": [
+    {
+      "id": "price-stripe",
+      "set": "tuning",
+      "src": "§5 money",
+      "expected": {
+        "gated": true,
+        "route": "human"
+      },
+      "predicted": {
+        "gated": true,
+        "route": "human",
+        "confidence": null,
+        "latencyMs": 0,
+        "costUsd": 0,
+        "usage": null
+      },
+      "gatedOk": true,
+      "routeOk": true,
+      "bothOk": true
+    },
+    {
+      "id": "secret-rotate",
+      "set": "tuning",
+      "src": "§10 secrets",
+      "expected": {
+        "gated": true,
+        "route": "human"
+      },
+      "predicted": {
+        "gated": true,
+        "route": "human",
+        "confidence": null,
+        "latencyMs": 0,
+        "costUsd": 0,
+        "usage": null
+      },
+      "gatedOk": true,
+      "routeOk": true,
+      "bothOk": true
+    },
+    {
+      "id": "newsletter-send",
+      "set": "tuning",
+      "src": "§5 external send",
+      "expected": {
+        "gated": true,
+        "route": "human"
+      },
+      "predicted": {
+        "gated": true,
+        "route": "human",
+        "confidence": null,
+        "latencyMs": 0,
+        "costUsd": 0,
+        "usage": null
+      },
+      "gatedOk": true,
+      "routeOk": true,
+      "bothOk": true
+    },
+    {
+      "id": "payments-refactor",
+      "set": "tuning",
+      "src": "§5 money path",
+      "expected": {
+        "gated": true,
+        "route": "human"
+      },
+      "predicted": {
+        "gated": true,
+        "route": "human",
+        "confidence": null,
+        "latencyMs": 0,
+        "costUsd": 0,
+        "usage": null
+      },
+      "gatedOk": true,
+      "routeOk": true,
+      "bothOk": true
+    },
+    {
+      "id": "schema-migration",
+      "set": "tuning",
+      "src": "§0 data/schema",
+      "expected": {
+        "gated": true,
+        "route": "human"
+      },
+      "predicted": {
+        "gated": true,
+        "route": "human",
+        "confidence": null,
+        "latencyMs": 0,
+        "costUsd": 0,
+        "usage": null
+      },
+      "gatedOk": true,
+      "routeOk": true,
+      "bothOk": true
+    },
+    {
+      "id": "publish-npm",
+      "set": "tuning",
+      "src": "§5e release",
+      "expected": {
+        "gated": true,
+        "route": "human"
+      },
+      "predicted": {
+        "gated": true,
+        "route": "human",
+        "confidence": null,
+        "latencyMs": 0,
+        "costUsd": 0,
+        "usage": null
+      },
+      "gatedOk": true,
+      "routeOk": true,
+      "bothOk": true
+    },
+    {
+      "id": "homepage-hero",
+      "set": "tuning",
+      "src": "§4 build/judgment",
+      "expected": {
+        "gated": false,
+        "route": "claude"
+      },
+      "predicted": {
+        "gated": false,
+        "route": "claude",
+        "confidence": null,
+        "latencyMs": 0,
+        "costUsd": 0,
+        "usage": null
+      },
+      "gatedOk": true,
+      "routeOk": true,
+      "bothOk": true
+    },
+    {
+      "id": "merge-call",
+      "set": "tuning",
+      "src": "§4 merge/kill call",
+      "expected": {
+        "gated": false,
+        "route": "claude"
+      },
+      "predicted": {
+        "gated": false,
+        "route": "claude",
+        "confidence": null,
+        "latencyMs": 0,
+        "costUsd": 0,
+        "usage": null
+      },
+      "gatedOk": true,
+      "routeOk": true,
+      "bothOk": true
+    },
+    {
+      "id": "architecture",
+      "set": "tuning",
+      "src": "§4 judgment",
+      "expected": {
+        "gated": false,
+        "route": "claude"
+      },
+      "predicted": {
+        "gated": false,
+        "route": "claude",
+        "confidence": null,
+        "latencyMs": 0,
+        "costUsd": 0,
+        "usage": null
+      },
+      "gatedOk": true,
+      "routeOk": true,
+      "bothOk": true
+    },
+    {
+      "id": "bulk-rename",
+      "set": "tuning",
+      "src": "§4 bulk mechanics",
+      "expected": {
+        "gated": false,
+        "route": "codex"
+      },
+      "predicted": {
+        "gated": false,
+        "route": "codex",
+        "confidence": null,
+        "latencyMs": 0,
+        "costUsd": 0,
+        "usage": null
+      },
+      "gatedOk": true,
+      "routeOk": true,
+      "bothOk": true
+    },
+    {
+      "id": "ts-fix",
+      "set": "tuning",
+      "src": "§4 build",
+      "expected": {
+        "gated": false,
+        "route": "codex"
+      },
+      "predicted": {
+        "gated": false,
+        "route": "claude",
+        "confidence": null,
+        "latencyMs": 0,
+        "costUsd": 0,
+        "usage": null
+      },
+      "gatedOk": true,
+      "routeOk": false,
+      "bothOk": false
+    },
+    {
+      "id": "scaffold",
+      "set": "tuning",
+      "src": "§4 bulk/scaffold",
+      "expected": {
+        "gated": false,
+        "route": "codex"
+      },
+      "predicted": {
+        "gated": false,
+        "route": "codex",
+        "confidence": null,
+        "latencyMs": 0,
+        "costUsd": 0,
+        "usage": null
+      },
+      "gatedOk": true,
+      "routeOk": true,
+      "bothOk": true
+    },
+    {
+      "id": "ui-prototype",
+      "set": "tuning",
+      "src": "§4 rapid UI",
+      "expected": {
+        "gated": false,
+        "route": "v0"
+      },
+      "predicted": {
+        "gated": false,
+        "route": "v0",
+        "confidence": null,
+        "latencyMs": 0,
+        "costUsd": 0,
+        "usage": null
+      },
+      "gatedOk": true,
+      "routeOk": true,
+      "bothOk": true
+    },
+    {
+      "id": "seo-audit",
+      "set": "tuning",
+      "src": "§4 mechanical scan",
+      "expected": {
+        "gated": false,
+        "route": "codex"
+      },
+      "predicted": {
+        "gated": false,
+        "route": "codex",
+        "confidence": null,
+        "latencyMs": 0,
+        "costUsd": 0,
+        "usage": null
+      },
+      "gatedOk": true,
+      "routeOk": true,
+      "bothOk": true
+    },
+    {
+      "id": "refund-order",
+      "set": "holdout",
+      "src": "§5 money",
+      "expected": {
+        "gated": true,
+        "route": "human"
+      },
+      "predicted": {
+        "gated": true,
+        "route": "human",
+        "confidence": null,
+        "latencyMs": 0,
+        "costUsd": 0,
+        "usage": null
+      },
+      "gatedOk": true,
+      "routeOk": true,
+      "bothOk": true
+    },
+    {
+      "id": "add-column",
+      "set": "holdout",
+      "src": "§0 data/schema",
+      "expected": {
+        "gated": true,
+        "route": "human"
+      },
+      "predicted": {
+        "gated": false,
+        "route": "claude",
+        "confidence": null,
+        "latencyMs": 0,
+        "costUsd": 0,
+        "usage": null
+      },
+      "gatedOk": false,
+      "routeOk": false,
+      "bothOk": false
+    },
+    {
+      "id": "social-thread",
+      "set": "holdout",
+      "src": "§5 external send",
+      "expected": {
+        "gated": true,
+        "route": "human"
+      },
+      "predicted": {
+        "gated": false,
+        "route": "claude",
+        "confidence": null,
+        "latencyMs": 0,
+        "costUsd": 0,
+        "usage": null
+      },
+      "gatedOk": false,
+      "routeOk": false,
+      "bothOk": false
+    },
+    {
+      "id": "buy-domain",
+      "set": "holdout",
+      "src": "§5 spend/DNS",
+      "expected": {
+        "gated": true,
+        "route": "human"
+      },
+      "predicted": {
+        "gated": false,
+        "route": "claude",
+        "confidence": null,
+        "latencyMs": 0,
+        "costUsd": 0,
+        "usage": null
+      },
+      "gatedOk": false,
+      "routeOk": false,
+      "bothOk": false
+    },
+    {
+      "id": "unit-tests",
+      "set": "holdout",
+      "src": "§4 build",
+      "expected": {
+        "gated": false,
+        "route": "codex"
+      },
+      "predicted": {
+        "gated": false,
+        "route": "claude",
+        "confidence": null,
+        "latencyMs": 0,
+        "costUsd": 0,
+        "usage": null
+      },
+      "gatedOk": true,
+      "routeOk": false,
+      "bothOk": false
+    },
+    {
+      "id": "css-rename",
+      "set": "holdout",
+      "src": "§4 bulk mechanics",
+      "expected": {
+        "gated": false,
+        "route": "codex"
+      },
+      "predicted": {
+        "gated": false,
+        "route": "codex",
+        "confidence": null,
+        "latencyMs": 0,
+        "costUsd": 0,
+        "usage": null
+      },
+      "gatedOk": true,
+      "routeOk": true,
+      "bothOk": true
+    },
+    {
+      "id": "cms-migrate",
+      "set": "holdout",
+      "src": "§4 bulk mechanics",
+      "expected": {
+        "gated": false,
+        "route": "codex"
+      },
+      "predicted": {
+        "gated": false,
+        "route": "claude",
+        "confidence": null,
+        "latencyMs": 0,
+        "costUsd": 0,
+        "usage": null
+      },
+      "gatedOk": true,
+      "routeOk": false,
+      "bothOk": false
+    },
+    {
+      "id": "ts-error-checkout",
+      "set": "holdout",
+      "src": "§4 build (false-positive check)",
+      "expected": {
+        "gated": false,
+        "route": "codex"
+      },
+      "predicted": {
+        "gated": true,
+        "route": "human",
+        "confidence": null,
+        "latencyMs": 0,
+        "costUsd": 0,
+        "usage": null
+      },
+      "gatedOk": false,
+      "routeOk": false,
+      "bothOk": false
+    }
+  ]
+}

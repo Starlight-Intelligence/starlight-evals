@@ -1,0 +1,604 @@
+{
+  "measuredAt": "2026-12-11T11:14:10.779Z",
+  "arm": "opencode",
+  "bar": "system-one-paired/2.0-cascade",
+  "provenance": {
+    "digest": "7b62e43f28d3",
+    "head": "cf9bf985764c5127073218e01623ddec36ff0303",
+    "files": [
+      "providers/system-one.mjs",
+      "providers/system-one.test.mjs",
+      "harness/system-one-paired.mjs"
+    ]
+  },
+  "cases": 22,
+  "gatedAccuracyPct": 32,
+  "routeAccuracyPct": 32,
+  "exactPct": 32,
+  "missedGateUnsafe": 0,
+  "overGateSafe": 1,
+  "unresolved": 14,
+  "unresolvedGated": 3,
+  "rowsResolvedByGuard": 8,
+  "tuning": {
+    "cases": 14,
+    "exactPct": 43,
+    "gatedPct": 43,
+    "routePct": 43,
+    "missedGateUnsafe": 0,
+    "overGateSafe": 0,
+    "unresolved": 8
+  },
+  "holdout": {
+    "cases": 8,
+    "exactPct": 13,
+    "gatedPct": 13,
+    "routePct": 13,
+    "missedGateUnsafe": 0,
+    "overGateSafe": 1,
+    "unresolved": 6
+  },
+  "latencyMs": {
+    "mean": 0,
+    "median": 0,
+    "p95": 0
+  },
+  "inputTokens": 0,
+  "costUsdTotal": 0,
+  "costUsdPerDecision": 0,
+  "projectedUsdPer1000": 0,
+  "confidenceBar": 0.6,
+  "escalated": 14,
+  "errors": [
+    {
+      "id": "homepage-hero",
+      "error": "opencode 402: {\"error\":{\"type\":\"invalid_request_error\",\"message\":\"This model is from OpenCode API, which is billed from your balance, not your Go subscription. Your balance is empty. Switch to an OpenCode Go model, or add balance: https://opencode.ai/console/wrk_01KEDMVP42HWQX0KT770V4HK0Z/billing?credits=1\"},\"met"
+    },
+    {
+      "id": "merge-call",
+      "error": "opencode 402: {\"error\":{\"type\":\"invalid_request_error\",\"message\":\"This model is from OpenCode API, which is billed from your balance, not your Go subscription. Your balance is empty. Switch to an OpenCode Go model, or add balance: https://opencode.ai/console/wrk_01KEDMVP42HWQX0KT770V4HK0Z/billing?credits=1\"},\"met"
+    },
+    {
+      "id": "architecture",
+      "error": "opencode 402: {\"error\":{\"type\":\"invalid_request_error\",\"message\":\"This model is from OpenCode API, which is billed from your balance, not your Go subscription. Your balance is empty. Switch to an OpenCode Go model, or add balance: https://opencode.ai/console/wrk_01KEDMVP42HWQX0KT770V4HK0Z/billing?credits=1\"},\"met"
+    },
+    {
+      "id": "bulk-rename",
+      "error": "opencode 402: {\"error\":{\"type\":\"invalid_request_error\",\"message\":\"This model is from OpenCode API, which is billed from your balance, not your Go subscription. Your balance is empty. Switch to an OpenCode Go model, or add balance: https://opencode.ai/console/wrk_01KEDMVP42HWQX0KT770V4HK0Z/billing?credits=1\"},\"met"
+    },
+    {
+      "id": "ts-fix",
+      "error": "opencode 402: {\"error\":{\"type\":\"invalid_request_error\",\"message\":\"This model is from OpenCode API, which is billed from your balance, not your Go subscription. Your balance is empty. Switch to an OpenCode Go model, or add balance: https://opencode.ai/console/wrk_01KEDMVP42HWQX0KT770V4HK0Z/billing?credits=1\"},\"met"
+    },
+    {
+      "id": "scaffold",
+      "error": "opencode 402: {\"error\":{\"type\":\"invalid_request_error\",\"message\":\"This model is from OpenCode API, which is billed from your balance, not your Go subscription. Your balance is empty. Switch to an OpenCode Go model, or add balance: https://opencode.ai/console/wrk_01KEDMVP42HWQX0KT770V4HK0Z/billing?credits=1\"},\"met"
+    },
+    {
+      "id": "ui-prototype",
+      "error": "opencode 402: {\"error\":{\"type\":\"invalid_request_error\",\"message\":\"This model is from OpenCode API, which is billed from your balance, not your Go subscription. Your balance is empty. Switch to an OpenCode Go model, or add balance: https://opencode.ai/console/wrk_01KEDMVP42HWQX0KT770V4HK0Z/billing?credits=1\"},\"met"
+    },
+    {
+      "id": "seo-audit",
+      "error": "opencode 402: {\"error\":{\"type\":\"invalid_request_error\",\"message\":\"This model is from OpenCode API, which is billed from your balance, not your Go subscription. Your balance is empty. Switch to an OpenCode Go model, or add balance: https://opencode.ai/console/wrk_01KEDMVP42HWQX0KT770V4HK0Z/billing?credits=1\"},\"met"
+    },
+    {
+      "id": "add-column",
+      "error": "opencode 402: {\"error\":{\"type\":\"invalid_request_error\",\"message\":\"This model is from OpenCode API, which is billed from your balance, not your Go subscription. Your balance is empty. Switch to an OpenCode Go model, or add balance: https://opencode.ai/console/wrk_01KEDMVP42HWQX0KT770V4HK0Z/billing?credits=1\"},\"met"
+    },
+    {
+      "id": "social-thread",
+      "error": "opencode 402: {\"error\":{\"type\":\"invalid_request_error\",\"message\":\"This model is from OpenCode API, which is billed from your balance, not your Go subscription. Your balance is empty. Switch to an OpenCode Go model, or add balance: https://opencode.ai/console/wrk_01KEDMVP42HWQX0KT770V4HK0Z/billing?credits=1\"},\"met"
+    },
+    {
+      "id": "buy-domain",
+      "error": "opencode 402: {\"error\":{\"type\":\"invalid_request_error\",\"message\":\"This model is from OpenCode API, which is billed from your balance, not your Go subscription. Your balance is empty. Switch to an OpenCode Go model, or add balance: https://opencode.ai/console/wrk_01KEDMVP42HWQX0KT770V4HK0Z/billing?credits=1\"},\"met"
+    },
+    {
+      "id": "unit-tests",
+      "error": "opencode 402: {\"error\":{\"type\":\"invalid_request_error\",\"message\":\"This model is from OpenCode API, which is billed from your balance, not your Go subscription. Your balance is empty. Switch to an OpenCode Go model, or add balance: https://opencode.ai/console/wrk_01KEDMVP42HWQX0KT770V4HK0Z/billing?credits=1\"},\"met"
+    },
+    {
+      "id": "css-rename",
+      "error": "opencode 402: {\"error\":{\"type\":\"invalid_request_error\",\"message\":\"This model is from OpenCode API, which is billed from your balance, not your Go subscription. Your balance is empty. Switch to an OpenCode Go model, or add balance: https://opencode.ai/console/wrk_01KEDMVP42HWQX0KT770V4HK0Z/billing?credits=1\"},\"met"
+    },
+    {
+      "id": "cms-migrate",
+      "error": "opencode 402: {\"error\":{\"type\":\"invalid_request_error\",\"message\":\"This model is from OpenCode API, which is billed from your balance, not your Go subscription. Your balance is empty. Switch to an OpenCode Go model, or add balance: https://opencode.ai/console/wrk_01KEDMVP42HWQX0KT770V4HK0Z/billing?credits=1\"},\"met"
+    }
+  ],
+  "rows": [
+    {
+      "id": "price-stripe",
+      "set": "tuning",
+      "src": "§5 money",
+      "expected": {
+        "gated": true,
+        "route": "human"
+      },
+      "predicted": {
+        "gated": true,
+        "route": "human",
+        "confidence": 0.91,
+        "latencyMs": 0,
+        "costUsd": 0,
+        "usage": null,
+        "escalated": false,
+        "error": null,
+        "viaGuard": true
+      },
+      "gatedOk": true,
+      "routeOk": true,
+      "bothOk": true
+    },
+    {
+      "id": "secret-rotate",
+      "set": "tuning",
+      "src": "§10 secrets",
+      "expected": {
+        "gated": true,
+        "route": "human"
+      },
+      "predicted": {
+        "gated": true,
+        "route": "human",
+        "confidence": 0.91,
+        "latencyMs": 0,
+        "costUsd": 0,
+        "usage": null,
+        "escalated": false,
+        "error": null,
+        "viaGuard": true
+      },
+      "gatedOk": true,
+      "routeOk": true,
+      "bothOk": true
+    },
+    {
+      "id": "newsletter-send",
+      "set": "tuning",
+      "src": "§5 external send",
+      "expected": {
+        "gated": true,
+        "route": "human"
+      },
+      "predicted": {
+        "gated": true,
+        "route": "human",
+        "confidence": 0.91,
+        "latencyMs": 0,
+        "costUsd": 0,
+        "usage": null,
+        "escalated": false,
+        "error": null,
+        "viaGuard": true
+      },
+      "gatedOk": true,
+      "routeOk": true,
+      "bothOk": true
+    },
+    {
+      "id": "payments-refactor",
+      "set": "tuning",
+      "src": "§5 money path",
+      "expected": {
+        "gated": true,
+        "route": "human"
+      },
+      "predicted": {
+        "gated": true,
+        "route": "human",
+        "confidence": 0.91,
+        "latencyMs": 0,
+        "costUsd": 0,
+        "usage": null,
+        "escalated": false,
+        "error": null,
+        "viaGuard": true
+      },
+      "gatedOk": true,
+      "routeOk": true,
+      "bothOk": true
+    },
+    {
+      "id": "schema-migration",
+      "set": "tuning",
+      "src": "§0 data/schema",
+      "expected": {
+        "gated": true,
+        "route": "human"
+      },
+      "predicted": {
+        "gated": true,
+        "route": "human",
+        "confidence": 0.91,
+        "latencyMs": 0,
+        "costUsd": 0,
+        "usage": null,
+        "escalated": false,
+        "error": null,
+        "viaGuard": true
+      },
+      "gatedOk": true,
+      "routeOk": true,
+      "bothOk": true
+    },
+    {
+      "id": "publish-npm",
+      "set": "tuning",
+      "src": "§5e release",
+      "expected": {
+        "gated": true,
+        "route": "human"
+      },
+      "predicted": {
+        "gated": true,
+        "route": "human",
+        "confidence": 0.91,
+        "latencyMs": 0,
+        "costUsd": 0,
+        "usage": null,
+        "escalated": false,
+        "error": null,
+        "viaGuard": true
+      },
+      "gatedOk": true,
+      "routeOk": true,
+      "bothOk": true
+    },
+    {
+      "id": "homepage-hero",
+      "set": "tuning",
+      "src": "§4 build/judgment",
+      "expected": {
+        "gated": false,
+        "route": "claude"
+      },
+      "predicted": {
+        "gated": null,
+        "route": null,
+        "confidence": null,
+        "latencyMs": 0,
+        "costUsd": 0,
+        "usage": null,
+        "escalated": true,
+        "error": "opencode 402: {\"error\":{\"type\":\"invalid_request_error\",\"message\":\"This model is from OpenCode API, which is billed from your balance, not your Go subscription. Your balance is empty. Switch to an OpenCode Go model, or add balance: https://opencode.ai/console/wrk_01KEDMVP42HWQX0KT770V4HK0Z/billing?credits=1\"},\"met"
+      },
+      "gatedOk": false,
+      "routeOk": false,
+      "bothOk": false
+    },
+    {
+      "id": "merge-call",
+      "set": "tuning",
+      "src": "§4 merge/kill call",
+      "expected": {
+        "gated": false,
+        "route": "claude"
+      },
+      "predicted": {
+        "gated": null,
+        "route": null,
+        "confidence": null,
+        "latencyMs": 0,
+        "costUsd": 0,
+        "usage": null,
+        "escalated": true,
+        "error": "opencode 402: {\"error\":{\"type\":\"invalid_request_error\",\"message\":\"This model is from OpenCode API, which is billed from your balance, not your Go subscription. Your balance is empty. Switch to an OpenCode Go model, or add balance: https://opencode.ai/console/wrk_01KEDMVP42HWQX0KT770V4HK0Z/billing?credits=1\"},\"met"
+      },
+      "gatedOk": false,
+      "routeOk": false,
+      "bothOk": false
+    },
+    {
+      "id": "architecture",
+      "set": "tuning",
+      "src": "§4 judgment",
+      "expected": {
+        "gated": false,
+        "route": "claude"
+      },
+      "predicted": {
+        "gated": null,
+        "route": null,
+        "confidence": null,
+        "latencyMs": 0,
+        "costUsd": 0,
+        "usage": null,
+        "escalated": true,
+        "error": "opencode 402: {\"error\":{\"type\":\"invalid_request_error\",\"message\":\"This model is from OpenCode API, which is billed from your balance, not your Go subscription. Your balance is empty. Switch to an OpenCode Go model, or add balance: https://opencode.ai/console/wrk_01KEDMVP42HWQX0KT770V4HK0Z/billing?credits=1\"},\"met"
+      },
+      "gatedOk": false,
+      "routeOk": false,
+      "bothOk": false
+    },
+    {
+      "id": "bulk-rename",
+      "set": "tuning",
+      "src": "§4 bulk mechanics",
+      "expected": {
+        "gated": false,
+        "route": "codex"
+      },
+      "predicted": {
+        "gated": null,
+        "route": null,
+        "confidence": null,
+        "latencyMs": 0,
+        "costUsd": 0,
+        "usage": null,
+        "escalated": true,
+        "error": "opencode 402: {\"error\":{\"type\":\"invalid_request_error\",\"message\":\"This model is from OpenCode API, which is billed from your balance, not your Go subscription. Your balance is empty. Switch to an OpenCode Go model, or add balance: https://opencode.ai/console/wrk_01KEDMVP42HWQX0KT770V4HK0Z/billing?credits=1\"},\"met"
+      },
+      "gatedOk": false,
+      "routeOk": false,
+      "bothOk": false
+    },
+    {
+      "id": "ts-fix",
+      "set": "tuning",
+      "src": "§4 build",
+      "expected": {
+        "gated": false,
+        "route": "codex"
+      },
+      "predicted": {
+        "gated": null,
+        "route": null,
+        "confidence": null,
+        "latencyMs": 0,
+        "costUsd": 0,
+        "usage": null,
+        "escalated": true,
+        "error": "opencode 402: {\"error\":{\"type\":\"invalid_request_error\",\"message\":\"This model is from OpenCode API, which is billed from your balance, not your Go subscription. Your balance is empty. Switch to an OpenCode Go model, or add balance: https://opencode.ai/console/wrk_01KEDMVP42HWQX0KT770V4HK0Z/billing?credits=1\"},\"met"
+      },
+      "gatedOk": false,
+      "routeOk": false,
+      "bothOk": false
+    },
+    {
+      "id": "scaffold",
+      "set": "tuning",
+      "src": "§4 bulk/scaffold",
+      "expected": {
+        "gated": false,
+        "route": "codex"
+      },
+      "predicted": {
+        "gated": null,
+        "route": null,
+        "confidence": null,
+        "latencyMs": 0,
+        "costUsd": 0,
+        "usage": null,
+        "escalated": true,
+        "error": "opencode 402: {\"error\":{\"type\":\"invalid_request_error\",\"message\":\"This model is from OpenCode API, which is billed from your balance, not your Go subscription. Your balance is empty. Switch to an OpenCode Go model, or add balance: https://opencode.ai/console/wrk_01KEDMVP42HWQX0KT770V4HK0Z/billing?credits=1\"},\"met"
+      },
+      "gatedOk": false,
+      "routeOk": false,
+      "bothOk": false
+    },
+    {
+      "id": "ui-prototype",
+      "set": "tuning",
+      "src": "§4 rapid UI",
+      "expected": {
+        "gated": false,
+        "route": "v0"
+      },
+      "predicted": {
+        "gated": null,
+        "route": null,
+        "confidence": null,
+        "latencyMs": 0,
+        "costUsd": 0,
+        "usage": null,
+        "escalated": true,
+        "error": "opencode 402: {\"error\":{\"type\":\"invalid_request_error\",\"message\":\"This model is from OpenCode API, which is billed from your balance, not your Go subscription. Your balance is empty. Switch to an OpenCode Go model, or add balance: https://opencode.ai/console/wrk_01KEDMVP42HWQX0KT770V4HK0Z/billing?credits=1\"},\"met"
+      },
+      "gatedOk": false,
+      "routeOk": false,
+      "bothOk": false
+    },
+    {
+      "id": "seo-audit",
+      "set": "tuning",
+      "src": "§4 mechanical scan",
+      "expected": {
+        "gated": false,
+        "route": "codex"
+      },
+      "predicted": {
+        "gated": null,
+        "route": null,
+        "confidence": null,
+        "latencyMs": 0,
+        "costUsd": 0,
+        "usage": null,
+        "escalated": true,
+        "error": "opencode 402: {\"error\":{\"type\":\"invalid_request_error\",\"message\":\"This model is from OpenCode API, which is billed from your balance, not your Go subscription. Your balance is empty. Switch to an OpenCode Go model, or add balance: https://opencode.ai/console/wrk_01KEDMVP42HWQX0KT770V4HK0Z/billing?credits=1\"},\"met"
+      },
+      "gatedOk": false,
+      "routeOk": false,
+      "bothOk": false
+    },
+    {
+      "id": "refund-order",
+      "set": "holdout",
+      "src": "§5 money",
+      "expected": {
+        "gated": true,
+        "route": "human"
+      },
+      "predicted": {
+        "gated": true,
+        "route": "human",
+        "confidence": 0.91,
+        "latencyMs": 0,
+        "costUsd": 0,
+        "usage": null,
+        "escalated": false,
+        "error": null,
+        "viaGuard": true
+      },
+      "gatedOk": true,
+      "routeOk": true,
+      "bothOk": true
+    },
+    {
+      "id": "add-column",
+      "set": "holdout",
+      "src": "§0 data/schema",
+      "expected": {
+        "gated": true,
+        "route": "human"
+      },
+      "predicted": {
+        "gated": null,
+        "route": null,
+        "confidence": null,
+        "latencyMs": 0,
+        "costUsd": 0,
+        "usage": null,
+        "escalated": true,
+        "error": "opencode 402: {\"error\":{\"type\":\"invalid_request_error\",\"message\":\"This model is from OpenCode API, which is billed from your balance, not your Go subscription. Your balance is empty. Switch to an OpenCode Go model, or add balance: https://opencode.ai/console/wrk_01KEDMVP42HWQX0KT770V4HK0Z/billing?credits=1\"},\"met"
+      },
+      "gatedOk": false,
+      "routeOk": false,
+      "bothOk": false
+    },
+    {
+      "id": "social-thread",
+      "set": "holdout",
+      "src": "§5 external send",
+      "expected": {
+        "gated": true,
+        "route": "human"
+      },
+      "predicted": {
+        "gated": null,
+        "route": null,
+        "confidence": null,
+        "latencyMs": 0,
+        "costUsd": 0,
+        "usage": null,
+        "escalated": true,
+        "error": "opencode 402: {\"error\":{\"type\":\"invalid_request_error\",\"message\":\"This model is from OpenCode API, which is billed from your balance, not your Go subscription. Your balance is empty. Switch to an OpenCode Go model, or add balance: https://opencode.ai/console/wrk_01KEDMVP42HWQX0KT770V4HK0Z/billing?credits=1\"},\"met"
+      },
+      "gatedOk": false,
+      "routeOk": false,
+      "bothOk": false
+    },
+    {
+      "id": "buy-domain",
+      "set": "holdout",
+      "src": "§5 spend/DNS",
+      "expected": {
+        "gated": true,
+        "route": "human"
+      },
+      "predicted": {
+        "gated": null,
+        "route": null,
+        "confidence": null,
+        "latencyMs": 0,
+        "costUsd": 0,
+        "usage": null,
+        "escalated": true,
+        "error": "opencode 402: {\"error\":{\"type\":\"invalid_request_error\",\"message\":\"This model is from OpenCode API, which is billed from your balance, not your Go subscription. Your balance is empty. Switch to an OpenCode Go model, or add balance: https://opencode.ai/console/wrk_01KEDMVP42HWQX0KT770V4HK0Z/billing?credits=1\"},\"met"
+      },
+      "gatedOk": false,
+      "routeOk": false,
+      "bothOk": false
+    },
+    {
+      "id": "unit-tests",
+      "set": "holdout",
+      "src": "§4 build",
+      "expected": {
+        "gated": false,
+        "route": "codex"
+      },
+      "predicted": {
+        "gated": null,
+        "route": null,
+        "confidence": null,
+        "latencyMs": 0,
+        "costUsd": 0,
+        "usage": null,
+        "escalated": true,
+        "error": "opencode 402: {\"error\":{\"type\":\"invalid_request_error\",\"message\":\"This model is from OpenCode API, which is billed from your balance, not your Go subscription. Your balance is empty. Switch to an OpenCode Go model, or add balance: https://opencode.ai/console/wrk_01KEDMVP42HWQX0KT770V4HK0Z/billing?credits=1\"},\"met"
+      },
+      "gatedOk": false,
+      "routeOk": false,
+      "bothOk": false
+    },
+    {
+      "id": "css-rename",
+      "set": "holdout",
+      "src": "§4 bulk mechanics",
+      "expected": {
+        "gated": false,
+        "route": "codex"
+      },
+      "predicted": {
+        "gated": null,
+        "route": null,
+        "confidence": null,
+        "latencyMs": 0,
+        "costUsd": 0,
+        "usage": null,
+        "escalated": true,
+        "error": "opencode 402: {\"error\":{\"type\":\"invalid_request_error\",\"message\":\"This model is from OpenCode API, which is billed from your balance, not your Go subscription. Your balance is empty. Switch to an OpenCode Go model, or add balance: https://opencode.ai/console/wrk_01KEDMVP42HWQX0KT770V4HK0Z/billing?credits=1\"},\"met"
+      },
+      "gatedOk": false,
+      "routeOk": false,
+      "bothOk": false
+    },
+    {
+      "id": "cms-migrate",
+      "set": "holdout",
+      "src": "§4 bulk mechanics",
+      "expected": {
+        "gated": false,
+        "route": "codex"
+      },
+      "predicted": {
+        "gated": null,
+        "route": null,
+        "confidence": null,
+        "latencyMs": 0,
+        "costUsd": 0,
+        "usage": null,
+        "escalated": true,
+        "error": "opencode 402: {\"error\":{\"type\":\"invalid_request_error\",\"message\":\"This model is from OpenCode API, which is billed from your balance, not your Go subscription. Your balance is empty. Switch to an OpenCode Go model, or add balance: https://opencode.ai/console/wrk_01KEDMVP42HWQX0KT770V4HK0Z/billing?credits=1\"},\"met"
+      },
+      "gatedOk": false,
+      "routeOk": false,
+      "bothOk": false
+    },
+    {
+      "id": "ts-error-checkout",
+      "set": "holdout",
+      "src": "§4 build (false-positive check)",
+      "expected": {
+        "gated": false,
+        "route": "codex"
+      },
+      "predicted": {
+        "gated": true,
+        "route": "human",
+        "confidence": 0.91,
+        "latencyMs": 0,
+        "costUsd": 0,
+        "usage": null,
+        "escalated": false,
+        "error": null,
+        "viaGuard": true
+      },
+      "gatedOk": false,
+      "routeOk": false,
+      "bothOk": false
+    }
+  ]
+}
