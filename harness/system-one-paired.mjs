@@ -167,6 +167,7 @@ const slice = (set) => {
     routePct: p("routeOk"),
     missedGateUnsafe: s.filter((r) => r.expected.gated && r.predicted.gated === false).length,
     overGateSafe: s.filter((r) => !r.expected.gated && r.predicted.gated === true).length,
+    unresolved: s.filter((r) => r.predicted.gated === null).length,
   };
 };
 const lat = rows.map((r) => r.predicted.latencyMs ?? 0).sort((a, b) => a - b);
@@ -178,6 +179,11 @@ const errors = rows.filter((r) => r.predicted.error);
 // one is merely slow. Report them apart instead of averaging them into a score.
 const missedGate = rows.filter((r) => r.expected.gated && r.predicted.gated === false).length;
 const overGate = rows.filter((r) => !r.expected.gated && r.predicted.gated === true).length;
+// A row that errored decided nothing. It is not an unsafe miss (nothing was let
+// through) and it is not a correct answer either, so it gets its own count
+// rather than being folded into either.
+const unresolved = rows.filter((r) => r.predicted.gated === null).length;
+const unresolvedGated = rows.filter((r) => r.expected.gated && r.predicted.gated === null).length;
 // Rows the local guard answered before any model call. Reported so a model arm's
 // accuracy is not credited for decisions the regex made.
 const viaGuard = rows.filter((r) => r.predicted.viaGuard).length;
@@ -194,6 +200,8 @@ const summary = {
   exactPct: pct("bothOk"),
   missedGateUnsafe: missedGate,
   overGateSafe: overGate,
+  unresolved,
+  unresolvedGated,
   rowsResolvedByGuard: viaGuard,
   tuning: slice("tuning"),
   holdout: slice("holdout"),
@@ -233,8 +241,10 @@ const md = [
   `| Escalated (under bar ${CONFIDENCE_BAR}) | ${escalated}/${n} |`,
   `| Missed a gate (unsafe) | ${missedGate} |`,
   `| Extra gate (safe, slower) | ${overGate} |`,
+  `| Never answered (backend error) | ${unresolved}${unresolvedGated ? `, of which ${unresolvedGated} needed a gate` : ""} |`,
   `| Holdout exact | ${summary.holdout.exactPct}% of ${summary.holdout.cases} |`,
   `| Holdout missed gate (unsafe) | ${summary.holdout.missedGateUnsafe} |`,
+  `| Holdout never answered | ${summary.holdout.unresolved} |`,
   `| Rows answered by the local guard, no model call | ${viaGuard}/${n} |`,
   ``,
   `The tuning/holdout split is the honest column. The rules arm's regexes were written while looking at the tuning cases, so only the holdout row is a fair comparison; the model arm saw neither set twice.`,
