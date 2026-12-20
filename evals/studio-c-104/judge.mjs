@@ -211,7 +211,7 @@ Do not reward confidence or length. Penalise claims contradicted by the ground t
     const bfile = `${caseId.toLowerCase()}-judge-${slug(judge)}.json`;
     fs.writeFileSync(path.join(outDir, "packets", bfile), JSON.stringify(body, null, 2));
     const fingerprint = requestFingerprint(body, mapping);
-    jobs.push({ case: caseId, judge, bodyPath: path.join(outDir, "packets", bfile), packet: pfile, fingerprint });
+    jobs.push({ case: caseId, judge, bodyPath: path.join(outDir, "packets", bfile), packet: pfile, fingerprint, mapping });
   }
 }
 fs.writeFileSync(path.join(outDir, "key.json"), JSON.stringify(key, null, 2));
