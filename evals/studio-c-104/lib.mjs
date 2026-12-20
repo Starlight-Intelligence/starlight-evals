@@ -18,11 +18,42 @@ export function requestFingerprint(body, mapping) {
   return sha256(JSON.stringify({ body, mapping }));
 }
 
-export function shouldReuseVerdict(verdictPath, fingerprintPath, fingerprint) {
+export function parseVerdict(raw) {
+  const out = { best: null, fidelity: {}, usable: {}, raw };
+  let j = null;
+  try {
+    j = JSON.parse(raw);
+  } catch {}
+  if (j && j.answers) {
+    out.best = j.answers.best?.choice ?? null;
+    for (const [k, v] of Object.entries(j.answers)) {
+      if (k.startsWith("fidelity_")) out.fidelity[k.slice(9)] = v.score;
+    }
+    return out;
+  }
+  const text = j?.choices?.[0]?.message?.content ?? raw;
+  const best = text.match(/BEST:\s*([A-D]|TIE)/i);
+  if (best) out.best = best[1].toUpperCase();
+  for (const m of text.matchAll(/([A-D]):\s*fidelity=([0-9.]+)/g)) out.fidelity[m[1]] = Number(m[2]);
+  for (const m of text.matchAll(/([A-D]):\s*usable=([01])/g)) out.usable[m[1]] = Number(m[2]);
+  return out;
+}
+
+// A cached verdict is reusable only when its fingerprint matches AND the stored
+// response is usable evidence by the same checks loadVerdictEvidence applies
+// (a decidable winner and at least one fidelity score). A judge call that exits
+// 0 but returns an unusable body must be retried by --missing, not reused.
+export function shouldReuseVerdict(verdictPath, fingerprintPath, fingerprint, mapping) {
   if (!fs.existsSync(verdictPath) || !fs.existsSync(fingerprintPath)) return false;
   try {
     const stored = JSON.parse(fs.readFileSync(fingerprintPath, "utf8"));
-    return stored.fingerprint === fingerprint;
+    if (stored.fingerprint !== fingerprint) return false;
+    const raw = fs.readFileSync(verdictPath, "utf8");
+    const parsed = parseVerdict(raw);
+    const labels = new Set((mapping || []).map((m) => m.label));
+    const winnerOk = parsed.best === "TIE" || (parsed.best != null && (labels.size === 0 || labels.has(parsed.best)));
+    const hasFidelity = Object.keys(parsed.fidelity).length > 0 || /fidelity=/i.test(raw);
+    return winnerOk && hasFidelity;
   } catch {
     return false;
   }
