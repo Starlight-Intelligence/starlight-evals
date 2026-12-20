@@ -3,7 +3,9 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { judgeDir, requestFingerprint } from "./lib.mjs";
+import { judgeDir, requestFingerprint, parseVerdict } from "./lib.mjs";
+
+export { parseVerdict };
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const slug = (m) => m.replace(/[@/.]/g, "-").replace(/^-/, "");
