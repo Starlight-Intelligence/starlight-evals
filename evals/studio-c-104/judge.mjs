@@ -229,7 +229,7 @@ const results = [];
 for (const job of jobs) {
   const verdictPath = path.join(outDir, "verdicts", `${job.case.toLowerCase()}-${slug(job.judge)}.raw.txt`);
   const fpPath = path.join(outDir, "verdicts", `${job.case.toLowerCase()}-${slug(job.judge)}.fingerprint.json`);
-  if (onlyMissing && shouldReuseVerdict(verdictPath, fpPath, job.fingerprint)) {
+  if (onlyMissing && shouldReuseVerdict(verdictPath, fpPath, job.fingerprint, job.mapping)) {
     console.log(`SKIP ${job.case} by ${short(job.judge)} (verdict fingerprint matches)`);
     continue;
   }
