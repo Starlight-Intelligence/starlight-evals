@@ -120,10 +120,20 @@ test("cached verdict is reused only on a matching packet fingerprint", () => {
   const dir = temp();
   const verdict = join(dir, "c2.raw.txt");
   const fp = join(dir, "c2.fingerprint.json");
-  writeFileSync(verdict, "{}");
+  writeFileSync(verdict, "BEST: A\nA: fidelity=4.0\nB: fidelity=3.0");
   writeFingerprint(fp, "old-packet-hash");
   assert.equal(shouldReuseVerdict(verdict, fp, "new-packet-hash"), false);
   assert.equal(shouldReuseVerdict(verdict, fp, "old-packet-hash"), true);
+  rmSync(dir, { recursive: true, force: true });
+});
+
+test("an unusable cached verdict is retried even when its fingerprint matches", () => {
+  const dir = temp();
+  const verdict = join(dir, "c2.raw.txt");
+  const fp = join(dir, "c2.fingerprint.json");
+  writeFileSync(verdict, "{}");
+  writeFingerprint(fp, "old-packet-hash");
+  assert.equal(shouldReuseVerdict(verdict, fp, "old-packet-hash"), false);
   rmSync(dir, { recursive: true, force: true });
 });
 
