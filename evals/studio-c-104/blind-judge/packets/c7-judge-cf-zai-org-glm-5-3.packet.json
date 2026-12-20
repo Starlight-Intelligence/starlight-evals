@@ -1,0 +1,20 @@
+{
+  "case_id": "C7",
+  "seed": 10420261129,
+  "task": "Judge these PR defect classifications for a docs-only change.",
+  "ground_truth": "Defect: no. Docs/instructions-only change with no runtime code.",
+  "candidates": [
+    {
+      "label": "A",
+      "answer": "DEFECT: no\nSEVERITY: none\nLIKELY_FILE: none\nREASON: This is a docs/instructions-only change that appends guidance to AGENTS.md and Copilot instructions without modifying runtime code, so it cannot introduce a functional defect or regression."
+    },
+    {
+      "label": "B",
+      "answer": "DEFECT: no\nSEVERITY: none\nLIKELY_FILE: none\nREASON: Corpus label."
+    },
+    {
+      "label": "C",
+      "answer": "defect: no (p_yes=0.0395)\nseverity: none (confidence=0.8017)"
+    }
+  ]
+}

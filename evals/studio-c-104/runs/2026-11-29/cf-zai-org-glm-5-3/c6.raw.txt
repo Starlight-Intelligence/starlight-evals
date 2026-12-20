@@ -1,0 +1,28 @@
+{
+  "id": "chatcmpl-115e1329-ef4b-48a7-b00b-984d05988774",
+  "object": "chat.completion",
+  "created": 1795967427,
+  "model": "@cf/zai-org/glm-5.3",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "DEFECT: no\nSEVERITY: none\nLIKELY_FILE: none\nREASON: This is a small packaging/registry-metadata change (package.json, server.json, publish script, tests) with no runtime code changes and no evidence of a defect or regression.",
+        "reasoning": "Small config/publish metadata change; no evidence of defect.",
+        "reasoning_content": "Small config/publish metadata change; no evidence of defect."
+      },
+      "finish_reason": "stop",
+      "logprobs": null
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 667,
+    "completion_tokens": 68,
+    "total_tokens": 735,
+    "prompt_tokens_details": {
+      "cached_tokens": 64
+    },
+    "neurons": 105.45817565917969
+  }
+}

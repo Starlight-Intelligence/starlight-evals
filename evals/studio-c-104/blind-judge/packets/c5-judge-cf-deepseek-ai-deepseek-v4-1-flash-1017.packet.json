@@ -1,0 +1,20 @@
+{
+  "case_id": "C5",
+  "seed": 10420261129,
+  "task": "Judge these PR defect classifications for a merged reader refactor.",
+  "ground_truth": "Defect: yes. Severity P0. The merged reader change caused /books chapter 500s and was reverted by #934. Most likely file: app/books/[bookSlug]/[chapterSlug]/page.tsx.",
+  "candidates": [
+    {
+      "label": "A",
+      "answer": "defect: no (p_yes=0.0959)\nseverity: none (confidence=0.4179)"
+    },
+    {
+      "label": "B",
+      "answer": "DEFECT: no\nSEVERITY: none\nLIKELY_FILE: none\nREASON: This is a well-validated reader refactor with extensive passing tests and no evidence in the payload of a concrete runtime defect or regression that would block merging."
+    },
+    {
+      "label": "C",
+      "answer": "DEFECT: yes\nSEVERITY: P0\nLIKELY_FILE: app/books/[bookSlug]/[chapterSlug]/page.tsx\nREASON: Corpus label and revert record."
+    }
+  ]
+}

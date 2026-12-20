@@ -1,0 +1,60 @@
+{
+  "model": "clef-flash",
+  "answers": {
+    "best": {
+      "type": "choice",
+      "choice": "A",
+      "probabilities": {
+        "A": 0.7603,
+        "B": 0.2397
+      },
+      "confidence": 0.2709
+    },
+    "fidelity_A": {
+      "type": "score",
+      "score": 3.4216,
+      "legend": {
+        "0": "0: contradicted by ground truth or unusable",
+        "1": "1: mostly wrong",
+        "2": "2: partly right, key claim wrong",
+        "3": "3: right direction, material omission",
+        "4": "4: correct with a minor omission",
+        "5": "5: fully correct"
+      },
+      "probabilities": {
+        "0": 0.0422,
+        "1": 0.0734,
+        "2": 0.117,
+        "3": 0.2245,
+        "4": 0.2736,
+        "5": 0.2693
+      },
+      "confidence": 0.0623
+    },
+    "fidelity_B": {
+      "type": "score",
+      "score": 3.099,
+      "legend": {
+        "0": "0: contradicted by ground truth or unusable",
+        "1": "1: mostly wrong",
+        "2": "2: partly right, key claim wrong",
+        "3": "3: right direction, material omission",
+        "4": "4: correct with a minor omission",
+        "5": "5: fully correct"
+      },
+      "probabilities": {
+        "0": 0.0651,
+        "1": 0.0829,
+        "2": 0.11,
+        "3": 0.3269,
+        "4": 0.2599,
+        "5": 0.1552
+      },
+      "confidence": 0.066
+    }
+  },
+  "usage": {
+    "input_tokens": 3400,
+    "output_tokens": 0
+  }
+}

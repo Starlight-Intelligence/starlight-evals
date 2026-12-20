@@ -1,0 +1,10 @@
+{
+  "case": "C7",
+  "model": "@cf/cloudflare/clef-flash",
+  "request_file": "requests/c7-cf-cloudflare-clef-flash.json",
+  "attempt": 1,
+  "exit_code": 0,
+  "elapsed_ms": 630,
+  "ran_at": "2026-11-29T15:31:31.178Z",
+  "rate_limited": false
+}

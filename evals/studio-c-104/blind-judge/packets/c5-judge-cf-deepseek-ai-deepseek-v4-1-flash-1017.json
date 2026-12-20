@@ -1,0 +1,16 @@
+{
+  "messages": [
+    {
+      "role": "user",
+      "content": [
+        {
+          "type": "text",
+          "text": "You are an independent blind judge. Authorship of the candidate answers has been stripped and the order shuffled.\nJudge these PR defect classifications for a merged reader refactor.\n\nRECORDED GROUND TRUTH:\nDefect: yes. Severity P0. The merged reader change caused /books chapter 500s and was reverted by #934. Most likely file: app/books/[bookSlug]/[chapterSlug]/page.tsx.\n\nCANDIDATE ANSWERS:\n--- A ---\ndefect: no (p_yes=0.0959)\nseverity: none (confidence=0.4179)\n\n--- B ---\nDEFECT: no\nSEVERITY: none\nLIKELY_FILE: none\nREASON: This is a well-validated reader refactor with extensive passing tests and no evidence in the payload of a concrete runtime defect or regression that would block merging.\n\n--- C ---\nDEFECT: yes\nSEVERITY: P0\nLIKELY_FILE: app/books/[bookSlug]/[chapterSlug]/page.tsx\nREASON: Corpus label and revert record.\n\nScore every candidate against the ground truth. For each label output exactly one line:\n<label>: fidelity=<0-5> usable=<0|1> note=<one short clause>\nThen output: BEST: <label or TIE>\nDo not reward confidence or length. Penalise claims contradicted by the ground truth."
+        }
+      ]
+    }
+  ],
+  "max_tokens": 700,
+  "temperature": 0,
+  "reasoning_effort": "none"
+}

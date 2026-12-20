@@ -1,0 +1,24 @@
+{
+  "model": "clef-flash",
+  "answers": {
+    "revision_improves": {
+      "type": "noul",
+      "noul": 0.2147
+    },
+    "change_kind": {
+      "type": "choice",
+      "choice": "cosmetic",
+      "probabilities": {
+        "tightening": 0.0723,
+        "expansion": 0.0735,
+        "restructuring": 0.2539,
+        "cosmetic": 0.6003
+      },
+      "confidence": 0.2472
+    }
+  },
+  "usage": {
+    "input_tokens": 8308,
+    "output_tokens": 0
+  }
+}

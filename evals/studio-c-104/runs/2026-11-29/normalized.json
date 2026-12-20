@@ -1,0 +1,349 @@
+[
+  {
+    "case": "C1",
+    "model": "@cf/zai-org/glm-5.3",
+    "status": "failed",
+    "text": null,
+    "answers": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "elapsed_ms": 757,
+    "attempts": 6,
+    "exit_code": 1,
+    "error": "\n\n┌ APIError\n│ [8007] AiError: AiError: {\"error\":{\"message\":\"@cf<path> is not a multimodal model\",\"type\":\"BadRequestError\",\"param\":null,\"code\":400}} (dfd18177-7b58-496a-8983-5b2f11016f9b)\n│ 400 Bad Request · HTTP /accounts/0b5c0d4435bdb220b9ed28efa0a98554/ai/run\n└\n",
+    "list_price_estimate_usd": null
+  },
+  {
+    "case": "C2",
+    "model": "@cf/zai-org/glm-5.3",
+    "status": "failed",
+    "text": null,
+    "answers": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "elapsed_ms": 860,
+    "attempts": 6,
+    "exit_code": 1,
+    "error": "\n\n┌ APIError\n│ [3021] AiError: AiError: rate limiting: inference request per min rate reached (f84ec550-3c77-4e16-884b-336c75e9c09a)\n│ 429 Too Many Requests · HTTP /accounts/0b5c0d4435bdb220b9ed28efa0a98554/ai/run\n└\n",
+    "list_price_estimate_usd": null
+  },
+  {
+    "case": "C4",
+    "model": "@cf/zai-org/glm-5.3",
+    "status": "ok",
+    "text": "IMPROVES: no\nCHANGES:\n1. Frontmatter overhaul: category changed from \"Strategy\" to \"Intelligence Dispatches,\" and the specific topical tags (entrepreneurship, ai-tools, self-sufficiency, etc.) were replaced with generic site tags (\"intelligence-dispatches\", \"ai-systems\", \"production\").\n2. SEO keywords were swapped from reader-intent phrases (\"how to start a business with AI tools,\" \"AI job displacement\") to brand keywords (\"frankx,\" \"ai architecture\") — a clear loss of discoverability for the article's actual audience.\n3. The title was truncated in metadata to \"…the Smartest Move You…\" (likely a length cap), degrading the headline's punch and completeness.\n4. A redundant `tldr` field was added that duplicates the description verbatim.\n5. One substantive content addition: the FAQ answer on technical skills gained a sentence linking to a \"2026 AI app builder guide,\" adding useful internal navigation.\nREGRESSIONS: The truncated title, gutted tags, and brand-centric keywords all reduce the article's findability and descriptive accuracy; the duplicated tldr/description adds noise. The body prose is otherwise unchanged, so no voice or meaning was lost there — but the metadata regressions are real and the only meaningful edit (one FAQ link) is minor.\nVERDICT: B is essentially A with degraded metadata and one small added cross-link, so the published revision does not improve the draft and arguably makes it worse for search and discovery.",
+    "answers": null,
+    "tokens_in": 7810,
+    "tokens_out": 400,
+    "elapsed_ms": 5202,
+    "attempts": 1,
+    "exit_code": 0,
+    "error": null,
+    "neurons": 1154,
+    "list_price_estimate_usd": 0.012694
+  },
+  {
+    "case": "C5",
+    "model": "@cf/zai-org/glm-5.3",
+    "status": "ok",
+    "text": "DEFECT: no\nSEVERITY: none\nLIKELY_FILE: none\nREASON: This is a well-validated reader refactor with extensive passing tests and no evidence in the payload of a concrete runtime defect or regression that would block merging.",
+    "answers": null,
+    "tokens_in": 1140,
+    "tokens_out": 67,
+    "elapsed_ms": 1620,
+    "attempts": 3,
+    "exit_code": 0,
+    "error": null,
+    "neurons": 165.2581787109375,
+    "list_price_estimate_usd": 0.0018908
+  },
+  {
+    "case": "C6",
+    "model": "@cf/zai-org/glm-5.3",
+    "status": "ok",
+    "text": "DEFECT: no\nSEVERITY: none\nLIKELY_FILE: none\nREASON: This is a small packaging/registry-metadata change (package.json, server.json, publish script, tests) with no runtime code changes and no evidence of a defect or regression.",
+    "answers": null,
+    "tokens_in": 667,
+    "tokens_out": 68,
+    "elapsed_ms": 2436,
+    "attempts": 4,
+    "exit_code": 0,
+    "error": null,
+    "neurons": 105.45817565917969,
+    "list_price_estimate_usd": 0.001233
+  },
+  {
+    "case": "C7",
+    "model": "@cf/zai-org/glm-5.3",
+    "status": "ok",
+    "text": "DEFECT: no\nSEVERITY: none\nLIKELY_FILE: none\nREASON: This is a docs-only change appending guidance to AGENTS.md and Copilot instructions with no runtime code, so it cannot introduce a defect or regression.",
+    "answers": null,
+    "tokens_in": 571,
+    "tokens_out": 51,
+    "elapsed_ms": 1145,
+    "attempts": 3,
+    "exit_code": 0,
+    "error": null,
+    "neurons": 93.0727310180664,
+    "list_price_estimate_usd": 0.0010238
+  },
+  {
+    "case": "C1",
+    "model": "@cf/deepseek-ai/deepseek-v4.1-flash-1017",
+    "status": "ok",
+    "text": "DEFECT: In the tablet header, the \"GenCreator\" logo text overlaps the \"Workspace\" navigation link, and the \"Sign In\" label wraps awkwardly next to the \"Get the Starter\" button.\nFIXED: yes\nSEVERITY: P1\nEVIDENCE: In the BEFORE image, the word \"GenCreator\" collides with \"Workspace\" at the top left, and \"Sign In\" is split across two lines squeezed against the CTA button. The AFTER image shows a clean, non-overlapping header with evenly spaced links and a single-line \"Sign In\".",
+    "answers": null,
+    "tokens_in": 1019,
+    "tokens_out": 125,
+    "elapsed_ms": 2302,
+    "attempts": 1,
+    "exit_code": 0,
+    "error": null,
+    "neurons": 41.427276611328125,
+    "list_price_estimate_usd": 0.0004557
+  },
+  {
+    "case": "C2",
+    "model": "@cf/deepseek-ai/deepseek-v4.1-flash-1017",
+    "status": "ok",
+    "text": "DEFECT: NONE\nFIXED: no\nSEVERITY: P3\nEVIDENCE: The mobile header shows the \"GenCreator\" logo, a \"Get the Starter\" button, and a hamburger menu icon with clear spacing and no overlap; the desktop layout is also clean with no clipping or off-screen content.",
+    "answers": null,
+    "tokens_in": 2137,
+    "tokens_out": 70,
+    "elapsed_ms": 3318,
+    "attempts": 1,
+    "exit_code": 0,
+    "error": null,
+    "neurons": 65.91818237304688,
+    "list_price_estimate_usd": 0.0007251
+  },
+  {
+    "case": "C4",
+    "model": "@cf/deepseek-ai/deepseek-v4.1-flash-1017",
+    "status": "ok",
+    "text": "IMPROVES: no\n\nCHANGES:\n1. Frontmatter metadata was rewritten: category changed from \"Strategy\" to \"Intelligence Dispatches,\" tags replaced with generic site-taxonomy terms (\"intelligence-dispatches,\" \"ai-systems,\" \"production\"), and keywords replaced with the same generic terms plus \"ai architecture\" and \"frankx\" — losing the article-specific SEO keywords.\n2. Title was truncated to \"…Smartest Move You...\" (cut mid-phrase), degrading the headline.\n3. A `tldr` field was added to frontmatter duplicating the description verbatim.\n4. `dateModified`/`datePublished` fields were dropped and `lastUpdated` changed from 2026-02-18 to 2026-08-18, implying a six-month revision that the body does not reflect.\n5. One substantive body addition: a sentence in the first FAQ linking to a \"2026 AI app builder guide.\" The hero image path was also changed from .svg to .png.\n\nREGRESSIONS: The published version strips the article's specific, reader-relevant tags and keywords (entrepreneurship, solopreneur, AI job displacement, etc.) and replaces them with internal taxonomy terms, harming discoverability and topical signaling. The title is truncated mid-sentence. The `lastUpdated` date falsely signals a substantive update when the body is otherwise unchanged. The added FAQ link is the only genuine content improvement, and it is minor.\n\nVERDICT: Version B is a metadata regression rather than an editorial improvement — it damages the headline, SEO keywords, and date accuracy while adding only one small in-body link, so the draft is the stronger article.",
+    "answers": null,
+    "tokens_in": 7798,
+    "tokens_out": 356,
+    "elapsed_ms": 3944,
+    "attempts": 1,
+    "exit_code": 0,
+    "error": null,
+    "neurons": 251.5091094970703,
+    "list_price_estimate_usd": 0.0027666
+  },
+  {
+    "case": "C5",
+    "model": "@cf/deepseek-ai/deepseek-v4.1-flash-1017",
+    "status": "ok",
+    "text": "DEFECT: no\nSEVERITY: none\nLIKELY_FILE: none\nREASON: The PR is a substantial reader refactor with extensive tests and validation, and the description explicitly notes that visual/preview verification is pending but does not identify a concrete runtime defect introduced by the change.",
+    "answers": null,
+    "tokens_in": 1155,
+    "tokens_out": 61,
+    "elapsed_ms": 1846,
+    "attempts": 2,
+    "exit_code": 0,
+    "error": null,
+    "neurons": 9.075267791748047,
+    "list_price_estimate_usd": 0.0004197
+  },
+  {
+    "case": "C6",
+    "model": "@cf/deepseek-ai/deepseek-v4.1-flash-1017",
+    "status": "ok",
+    "text": "DEFECT: no\nSEVERITY: none\nLIKELY_FILE: none\nREASON: The changes add a server.json manifest, adjust package metadata, and update verification/tests and a publish script; nothing in the diffstat indicates a runtime regression, and the checklist items are process steps rather than code defects.",
+    "answers": null,
+    "tokens_in": 667,
+    "tokens_out": 66,
+    "elapsed_ms": 2423,
+    "attempts": 2,
+    "exit_code": 0,
+    "error": null,
+    "neurons": 25.390911102294922,
+    "list_price_estimate_usd": 0.0002793
+  },
+  {
+    "case": "C7",
+    "model": "@cf/deepseek-ai/deepseek-v4.1-flash-1017",
+    "status": "ok",
+    "text": "DEFECT: no\nSEVERITY: none\nLIKELY_FILE: none\nREASON: This is a docs/instructions-only change that appends guidance to AGENTS.md and Copilot instructions without modifying runtime code, so it cannot introduce a functional defect or regression.",
+    "answers": null,
+    "tokens_in": 573,
+    "tokens_out": 57,
+    "elapsed_ms": 2263,
+    "attempts": 1,
+    "exit_code": 0,
+    "error": null,
+    "neurons": 21.845455169677734,
+    "list_price_estimate_usd": 0.0002403
+  },
+  {
+    "case": "C1",
+    "model": "@cf/cloudflare/clef-flash",
+    "status": "ok",
+    "text": "{\"defect_present\":{\"type\":\"noul\",\"noul\":0.1418},\"fixed_by_after\":{\"type\":\"noul\",\"noul\":0.2896}}",
+    "answers": {
+      "defect_present": {
+        "type": "noul",
+        "noul": 0.1418
+      },
+      "fixed_by_after": {
+        "type": "noul",
+        "noul": 0.2896
+      }
+    },
+    "tokens_in": 1703,
+    "tokens_out": 0,
+    "elapsed_ms": 1388,
+    "attempts": 1,
+    "exit_code": 0,
+    "error": null,
+    "list_price_estimate_usd": 0.00006471
+  },
+  {
+    "case": "C2",
+    "model": "@cf/cloudflare/clef-flash",
+    "status": "ok",
+    "text": "{\"defect_present\":{\"type\":\"noul\",\"noul\":0.1535},\"fixed_by_after\":{\"type\":\"noul\",\"noul\":0.4062}}",
+    "answers": {
+      "defect_present": {
+        "type": "noul",
+        "noul": 0.1535
+      },
+      "fixed_by_after": {
+        "type": "noul",
+        "noul": 0.4062
+      }
+    },
+    "tokens_in": 3047,
+    "tokens_out": 0,
+    "elapsed_ms": 1134,
+    "attempts": 1,
+    "exit_code": 0,
+    "error": null,
+    "list_price_estimate_usd": 0.00011579
+  },
+  {
+    "case": "C4",
+    "model": "@cf/cloudflare/clef-flash",
+    "status": "ok",
+    "text": "{\"revision_improves\":{\"type\":\"noul\",\"noul\":0.2147},\"change_kind\":{\"type\":\"choice\",\"choice\":\"cosmetic\",\"probabilities\":{\"tightening\":0.0723,\"expansion\":0.0735,\"restructuring\":0.2539,\"cosmetic\":0.6003},\"confidence\":0.2472}}",
+    "answers": {
+      "revision_improves": {
+        "type": "noul",
+        "noul": 0.2147
+      },
+      "change_kind": {
+        "type": "choice",
+        "choice": "cosmetic",
+        "probabilities": {
+          "tightening": 0.0723,
+          "expansion": 0.0735,
+          "restructuring": 0.2539,
+          "cosmetic": 0.6003
+        },
+        "confidence": 0.2472
+      }
+    },
+    "tokens_in": 8308,
+    "tokens_out": 0,
+    "elapsed_ms": 1099,
+    "attempts": 1,
+    "exit_code": 0,
+    "error": null,
+    "list_price_estimate_usd": 0.0003157
+  },
+  {
+    "case": "C5",
+    "model": "@cf/cloudflare/clef-flash",
+    "status": "ok",
+    "text": "{\"defect\":{\"type\":\"noul\",\"noul\":0.0959},\"severity\":{\"type\":\"choice\",\"choice\":\"none\",\"probabilities\":{\"P0\":0.0473,\"P1\":0.0841,\"P2\":0.095,\"P3\":0.0576,\"none\":0.716},\"confidence\":0.4179}}",
+    "answers": {
+      "defect": {
+        "type": "noul",
+        "noul": 0.0959
+      },
+      "severity": {
+        "type": "choice",
+        "choice": "none",
+        "probabilities": {
+          "P0": 0.0473,
+          "P1": 0.0841,
+          "P2": 0.095,
+          "P3": 0.0576,
+          "none": 0.716
+        },
+        "confidence": 0.4179
+      }
+    },
+    "tokens_in": 1396,
+    "tokens_out": 0,
+    "elapsed_ms": 866,
+    "attempts": 1,
+    "exit_code": 0,
+    "error": null,
+    "list_price_estimate_usd": 0.00005305
+  },
+  {
+    "case": "C6",
+    "model": "@cf/cloudflare/clef-flash",
+    "status": "ok",
+    "text": "{\"defect\":{\"type\":\"noul\",\"noul\":0.0982},\"severity\":{\"type\":\"choice\",\"choice\":\"none\",\"probabilities\":{\"P0\":0.0316,\"P1\":0.0331,\"P2\":0.0412,\"P3\":0.0535,\"none\":0.8406},\"confidence\":0.6417}}",
+    "answers": {
+      "defect": {
+        "type": "noul",
+        "noul": 0.0982
+      },
+      "severity": {
+        "type": "choice",
+        "choice": "none",
+        "probabilities": {
+          "P0": 0.0316,
+          "P1": 0.0331,
+          "P2": 0.0412,
+          "P3": 0.0535,
+          "none": 0.8406
+        },
+        "confidence": 0.6417
+      }
+    },
+    "tokens_in": 858,
+    "tokens_out": 0,
+    "elapsed_ms": 1666,
+    "attempts": 1,
+    "exit_code": 0,
+    "error": null,
+    "list_price_estimate_usd": 0.0000326
+  },
+  {
+    "case": "C7",
+    "model": "@cf/cloudflare/clef-flash",
+    "status": "ok",
+    "text": "{\"defect\":{\"type\":\"noul\",\"noul\":0.0395},\"severity\":{\"type\":\"choice\",\"choice\":\"none\",\"probabilities\":{\"P0\":0.0097,\"P1\":0.0086,\"P2\":0.0187,\"P3\":0.0472,\"none\":0.9158},\"confidence\":0.8017}}",
+    "answers": {
+      "defect": {
+        "type": "noul",
+        "noul": 0.0395
+      },
+      "severity": {
+        "type": "choice",
+        "choice": "none",
+        "probabilities": {
+          "P0": 0.0097,
+          "P1": 0.0086,
+          "P2": 0.0187,
+          "P3": 0.0472,
+          "none": 0.9158
+        },
+        "confidence": 0.8017
+      }
+    },
+    "tokens_in": 768,
+    "tokens_out": 0,
+    "elapsed_ms": 630,
+    "attempts": 1,
+    "exit_code": 0,
+    "error": null,
+    "list_price_estimate_usd": 0.00002918
+  }
+]

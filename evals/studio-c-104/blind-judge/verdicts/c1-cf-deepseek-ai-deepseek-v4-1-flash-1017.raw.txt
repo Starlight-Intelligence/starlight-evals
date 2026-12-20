@@ -1,0 +1,26 @@
+{
+  "id": "chatcmpl-2ed527d4-45a6-4e02-a445-8e798ad51374",
+  "object": "chat.completion",
+  "created": 1795973833,
+  "model": "@cf/deepseek-ai/deepseek-v4.1-flash-1017",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "A: fidelity=0 usable=0 note=Denies the overlap defect and the fix, contradicting ground truth.\nB: fidelity=5 usable=1 note=Correctly identifies the wordmark overlap and confirms the AFTER fix.\nBEST: B"
+      },
+      "finish_reason": "stop",
+      "logprobs": null
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 1102,
+    "completion_tokens": 52,
+    "total_tokens": 1154,
+    "prompt_tokens_details": {
+      "cached_tokens": 1024
+    },
+    "neurons": 8.358541488647461
+  }
+}

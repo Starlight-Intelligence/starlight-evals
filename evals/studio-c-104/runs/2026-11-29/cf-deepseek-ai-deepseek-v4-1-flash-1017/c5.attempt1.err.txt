@@ -1,0 +1,27 @@
+{
+  "id": "chatcmpl-a299a0dc-3b6b-4292-9685-84ce59f98ac6",
+  "object": "chat.completion",
+  "created": 1795967567,
+  "model": "@cf/deepseek-ai/deepseek-v4.1-flash-1017",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "DEFECT: no\nSEVERITY: none\nLIKELY_FILE: none\nREASON: The PR is a substantial refactor with extensive tests and validation, and the description explicitly notes that visual/preview verification is still pending rather than claiming it is complete, so no concrete defect is identified in the payload."
+      },
+      "finish_reason": "stop",
+      "logprobs": null
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 1155,
+    "completion_tokens": 65,
+    "total_tokens": 1220,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "neurons": 38.590911865234375
+  }
+}
+

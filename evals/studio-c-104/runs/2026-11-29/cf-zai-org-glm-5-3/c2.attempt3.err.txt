@@ -1,0 +1,6 @@
+
+
+┌ APIError
+│ [3021] AiError: AiError: rate limiting: inference request per min rate reached (d361226b-ee81-4142-8295-888404573a7c)
+│ 429 Too Many Requests · HTTP /accounts/0b5c0d4435bdb220b9ed28efa0a98554/ai/run
+└

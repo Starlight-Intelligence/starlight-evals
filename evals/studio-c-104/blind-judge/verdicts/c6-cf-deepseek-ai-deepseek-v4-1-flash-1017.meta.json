@@ -1,0 +1,8 @@
+{
+  "case": "C6",
+  "judge": "@cf/deepseek-ai/deepseek-v4.1-flash-1017",
+  "attempt": 1,
+  "exit_code": 0,
+  "elapsed_ms": 3729,
+  "ran_at": "2026-11-29T17:42:22.670Z"
+}

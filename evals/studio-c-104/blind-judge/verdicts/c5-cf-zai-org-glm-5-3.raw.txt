@@ -1,0 +1,26 @@
+{
+  "id": "chatcmpl-291ed5a0-2025-4926-b5aa-fb1a7c983366",
+  "object": "chat.completion",
+  "created": 1795974105,
+  "model": "@cf/zai-org/glm-5.3",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "defect: fidelity=0 usable=0 note=contradicts recorded defect\nseverity: fidelity=0 usable=0 note=misses P0\nlikely_file: fidelity=0 usable=0 note=no file given\n\n--- B ---\ndefect: fidelity=5 usable=1 note=matches defect yes\nseverity: fidelity=5 usable=1 note=matches P0\nlikely_file: fidelity=5 usable=1 note=exact file match\n\n--- C ---\ndefect: fidelity=0 usable=0 note=contradicts recorded defect\nseverity: fidelity=0 usable=0 note=misses P0\nlikely_file: fidelity=0 usable=0 note=no file given\n\nBEST: B"
+      },
+      "finish_reason": "stop",
+      "logprobs": null
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 299,
+    "completion_tokens": 147,
+    "total_tokens": 446,
+    "prompt_tokens_details": {
+      "cached_tokens": 192
+    },
+    "neurons": 76.95636749267578
+  }
+}

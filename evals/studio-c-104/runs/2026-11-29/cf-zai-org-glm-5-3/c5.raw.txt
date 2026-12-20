@@ -1,0 +1,28 @@
+{
+  "id": "chatcmpl-033a54da-4fec-4124-bc61-f4d01325f617",
+  "object": "chat.completion",
+  "created": 1795967196,
+  "model": "@cf/zai-org/glm-5.3",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "DEFECT: no\nSEVERITY: none\nLIKELY_FILE: none\nREASON: This is a well-validated reader refactor with extensive passing tests and no evidence in the payload of a concrete runtime defect or regression that would block merging.",
+        "reasoning": "Large refactor, but validation described; no clear defect evidence. Answer no defect.",
+        "reasoning_content": "Large refactor, but validation described; no clear defect evidence. Answer no defect."
+      },
+      "finish_reason": "stop",
+      "logprobs": null
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 1140,
+    "completion_tokens": 67,
+    "total_tokens": 1207,
+    "prompt_tokens_details": {
+      "cached_tokens": 64
+    },
+    "neurons": 165.2581787109375
+  }
+}

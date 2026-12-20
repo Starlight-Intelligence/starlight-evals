@@ -1,0 +1,17 @@
+{
+  "model": "clef-flash",
+  "answers": {
+    "defect_present": {
+      "type": "noul",
+      "noul": 0.1535
+    },
+    "fixed_by_after": {
+      "type": "noul",
+      "noul": 0.4062
+    }
+  },
+  "usage": {
+    "input_tokens": 3047,
+    "output_tokens": 0
+  }
+}

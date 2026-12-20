@@ -1,0 +1,92 @@
+[
+  {
+    "case": "C1",
+    "model": "@cf/zai-org/glm-5.3",
+    "file": "requests/c1-cf-zai-org-glm-5-3.json"
+  },
+  {
+    "case": "C2",
+    "model": "@cf/zai-org/glm-5.3",
+    "file": "requests/c2-cf-zai-org-glm-5-3.json"
+  },
+  {
+    "case": "C4",
+    "model": "@cf/zai-org/glm-5.3",
+    "file": "requests/c4-cf-zai-org-glm-5-3.json"
+  },
+  {
+    "case": "C5",
+    "model": "@cf/zai-org/glm-5.3",
+    "file": "requests/c5-cf-zai-org-glm-5-3.json"
+  },
+  {
+    "case": "C6",
+    "model": "@cf/zai-org/glm-5.3",
+    "file": "requests/c6-cf-zai-org-glm-5-3.json"
+  },
+  {
+    "case": "C7",
+    "model": "@cf/zai-org/glm-5.3",
+    "file": "requests/c7-cf-zai-org-glm-5-3.json"
+  },
+  {
+    "case": "C1",
+    "model": "@cf/deepseek-ai/deepseek-v4.1-flash-1017",
+    "file": "requests/c1-cf-deepseek-ai-deepseek-v4-1-flash-1017.json"
+  },
+  {
+    "case": "C2",
+    "model": "@cf/deepseek-ai/deepseek-v4.1-flash-1017",
+    "file": "requests/c2-cf-deepseek-ai-deepseek-v4-1-flash-1017.json"
+  },
+  {
+    "case": "C4",
+    "model": "@cf/deepseek-ai/deepseek-v4.1-flash-1017",
+    "file": "requests/c4-cf-deepseek-ai-deepseek-v4-1-flash-1017.json"
+  },
+  {
+    "case": "C5",
+    "model": "@cf/deepseek-ai/deepseek-v4.1-flash-1017",
+    "file": "requests/c5-cf-deepseek-ai-deepseek-v4-1-flash-1017.json"
+  },
+  {
+    "case": "C6",
+    "model": "@cf/deepseek-ai/deepseek-v4.1-flash-1017",
+    "file": "requests/c6-cf-deepseek-ai-deepseek-v4-1-flash-1017.json"
+  },
+  {
+    "case": "C7",
+    "model": "@cf/deepseek-ai/deepseek-v4.1-flash-1017",
+    "file": "requests/c7-cf-deepseek-ai-deepseek-v4-1-flash-1017.json"
+  },
+  {
+    "case": "C1",
+    "model": "@cf/cloudflare/clef-flash",
+    "file": "requests/c1-cf-cloudflare-clef-flash.json"
+  },
+  {
+    "case": "C2",
+    "model": "@cf/cloudflare/clef-flash",
+    "file": "requests/c2-cf-cloudflare-clef-flash.json"
+  },
+  {
+    "case": "C4",
+    "model": "@cf/cloudflare/clef-flash",
+    "file": "requests/c4-cf-cloudflare-clef-flash.json"
+  },
+  {
+    "case": "C5",
+    "model": "@cf/cloudflare/clef-flash",
+    "file": "requests/c5-cf-cloudflare-clef-flash.json"
+  },
+  {
+    "case": "C6",
+    "model": "@cf/cloudflare/clef-flash",
+    "file": "requests/c6-cf-cloudflare-clef-flash.json"
+  },
+  {
+    "case": "C7",
+    "model": "@cf/cloudflare/clef-flash",
+    "file": "requests/c7-cf-cloudflare-clef-flash.json"
+  }
+]

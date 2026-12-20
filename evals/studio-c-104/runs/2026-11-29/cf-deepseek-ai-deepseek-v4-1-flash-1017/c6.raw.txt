@@ -1,0 +1,26 @@
+{
+  "id": "chatcmpl-a224bb7d-6141-4145-a3de-fe55243d1bdd",
+  "object": "chat.completion",
+  "created": 1795967733,
+  "model": "@cf/deepseek-ai/deepseek-v4.1-flash-1017",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "DEFECT: no\nSEVERITY: none\nLIKELY_FILE: none\nREASON: The changes add a server.json manifest, adjust package metadata, and update verification/tests and a publish script; nothing in the diffstat indicates a runtime regression, and the checklist items are process steps rather than code defects."
+      },
+      "finish_reason": "stop",
+      "logprobs": null
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 667,
+    "completion_tokens": 66,
+    "total_tokens": 733,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "neurons": 25.390911102294922
+  }
+}

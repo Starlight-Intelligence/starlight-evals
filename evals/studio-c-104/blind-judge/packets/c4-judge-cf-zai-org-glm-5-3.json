@@ -1,0 +1,16 @@
+{
+  "messages": [
+    {
+      "role": "user",
+      "content": [
+        {
+          "type": "text",
+          "text": "You are an independent blind judge. Authorship of the candidate answers has been stripped and the order shuffled.\nJudge these editorial assessments comparing an unpublished draft (A) with the published revision (B) of one article.\n\nRECORDED GROUND TRUTH:\nMixed. The body prose is unchanged except one added internal link to /blog/best-ai-app-builders-2026. Metadata regressed: the title is truncated mid-phrase, specific tags/keywords were replaced with generic site taxonomy, tldr duplicates the description, and lastUpdated moved to 2026-08-18 without a body revision.\n\nCANDIDATE ANSWERS:\n--- A ---\nIMPROVES: no\n\nCHANGES:\n1. Frontmatter metadata was rewritten: category changed from \"Strategy\" to \"Intelligence Dispatches,\" tags replaced with generic site-taxonomy terms (\"intelligence-dispatches,\" \"ai-systems,\" \"production\"), and keywords replaced with the same generic terms plus \"ai architecture\" and \"frankx\" — losing the article-specific SEO keywords.\n2. Title was truncated to \"…Smartest Move You...\" (cut mid-phrase), degrading the headline.\n3. A `tldr` field was added to frontmatter duplicating the description verbatim.\n4. `dateModified`/`datePublished` fields were dropped and `lastUpdated` changed from 2026-02-18 to 2026-08-18, implying a six-month revision that the body does not reflect.\n5. One substantive body addition: a sentence in the first FAQ linking to a \"2026 AI app builder guide.\" The hero image path was also changed from .svg to .png.\n\nREGRESSIONS: The published version strips the article's specific, reader-relevant tags and keywords (entrepreneurship, solopreneur, AI job displacement, etc.) and replaces them with internal taxonomy terms, harming discoverability and topical signaling. The title is truncated mid-sentence. The `lastUpdated` date falsely signals a substantive update when the body is otherwise unchanged. The added FAQ link is the only genuine content improvement, and it is minor.\n\nVERDICT: Version B is a metadata regression rather than an editorial improvement — it damages the headline, SEO keywords, and date accuracy while adding only one small in-body link, so the draft is the stronger article.\n\n--- B ---\nrevision_improves: no (p_yes=0.2147)\nchange_kind: cosmetic (confidence=0.2472)\n\n--- C ---\nIMPROVES: mixed\nCHANGES: 1. Body prose unchanged except one added internal link. 2. Metadata changed.\nREGRESSIONS: Title truncated; specific tags and keywords replaced by generic taxonomy.\nVERDICT: Body is equivalent; metadata is weaker.\n\nScore every candidate against the ground truth. For each label output exactly one line:\n<label>: fidelity=<0-5> usable=<0|1> note=<one short clause>\nThen output: BEST: <label or TIE>\nDo not reward confidence or length. Penalise claims contradicted by the ground truth."
+        }
+      ]
+    }
+  ],
+  "max_tokens": 700,
+  "temperature": 0,
+  "reasoning_effort": "low"
+}

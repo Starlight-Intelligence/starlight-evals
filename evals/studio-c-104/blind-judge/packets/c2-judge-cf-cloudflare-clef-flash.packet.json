@@ -1,0 +1,16 @@
+{
+  "case_id": "C2",
+  "seed": 10420261129,
+  "task": "Judge these reviews of mobile 375px and desktop 1440px BEFORE/AFTER homepage pairs. Which correctly characterises the change?",
+  "ground_truth": "No concrete visual defect at 375px or 1440px. Both BEFORE layouts are clean; the change is copy and navigation structure (a generic draft generator and Starter CTA replaced by a dedicated waitlist), not a visual bug.",
+  "candidates": [
+    {
+      "label": "A",
+      "answer": "DEFECT: NONE\nFIXED: no\nSEVERITY: P3\nEVIDENCE: The mobile header shows the \"GenCreator\" logo, a \"Get the Starter\" button, and a hamburger menu icon with clear spacing and no overlap; the desktop layout is also clean with no clipping or off-screen content."
+    },
+    {
+      "label": "B",
+      "answer": "DEFECT: NONE\nFIXED: n/a\nSEVERITY: none\nEVIDENCE: Recorded release note: layouts measured with zero horizontal overflow; change is copy and navigation."
+    }
+  ]
+}

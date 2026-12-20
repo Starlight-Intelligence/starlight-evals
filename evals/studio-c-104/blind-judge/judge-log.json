@@ -1,0 +1,110 @@
+[
+  {
+    "case": "C1",
+    "judge": "@cf/cloudflare/clef-flash",
+    "attempt": 1,
+    "exit_code": 0,
+    "elapsed_ms": 1087,
+    "ran_at": "2026-11-29T16:51:24.211Z",
+    "ok": true
+  },
+  {
+    "case": "C1",
+    "judge": "@cf/deepseek-ai/deepseek-v4.1-flash-1017",
+    "attempt": 1,
+    "exit_code": 0,
+    "elapsed_ms": 1832,
+    "ran_at": "2026-11-29T16:51:58.048Z",
+    "ok": true
+  },
+  {
+    "case": "C2",
+    "judge": "@cf/cloudflare/clef-flash",
+    "attempt": 1,
+    "exit_code": 0,
+    "elapsed_ms": 976,
+    "ran_at": "2026-11-29T16:52:31.034Z",
+    "ok": true
+  },
+  {
+    "case": "C2",
+    "judge": "@cf/deepseek-ai/deepseek-v4.1-flash-1017",
+    "attempt": 1,
+    "exit_code": 0,
+    "elapsed_ms": 2292,
+    "ran_at": "2026-11-29T16:53:05.327Z",
+    "ok": true
+  },
+  {
+    "case": "C4",
+    "judge": "@cf/deepseek-ai/deepseek-v4.1-flash-1017",
+    "attempt": 1,
+    "exit_code": 0,
+    "elapsed_ms": 1749,
+    "ran_at": "2026-11-29T16:53:39.078Z",
+    "ok": true
+  },
+  {
+    "case": "C4",
+    "judge": "@cf/zai-org/glm-5.3",
+    "attempt": 1,
+    "exit_code": 0,
+    "elapsed_ms": 1813,
+    "ran_at": "2026-11-29T16:54:12.901Z",
+    "ok": true
+  },
+  {
+    "case": "C5",
+    "judge": "@cf/deepseek-ai/deepseek-v4.1-flash-1017",
+    "attempt": 1,
+    "exit_code": 0,
+    "elapsed_ms": 2404,
+    "ran_at": "2026-11-29T16:54:47.314Z",
+    "ok": true
+  },
+  {
+    "case": "C5",
+    "judge": "@cf/zai-org/glm-5.3",
+    "attempt": 1,
+    "exit_code": 0,
+    "elapsed_ms": 2257,
+    "ran_at": "2026-11-29T16:55:21.573Z",
+    "ok": true
+  },
+  {
+    "case": "C6",
+    "judge": "@cf/deepseek-ai/deepseek-v4.1-flash-1017",
+    "attempt": 1,
+    "exit_code": 0,
+    "elapsed_ms": 2456,
+    "ran_at": "2026-11-29T16:55:56.042Z",
+    "ok": true
+  },
+  {
+    "case": "C6",
+    "judge": "@cf/zai-org/glm-5.3",
+    "attempt": 1,
+    "exit_code": 0,
+    "elapsed_ms": 1636,
+    "ran_at": "2026-11-29T16:56:29.680Z",
+    "ok": true
+  },
+  {
+    "case": "C7",
+    "judge": "@cf/deepseek-ai/deepseek-v4.1-flash-1017",
+    "attempt": 1,
+    "exit_code": 0,
+    "elapsed_ms": 1709,
+    "ran_at": "2026-11-29T16:57:03.391Z",
+    "ok": true
+  },
+  {
+    "case": "C7",
+    "judge": "@cf/zai-org/glm-5.3",
+    "attempt": 1,
+    "exit_code": 0,
+    "elapsed_ms": 1175,
+    "ran_at": "2026-11-29T16:57:36.570Z",
+    "ok": true
+  }
+]

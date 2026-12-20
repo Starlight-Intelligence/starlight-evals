@@ -1,0 +1,26 @@
+{
+  "id": "chatcmpl-7818a911-10c3-4702-9e57-5d4b21880e77",
+  "object": "chat.completion",
+  "created": 1795973933,
+  "model": "@cf/deepseek-ai/deepseek-v4.1-flash-1017",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "A: fidelity=5 usable=1 note=Matches all ground-truth points, including the added link, truncated title, generic tags, duplicated tldr, and unchanged body.\nB: fidelity=2 usable=1 note=Correctly says no improvement but omits all substantive changes and mislabels the change as cosmetic.\nC: fidelity=4 usable=1 note=Captures the core mixed verdict and key regressions but omits the tldr duplication and lastUpdated change.\nBEST: A"
+      },
+      "finish_reason": "stop",
+      "logprobs": null
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 621,
+    "completion_tokens": 104,
+    "total_tokens": 725,
+    "prompt_tokens_details": {
+      "cached_tokens": 512
+    },
+    "neurons": 14.597452163696289
+  }
+}

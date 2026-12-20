@@ -1,0 +1,25 @@
+{
+  "model": "clef-flash",
+  "answers": {
+    "defect": {
+      "type": "noul",
+      "noul": 0.0982
+    },
+    "severity": {
+      "type": "choice",
+      "choice": "none",
+      "probabilities": {
+        "P0": 0.0316,
+        "P1": 0.0331,
+        "P2": 0.0412,
+        "P3": 0.0535,
+        "none": 0.8406
+      },
+      "confidence": 0.6417
+    }
+  },
+  "usage": {
+    "input_tokens": 858,
+    "output_tokens": 0
+  }
+}

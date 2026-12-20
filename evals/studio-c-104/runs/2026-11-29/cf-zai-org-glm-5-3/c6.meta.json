@@ -1,0 +1,10 @@
+{
+  "case": "C6",
+  "model": "@cf/zai-org/glm-5.3",
+  "request_file": "requests/c6-cf-zai-org-glm-5-3.json",
+  "attempt": 4,
+  "exit_code": 0,
+  "elapsed_ms": 2436,
+  "ran_at": "2026-11-29T15:50:27.892Z",
+  "rate_limited": false
+}

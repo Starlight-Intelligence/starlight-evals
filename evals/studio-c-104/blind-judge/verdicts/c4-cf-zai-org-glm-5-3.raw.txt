@@ -1,0 +1,28 @@
+{
+  "id": "chatcmpl-741ab27f-4b02-43d9-8a6e-2a2736f2903e",
+  "object": "chat.completion",
+  "created": 1795973968,
+  "model": "@cf/zai-org/glm-5.3",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "A: fidelity=4 usable=1 note=accurate detail but labels verdict “no” where ground truth says mixed, and adds unverifiable frontmatter claims\nB: fidelity=1 usable=0 note=no substantive findings, wrong change_kind, contradicts mixed assessment\nC: fidelity=5 usable=1 note=matches ground truth precisely including mixed verdict and all key points\n\nBEST: C",
+        "reasoning": "A: detailed, matches ground truth mostly. Claims dateModified/datePublished dropped — not in ground truth but plausible; ground truth says lastUpdated moved to 2026-08-18, A says that. A says \"IMPROVES: no\" while ground truth says \"Mixed\" — slight mismatch but verdict reasoning aligns. Fidelity 4, usable 1.\n\nB: no detail, wrong-ish. Fidelity 1, usable 0.\n\nC: matches ground truth closely, concise, \"mixed\" correct. Fidelity 5, usable 1.\n\nBEST: C.",
+        "reasoning_content": "A: detailed, matches ground truth mostly. Claims dateModified/datePublished dropped — not in ground truth but plausible; ground truth says lastUpdated moved to 2026-08-18, A says that. A says \"IMPROVES: no\" while ground truth says \"Mixed\" — slight mismatch but verdict reasoning aligns. Fidelity 4, usable 1.\n\nB: no detail, wrong-ish. Fidelity 1, usable 0.\n\nC: matches ground truth closely, concise, \"mixed\" correct. Fidelity 5, usable 1.\n\nBEST: C."
+      },
+      "finish_reason": "stop",
+      "logprobs": null
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 643,
+    "completion_tokens": 202,
+    "total_tokens": 845,
+    "prompt_tokens_details": {
+      "cached_tokens": 576
+    },
+    "neurons": 102.94182586669922
+  }
+}
