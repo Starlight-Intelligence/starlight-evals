@@ -1,0 +1,652 @@
+{
+  "$comment": "Built on SIP — MCP conformance receipt. Latency is wall clock from this runner, not a benchmark.",
+  "server": "agentic-income",
+  "url": "https://www.agenticincome.ai/api/mcp",
+  "environment": "live",
+  "sha": null,
+  "ranAt": "2026-12-22T11:10:32.038Z",
+  "node": "v22.24.0",
+  "verdict": "PASS",
+  "summary": {
+    "tools": 17,
+    "pass": 68,
+    "warn": 1,
+    "fail": 0,
+    "latencyMs": {
+      "n": 34,
+      "median": 109,
+      "max": 443
+    },
+    "requests": 60,
+    "rateLimited": 0,
+    "minIntervalMs": 1100
+  },
+  "protocol": {
+    "2025-06-18": {
+      "status": 200,
+      "negotiated": "2025-06-18",
+      "serverInfo": {
+        "name": "agentic-income",
+        "version": "1.0.0"
+      }
+    },
+    "2025-11-25": {
+      "status": 200,
+      "negotiated": "2025-11-25",
+      "serverInfo": {
+        "name": "agentic-income",
+        "version": "1.0.0"
+      }
+    },
+    "2026-07-28": {
+      "status": 200,
+      "supportedVersions": [
+        "2026-07-28"
+      ],
+      "error": null
+    }
+  },
+  "transport": {
+    "wrongAccept": 406,
+    "badOrigin": 403,
+    "oversizedBody": {
+      "bytes": 262214,
+      "status": 200
+    },
+    "auth": "none required for tools/list"
+  },
+  "published": [
+    {
+      "path": "/.well-known/mcp.json",
+      "advertised": 17,
+      "missing": [],
+      "extra": []
+    }
+  ],
+  "firstCall": {
+    "name": "fit_check",
+    "arguments": {
+      "hoursPerWeek": 6,
+      "upfrontBudgetUsd": 100,
+      "hasAudience": false,
+      "canCode": true
+    },
+    "outcome": "success",
+    "approxTokens": 107,
+    "preview": "{\n  \"model\": \"systems\",\n  \"why\": \"Under 8 hours a week with $100 upfront points to operated assets — slowest to first dollar, and the only model whose maintenance floor fits that calendar.\",\n  \"read\":"
+  },
+  "officialSdk": [],
+  "tools": {
+    "draft_offer_experiment": {
+      "valid": "success",
+      "samples": 2,
+      "medianMs": 126,
+      "maxMs": 154,
+      "approxTokens": 874,
+      "invalid": [
+        {
+          "note": "negative price",
+          "outcome": "tool-error",
+          "message": "Input validation error: Invalid arguments for tool draft_offer_experiment: unitPrice: Too small: expected number to be >=0"
+        },
+        {
+          "note": "impossible source date",
+          "outcome": "tool-error",
+          "message": "Choose a valid source date."
+        }
+      ]
+    },
+    "list_income_models": {
+      "valid": "success",
+      "samples": 2,
+      "medianMs": 98,
+      "maxMs": 98,
+      "approxTokens": 654,
+      "invalid": []
+    },
+    "get_income_model": {
+      "valid": "success",
+      "samples": 2,
+      "medianMs": 131,
+      "maxMs": 138,
+      "approxTokens": 224,
+      "invalid": [
+        {
+          "note": "unknown id",
+          "outcome": "tool-error",
+          "message": "Input validation error: Invalid arguments for tool get_income_model: id: Invalid option: expected one of \"services\"|\"products\"|\"systems\""
+        }
+      ]
+    },
+    "search_partner_programs": {
+      "valid": "success",
+      "samples": 2,
+      "medianMs": 104,
+      "maxMs": 112,
+      "approxTokens": 770,
+      "invalid": [
+        {
+          "note": "wrong type",
+          "outcome": "tool-error",
+          "message": "Input validation error: Invalid arguments for tool search_partner_programs: recurringOnly: Invalid input: expected boolean, received string"
+        }
+      ]
+    },
+    "get_partner_program": {
+      "valid": "success",
+      "samples": 2,
+      "medianMs": 140,
+      "maxMs": 140,
+      "approxTokens": 246,
+      "invalid": [
+        {
+          "note": "unknown id",
+          "outcome": "tool-error",
+          "message": "{\n  \"error\": \"Unknown program slug: no-such-program\"\n}"
+        }
+      ]
+    },
+    "list_products": {
+      "valid": "success",
+      "samples": 2,
+      "medianMs": 130,
+      "maxMs": 169,
+      "approxTokens": 683,
+      "invalid": []
+    },
+    "fit_check": {
+      "valid": "success",
+      "samples": 2,
+      "medianMs": 129,
+      "maxMs": 149,
+      "approxTokens": 107,
+      "invalid": [
+        {
+          "note": "hours over a week",
+          "outcome": "tool-error",
+          "message": "Input validation error: Invalid arguments for tool fit_check: hoursPerWeek: Too big: expected number to be <=168"
+        }
+      ]
+    },
+    "get_playbook": {
+      "valid": "success",
+      "samples": 2,
+      "medianMs": 86,
+      "maxMs": 97,
+      "approxTokens": 629,
+      "invalid": [
+        {
+          "note": "unknown id",
+          "outcome": "tool-error",
+          "message": "{\n  \"error\": \"Unknown playbook slug: no-such-playbook\",\n  \"available\": [\n    \"starter-kit\",\n    \"00-INDEX\",\n    \"01-landscape\",\n    \"02-income-models\",\n    \"03-agent-fulfillment\",\n    \"04-tool-stack\","
+        }
+      ]
+    },
+    "describe_income_graph_schema": {
+      "valid": "success",
+      "samples": 2,
+      "medianMs": 110,
+      "maxMs": 130,
+      "approxTokens": 1538,
+      "invalid": []
+    },
+    "get_reference_income_graph": {
+      "valid": "success",
+      "samples": 2,
+      "medianMs": 100,
+      "maxMs": 102,
+      "approxTokens": 3309,
+      "invalid": []
+    },
+    "review_income_graph": {
+      "valid": "success",
+      "samples": 2,
+      "medianMs": 134,
+      "maxMs": 138,
+      "approxTokens": 1032,
+      "invalid": [
+        {
+          "note": "empty graph",
+          "outcome": "tool-error",
+          "message": "Input validation error: Invalid arguments for tool review_income_graph: graph.apiVersion: Invalid input: expected string, received undefined, graph.kind: Invalid input: expected string, received undef"
+        }
+      ]
+    },
+    "draft_income_graph": {
+      "valid": "success",
+      "samples": 2,
+      "medianMs": 108,
+      "maxMs": 118,
+      "approxTokens": 4869,
+      "invalid": [
+        {
+          "note": "thesis too short",
+          "outcome": "tool-error",
+          "message": "Input validation error: Invalid arguments for tool draft_income_graph: thesis: Too small: expected string to have >=12 characters"
+        }
+      ]
+    },
+    "draft_income_system_manifest": {
+      "valid": "success",
+      "samples": 2,
+      "medianMs": 126,
+      "maxMs": 170,
+      "approxTokens": 1267,
+      "invalid": [
+        {
+          "note": "empty graph",
+          "outcome": "tool-error",
+          "message": "Input validation error: Invalid arguments for tool draft_income_system_manifest: graph.apiVersion: Invalid input: expected string, received undefined, graph.kind: Invalid input: expected string, recei"
+        }
+      ]
+    },
+    "export_income_system_tasks": {
+      "valid": "success",
+      "samples": 2,
+      "medianMs": 106,
+      "maxMs": 121,
+      "approxTokens": 603,
+      "invalid": [
+        {
+          "note": "empty graph",
+          "outcome": "tool-error",
+          "message": "Input validation error: Invalid arguments for tool export_income_system_tasks: graph.apiVersion: Invalid input: expected string, received undefined, graph.kind: Invalid input: expected string, receive"
+        }
+      ]
+    },
+    "search_digital_economies": {
+      "valid": "success",
+      "samples": 2,
+      "medianMs": 123,
+      "maxMs": 137,
+      "approxTokens": 775,
+      "invalid": [
+        {
+          "note": "wrong type",
+          "outcome": "tool-error",
+          "message": "Input validation error: Invalid arguments for tool search_digital_economies: confirmedOnly: Invalid input: expected boolean, received string"
+        }
+      ]
+    },
+    "list_supply_costs": {
+      "valid": "success",
+      "samples": 2,
+      "medianMs": 269,
+      "maxMs": 443,
+      "approxTokens": 10353,
+      "invalid": [
+        {
+          "note": "wrong type",
+          "outcome": "tool-error",
+          "message": "Input validation error: Invalid arguments for tool list_supply_costs: category: Invalid input: expected string, received number"
+        }
+      ]
+    },
+    "calculate_unit_margin": {
+      "valid": "success",
+      "samples": 2,
+      "medianMs": 95,
+      "maxMs": 97,
+      "approxTokens": 59,
+      "invalid": [
+        {
+          "note": "unknown supply id",
+          "outcome": "tool-error",
+          "message": "{\n  \"priceIsHypothesis\": true,\n  \"ok\": false,\n  \"refused\": [\n    \"no-such-row: no unit price\"\n  ]\n}"
+        },
+        {
+          "note": "zero price",
+          "outcome": "tool-error",
+          "message": "Input validation error: Invalid arguments for tool calculate_unit_margin: priceUsd: Too small: expected number to be >0"
+        }
+      ]
+    }
+  },
+  "checks": [
+    {
+      "id": "protocol.2025-06-18",
+      "status": "pass",
+      "detail": "negotiated 2025-06-18"
+    },
+    {
+      "id": "protocol.2025-11-25",
+      "status": "pass",
+      "detail": "negotiated 2025-11-25"
+    },
+    {
+      "id": "protocol.2026-07-28",
+      "status": "pass",
+      "detail": "server/discover lists it"
+    },
+    {
+      "id": "protocol.unsupported-refused",
+      "status": "pass",
+      "detail": "HTTP 400, protocol-error"
+    },
+    {
+      "id": "list.tools",
+      "status": "pass",
+      "detail": "17 tools, HTTP 200"
+    },
+    {
+      "id": "list.unique-names",
+      "status": "pass",
+      "detail": "17 unique of 17"
+    },
+    {
+      "id": "list.descriptions",
+      "status": "pass",
+      "detail": "all present"
+    },
+    {
+      "id": "list.input-schemas",
+      "status": "pass",
+      "detail": "all present"
+    },
+    {
+      "id": "list.annotations",
+      "status": "pass",
+      "detail": "all present"
+    },
+    {
+      "id": "list.titles",
+      "status": "pass",
+      "detail": "all present"
+    },
+    {
+      "id": "list.description-length",
+      "status": "pass",
+      "detail": "all present"
+    },
+    {
+      "id": "list.size",
+      "status": "pass",
+      "detail": "about 7511 tokens"
+    },
+    {
+      "id": "calls.coverage",
+      "status": "pass",
+      "detail": "all present"
+    },
+    {
+      "id": "calls.listed",
+      "status": "pass",
+      "detail": "all present"
+    },
+    {
+      "id": "tool.draft_offer_experiment.valid",
+      "status": "pass",
+      "detail": "success"
+    },
+    {
+      "id": "tool.draft_offer_experiment.size",
+      "status": "pass",
+      "detail": "about 874 tokens"
+    },
+    {
+      "id": "tool.draft_offer_experiment.invalid.1",
+      "status": "pass",
+      "detail": "negative price: tool-error"
+    },
+    {
+      "id": "tool.draft_offer_experiment.invalid.2",
+      "status": "pass",
+      "detail": "impossible source date: tool-error"
+    },
+    {
+      "id": "tool.list_income_models.valid",
+      "status": "pass",
+      "detail": "success"
+    },
+    {
+      "id": "tool.list_income_models.size",
+      "status": "pass",
+      "detail": "about 654 tokens"
+    },
+    {
+      "id": "tool.get_income_model.valid",
+      "status": "pass",
+      "detail": "success"
+    },
+    {
+      "id": "tool.get_income_model.size",
+      "status": "pass",
+      "detail": "about 224 tokens"
+    },
+    {
+      "id": "tool.get_income_model.invalid.1",
+      "status": "pass",
+      "detail": "unknown id: tool-error"
+    },
+    {
+      "id": "tool.search_partner_programs.valid",
+      "status": "pass",
+      "detail": "success"
+    },
+    {
+      "id": "tool.search_partner_programs.size",
+      "status": "pass",
+      "detail": "about 770 tokens"
+    },
+    {
+      "id": "tool.search_partner_programs.invalid.1",
+      "status": "pass",
+      "detail": "wrong type: tool-error"
+    },
+    {
+      "id": "tool.get_partner_program.valid",
+      "status": "pass",
+      "detail": "success"
+    },
+    {
+      "id": "tool.get_partner_program.size",
+      "status": "pass",
+      "detail": "about 246 tokens"
+    },
+    {
+      "id": "tool.get_partner_program.invalid.1",
+      "status": "pass",
+      "detail": "unknown id: tool-error"
+    },
+    {
+      "id": "tool.list_products.valid",
+      "status": "pass",
+      "detail": "success"
+    },
+    {
+      "id": "tool.list_products.size",
+      "status": "pass",
+      "detail": "about 683 tokens"
+    },
+    {
+      "id": "tool.fit_check.valid",
+      "status": "pass",
+      "detail": "success"
+    },
+    {
+      "id": "tool.fit_check.size",
+      "status": "pass",
+      "detail": "about 107 tokens"
+    },
+    {
+      "id": "tool.fit_check.invalid.1",
+      "status": "pass",
+      "detail": "hours over a week: tool-error"
+    },
+    {
+      "id": "tool.get_playbook.valid",
+      "status": "pass",
+      "detail": "success"
+    },
+    {
+      "id": "tool.get_playbook.size",
+      "status": "pass",
+      "detail": "about 629 tokens"
+    },
+    {
+      "id": "tool.get_playbook.invalid.1",
+      "status": "pass",
+      "detail": "unknown id: tool-error"
+    },
+    {
+      "id": "tool.describe_income_graph_schema.valid",
+      "status": "pass",
+      "detail": "success"
+    },
+    {
+      "id": "tool.describe_income_graph_schema.size",
+      "status": "pass",
+      "detail": "about 1538 tokens"
+    },
+    {
+      "id": "tool.get_reference_income_graph.valid",
+      "status": "pass",
+      "detail": "success"
+    },
+    {
+      "id": "tool.get_reference_income_graph.size",
+      "status": "pass",
+      "detail": "about 3309 tokens"
+    },
+    {
+      "id": "tool.review_income_graph.valid",
+      "status": "pass",
+      "detail": "success"
+    },
+    {
+      "id": "tool.review_income_graph.size",
+      "status": "pass",
+      "detail": "about 1032 tokens"
+    },
+    {
+      "id": "tool.review_income_graph.invalid.1",
+      "status": "pass",
+      "detail": "empty graph: tool-error"
+    },
+    {
+      "id": "tool.draft_income_graph.valid",
+      "status": "pass",
+      "detail": "success"
+    },
+    {
+      "id": "tool.draft_income_graph.size",
+      "status": "pass",
+      "detail": "about 4869 tokens"
+    },
+    {
+      "id": "tool.draft_income_graph.invalid.1",
+      "status": "pass",
+      "detail": "thesis too short: tool-error"
+    },
+    {
+      "id": "tool.draft_income_system_manifest.valid",
+      "status": "pass",
+      "detail": "success"
+    },
+    {
+      "id": "tool.draft_income_system_manifest.size",
+      "status": "pass",
+      "detail": "about 1267 tokens"
+    },
+    {
+      "id": "tool.draft_income_system_manifest.invalid.1",
+      "status": "pass",
+      "detail": "empty graph: tool-error"
+    },
+    {
+      "id": "tool.export_income_system_tasks.valid",
+      "status": "pass",
+      "detail": "success"
+    },
+    {
+      "id": "tool.export_income_system_tasks.size",
+      "status": "pass",
+      "detail": "about 603 tokens"
+    },
+    {
+      "id": "tool.export_income_system_tasks.invalid.1",
+      "status": "pass",
+      "detail": "empty graph: tool-error"
+    },
+    {
+      "id": "tool.search_digital_economies.valid",
+      "status": "pass",
+      "detail": "success"
+    },
+    {
+      "id": "tool.search_digital_economies.size",
+      "status": "pass",
+      "detail": "about 775 tokens"
+    },
+    {
+      "id": "tool.search_digital_economies.invalid.1",
+      "status": "pass",
+      "detail": "wrong type: tool-error"
+    },
+    {
+      "id": "tool.list_supply_costs.valid",
+      "status": "pass",
+      "detail": "success"
+    },
+    {
+      "id": "tool.list_supply_costs.size",
+      "status": "pass",
+      "detail": "about 10353 tokens"
+    },
+    {
+      "id": "tool.list_supply_costs.invalid.1",
+      "status": "pass",
+      "detail": "wrong type: tool-error"
+    },
+    {
+      "id": "tool.calculate_unit_margin.valid",
+      "status": "pass",
+      "detail": "success"
+    },
+    {
+      "id": "tool.calculate_unit_margin.size",
+      "status": "pass",
+      "detail": "about 59 tokens"
+    },
+    {
+      "id": "tool.calculate_unit_margin.invalid.1",
+      "status": "pass",
+      "detail": "unknown supply id: tool-error"
+    },
+    {
+      "id": "tool.calculate_unit_margin.invalid.2",
+      "status": "pass",
+      "detail": "zero price: tool-error"
+    },
+    {
+      "id": "error.unknown-tool",
+      "status": "pass",
+      "detail": "protocol-error: Tool no_such_tool_conformance not found"
+    },
+    {
+      "id": "transport.wrong-accept",
+      "status": "pass",
+      "detail": "HTTP 406"
+    },
+    {
+      "id": "transport.bad-origin",
+      "status": "pass",
+      "detail": "HTTP 403; the spec requires 403"
+    },
+    {
+      "id": "transport.oversized-body",
+      "status": "warn",
+      "detail": "HTTP 200 for 262214 bytes"
+    },
+    {
+      "id": "manifest./.well-known/mcp.json",
+      "status": "pass",
+      "detail": "17 names match"
+    },
+    {
+      "id": "first-call",
+      "status": "pass",
+      "detail": "fit_check: success"
+    }
+  ]
+}

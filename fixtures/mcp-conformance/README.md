@@ -14,7 +14,7 @@ node harness/mcp-conformance.mjs \
   --out out/receipt.json
 ```
 
-Node 22+, no dependencies. To also drive the official client, install
+Node 22+, no dependencies. Behind an HTTPS proxy, set `NODE_USE_ENV_PROXY=1`. To also drive the official client, install
 `@modelcontextprotocol/client` in a directory outside this repository and pass
 `--sdk <that directory>/node_modules`. `npm run eval:mcp -- --help` lists every option.
 
