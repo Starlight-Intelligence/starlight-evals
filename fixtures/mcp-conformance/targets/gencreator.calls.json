@@ -1,0 +1,1231 @@
+{
+  "server": "gencreator",
+  "tools": {
+    "gencreator_prepare_revision": {
+      "valid": {
+        "project": {
+          "schema": "gencreator.studio-project.v1",
+          "brief": {
+            "creator": "GenCreator editorial",
+            "title": "Give the next draft a reason",
+            "audience": "Expert creators adapting their own essays for a newsletter and LinkedIn",
+            "sourceLabel": "GenCreator identity brief, 5 September 2026, The ambition",
+            "source": "GenCreator should help establish a culture of deliberate authorship with generative tools. The meaningful distinction is the person behind the work: their source, their taste, their decisions, and what they are willing to put their name to.\n\nStyle means judgment made visible. It is expressed in the sentence retained, the image selected, the sequence arranged, and the unnecessary part removed. It is not a preset applied after generation.\n\nThe cultural ambition is long term. The present product must earn it through one useful act at a time.",
+            "callToAction": "Explore the GenCreator working preview",
+            "destination": "https://gencreator.ai/creator-studio",
+            "channels": [
+              "newsletter",
+              "linkedin"
+            ],
+            "sourcePermission": true
+          },
+          "compiledBrief": {
+            "creator": "GenCreator editorial",
+            "title": "Give the next draft a reason",
+            "audience": "Expert creators adapting their own essays for a newsletter and LinkedIn",
+            "source": "GenCreator should help establish a culture of deliberate authorship with generative tools. The meaningful distinction is the person behind the work: their source, their taste, their decisions, and what they are willing to put their name to.\n\nStyle means judgment made visible. It is expressed in the sentence retained, the image selected, the sequence arranged, and the unnecessary part removed. It is not a preset applied after generation.\n\nThe cultural ambition is long term. The present product must earn it through one useful act at a time.",
+            "sourceLabel": "GenCreator identity brief, 5 September 2026, The ambition",
+            "callToAction": "Explore the GenCreator working preview",
+            "destination": "https://gencreator.ai/creator-studio",
+            "channels": [
+              "newsletter",
+              "linkedin"
+            ],
+            "sourcePermission": true
+          },
+          "artifacts": [
+            {
+              "id": "newsletter",
+              "title": "Newsletter",
+              "content": "Give the next draft a reason\n\nGenCreator should help establish a culture of deliberate authorship with generative tools. The meaningful distinction is the person behind the work: their source, their taste, their decisions, and what they are willing to put their name to.\n\nStyle means judgment made visible. It is expressed in the sentence retained, the image selected, the sequence arranged, and the unnecessary part removed. It is not a preset applied after generation.\n\nThe cultural ambition is long term. The present product must earn it through one useful act at a time.\n\nExplore the GenCreator working preview\nhttps://gencreator.ai/creator-studio\n\nGenCreator editorial",
+              "sourceLabel": "GenCreator identity brief, 5 September 2026, The ambition",
+              "sourceDigest": "sha256:bbf0b3e7b6d52f92b07e66ca9ec7d1c9a36fdbc1c979ed3ab875511b287caccb",
+              "kind": "source_arrangement"
+            },
+            {
+              "id": "linkedin",
+              "title": "LinkedIn post",
+              "content": "GenCreator should help establish a culture of deliberate authorship with generative tools. The meaningful distinction is the person behind the work: their source, their taste, their decisions, and what they are willing to put their name to.\n\nStyle means judgment made visible. It is expressed in the sentence retained, the image selected, the sequence arranged, and the unnecessary part removed. It is not a preset applied after generation.\n\nExplore the GenCreator working preview\nhttps://gencreator.ai/creator-studio",
+              "sourceLabel": "GenCreator identity brief, 5 September 2026, The ambition",
+              "sourceDigest": "sha256:bbf0b3e7b6d52f92b07e66ca9ec7d1c9a36fdbc1c979ed3ab875511b287caccb",
+              "kind": "source_arrangement"
+            }
+          ],
+          "direction": {
+            "objective": "Help the reader make a deliberate editorial choice in one unfinished draft.",
+            "angle": "A useful revision gives each retained sentence a reason.",
+            "voice": "Specific, thoughtful and practical. No invented personal experience or results.",
+            "observation": "",
+            "nextExperiment": ""
+          },
+          "slides": [
+            {
+              "title": "Style is a decision.",
+              "body": "What you keep, remove and put your name to shapes the work."
+            }
+          ],
+          "carouselSource": "GenCreator should help establish a culture of deliberate authorship with generative tools. The meaningful distinction is the person behind the work: their source, their taste, their decisions, and what they are willing to put their name to.\n\nStyle means judgment made visible. It is expressed in the sentence retained, the image selected, the sequence arranged, and the unnecessary part removed. It is not a preset applied after generation.\n\nThe cultural ambition is long term. The present product must earn it through one useful act at a time."
+        },
+        "protectedPhrases": [
+          "Style means judgment made visible."
+        ]
+      },
+      "invalid": [
+        {
+          "note": "missing required arguments",
+          "args": {}
+        }
+      ]
+    },
+    "gencreator_preview_revision": {
+      "valid": {
+        "project": {
+          "schema": "gencreator.studio-project.v1",
+          "brief": {
+            "creator": "GenCreator editorial",
+            "title": "Give the next draft a reason",
+            "audience": "Expert creators adapting their own essays for a newsletter and LinkedIn",
+            "sourceLabel": "GenCreator identity brief, 5 September 2026, The ambition",
+            "source": "GenCreator should help establish a culture of deliberate authorship with generative tools. The meaningful distinction is the person behind the work: their source, their taste, their decisions, and what they are willing to put their name to.\n\nStyle means judgment made visible. It is expressed in the sentence retained, the image selected, the sequence arranged, and the unnecessary part removed. It is not a preset applied after generation.\n\nThe cultural ambition is long term. The present product must earn it through one useful act at a time.",
+            "callToAction": "Explore the GenCreator working preview",
+            "destination": "https://gencreator.ai/creator-studio",
+            "channels": [
+              "newsletter",
+              "linkedin"
+            ],
+            "sourcePermission": true
+          },
+          "compiledBrief": {
+            "creator": "GenCreator editorial",
+            "title": "Give the next draft a reason",
+            "audience": "Expert creators adapting their own essays for a newsletter and LinkedIn",
+            "source": "GenCreator should help establish a culture of deliberate authorship with generative tools. The meaningful distinction is the person behind the work: their source, their taste, their decisions, and what they are willing to put their name to.\n\nStyle means judgment made visible. It is expressed in the sentence retained, the image selected, the sequence arranged, and the unnecessary part removed. It is not a preset applied after generation.\n\nThe cultural ambition is long term. The present product must earn it through one useful act at a time.",
+            "sourceLabel": "GenCreator identity brief, 5 September 2026, The ambition",
+            "callToAction": "Explore the GenCreator working preview",
+            "destination": "https://gencreator.ai/creator-studio",
+            "channels": [
+              "newsletter",
+              "linkedin"
+            ],
+            "sourcePermission": true
+          },
+          "artifacts": [
+            {
+              "id": "newsletter",
+              "title": "Newsletter",
+              "content": "Give the next draft a reason\n\nGenCreator should help establish a culture of deliberate authorship with generative tools. The meaningful distinction is the person behind the work: their source, their taste, their decisions, and what they are willing to put their name to.\n\nStyle means judgment made visible. It is expressed in the sentence retained, the image selected, the sequence arranged, and the unnecessary part removed. It is not a preset applied after generation.\n\nThe cultural ambition is long term. The present product must earn it through one useful act at a time.\n\nExplore the GenCreator working preview\nhttps://gencreator.ai/creator-studio\n\nGenCreator editorial",
+              "sourceLabel": "GenCreator identity brief, 5 September 2026, The ambition",
+              "sourceDigest": "sha256:bbf0b3e7b6d52f92b07e66ca9ec7d1c9a36fdbc1c979ed3ab875511b287caccb",
+              "kind": "source_arrangement"
+            },
+            {
+              "id": "linkedin",
+              "title": "LinkedIn post",
+              "content": "GenCreator should help establish a culture of deliberate authorship with generative tools. The meaningful distinction is the person behind the work: their source, their taste, their decisions, and what they are willing to put their name to.\n\nStyle means judgment made visible. It is expressed in the sentence retained, the image selected, the sequence arranged, and the unnecessary part removed. It is not a preset applied after generation.\n\nExplore the GenCreator working preview\nhttps://gencreator.ai/creator-studio",
+              "sourceLabel": "GenCreator identity brief, 5 September 2026, The ambition",
+              "sourceDigest": "sha256:bbf0b3e7b6d52f92b07e66ca9ec7d1c9a36fdbc1c979ed3ab875511b287caccb",
+              "kind": "source_arrangement"
+            }
+          ],
+          "direction": {
+            "objective": "Help the reader make a deliberate editorial choice in one unfinished draft.",
+            "angle": "A useful revision gives each retained sentence a reason.",
+            "voice": "Specific, thoughtful and practical. No invented personal experience or results.",
+            "observation": "",
+            "nextExperiment": ""
+          },
+          "slides": [
+            {
+              "title": "Style is a decision.",
+              "body": "What you keep, remove and put your name to shapes the work."
+            }
+          ],
+          "carouselSource": "GenCreator should help establish a culture of deliberate authorship with generative tools. The meaningful distinction is the person behind the work: their source, their taste, their decisions, and what they are willing to put their name to.\n\nStyle means judgment made visible. It is expressed in the sentence retained, the image selected, the sequence arranged, and the unnecessary part removed. It is not a preset applied after generation.\n\nThe cultural ambition is long term. The present product must earn it through one useful act at a time."
+        },
+        "request": {
+          "schema": "gencreator.host-revision-request.v1",
+          "contextDigest": "sha256:9ca8e1610dd1fcd171f9b1d769a6da5ae58d15afca808ac1d99bdb62b716ece6",
+          "protectedPhrases": [
+            "Style means judgment made visible."
+          ],
+          "source": {
+            "label": "GenCreator identity brief, 5 September 2026, The ambition",
+            "text": "GenCreator should help establish a culture of deliberate authorship with generative tools. The meaningful distinction is the person behind the work: their source, their taste, their decisions, and what they are willing to put their name to.\n\nStyle means judgment made visible. It is expressed in the sentence retained, the image selected, the sequence arranged, and the unnecessary part removed. It is not a preset applied after generation.\n\nThe cultural ambition is long term. The present product must earn it through one useful act at a time."
+          },
+          "audience": "Expert creators adapting their own essays for a newsletter and LinkedIn",
+          "direction": {
+            "objective": "Help the reader make a deliberate editorial choice in one unfinished draft.",
+            "angle": "A useful revision gives each retained sentence a reason.",
+            "voice": "Specific, thoughtful and practical. No invented personal experience or results.",
+            "observation": "",
+            "nextExperiment": ""
+          },
+          "drafts": [
+            {
+              "kind": "draft",
+              "id": "newsletter",
+              "content": "Give the next draft a reason\n\nGenCreator should help establish a culture of deliberate authorship with generative tools. The meaningful distinction is the person behind the work: their source, their taste, their decisions, and what they are willing to put their name to.\n\nStyle means judgment made visible. It is expressed in the sentence retained, the image selected, the sequence arranged, and the unnecessary part removed. It is not a preset applied after generation.\n\nThe cultural ambition is long term. The present product must earn it through one useful act at a time.\n\nExplore the GenCreator working preview\nhttps://gencreator.ai/creator-studio\n\nGenCreator editorial",
+              "beforeDigest": "sha256:2ba3df74f04a73e40d8768dc6d9b8d2df7827dfa246098f62d4e03b3ef956cf3"
+            },
+            {
+              "kind": "draft",
+              "id": "linkedin",
+              "content": "GenCreator should help establish a culture of deliberate authorship with generative tools. The meaningful distinction is the person behind the work: their source, their taste, their decisions, and what they are willing to put their name to.\n\nStyle means judgment made visible. It is expressed in the sentence retained, the image selected, the sequence arranged, and the unnecessary part removed. It is not a preset applied after generation.\n\nExplore the GenCreator working preview\nhttps://gencreator.ai/creator-studio",
+              "beforeDigest": "sha256:6118601a4f793178153186179a4ddf6b682fd6e76bc881998ce4544407863838"
+            }
+          ],
+          "slides": [
+            {
+              "kind": "slide",
+              "index": 0,
+              "title": "Style is a decision.",
+              "body": "What you keep, remove and put your name to shapes the work.",
+              "beforeDigest": "sha256:ef99d93cef1e5e5b8df440e02b0bf707a6ab0fe3d911ea17212417ff09b706c6"
+            }
+          ],
+          "requestDigest": "sha256:9bf1539359d1d3ab1cc0157927f6f43fb88ba2396dc7d11f8f87cd33a4dc4301"
+        },
+        "proposal": {
+          "schema": "gencreator.host-revision.v1",
+          "contextDigest": "sha256:9ca8e1610dd1fcd171f9b1d769a6da5ae58d15afca808ac1d99bdb62b716ece6",
+          "protectedPhrases": [
+            "Style means judgment made visible."
+          ],
+          "changes": [
+            {
+              "kind": "draft",
+              "id": "newsletter",
+              "beforeDigest": "sha256:2ba3df74f04a73e40d8768dc6d9b8d2df7827dfa246098f62d4e03b3ef956cf3",
+              "content": "Give the next draft a reason\n\nStyle means judgment made visible.\n\nA draft gives you material. The editorial work begins when you decide what the reader should carry away from it. Choose that thought before you make another version.\n\nOpen one unfinished piece. Find the sentence that states its point most clearly. Read the paragraph around it: does the surrounding detail help someone understand the idea, or does it pull attention elsewhere? Keep the detail that does useful work. Remove a passage when you cannot explain its place.\n\nMake the same choice with an image. Decide what it contributes before you add it. A picture may make an idea easier to grasp, hold the mood of a scene, or show a detail the prose cannot. Give it a reason to be there.\n\nThen read the sequence. Does the first sentence give the next one somewhere to go? Move a paragraph if the thought arrives before its context. Let the reader follow the decision you have made.\n\nThe source behind this piece calls style \u201cjudgment made visible.\u201d That judgment is yours to exercise in the words retained, the image selected and the order you choose. Generative tools can supply material; you still put your name to the finished work.\n\nFor the next revision, keep one sentence, remove one distraction, and write a short note explaining both choices. That note will tell you more about your editorial direction than another untouched draft.\n\nSource: GenCreator identity brief, The ambition, 5 September 2026.\nProposed adaptation by Codex; owner review pending.",
+              "reason": "Develop the owned source into a concrete editorial action; retain its point of view and credit without inventing results.",
+              "sourceQuotes": [
+                "Style means judgment made visible.",
+                "The present product must earn it through one useful act at a time."
+              ]
+            },
+            {
+              "kind": "draft",
+              "id": "linkedin",
+              "beforeDigest": "sha256:6118601a4f793178153186179a4ddf6b682fd6e76bc881998ce4544407863838",
+              "content": "What are you prepared to put your name to?\n\nStyle means judgment made visible.\n\nOpen one draft and find the sentence that carries its point. Give it room. Keep the detail that helps the reader understand it; remove the passage whose place you cannot explain.\n\nDo the same with an image. Decide what it adds before you include it. Then read the sequence and move any thought that arrives before its context.\n\nThe source for this piece describes style through a sentence retained, an image selected, a sequence arranged and an unnecessary part removed. Those are decisions you can make in the piece already on your desk.\n\nTry one revision: keep a sentence, remove a distraction, and write down why. What did your choices make clearer?\n\nSource: GenCreator identity brief, The ambition, 5 September 2026.\nProposed adaptation by Codex; owner review pending.",
+              "reason": "Develop the owned source into a concrete editorial action; retain its point of view and credit without inventing results.",
+              "sourceQuotes": [
+                "Style means judgment made visible.",
+                "The present product must earn it through one useful act at a time."
+              ]
+            }
+          ]
+        }
+      },
+      "invalid": [
+        {
+          "note": "missing required arguments",
+          "args": {}
+        }
+      ]
+    },
+    "gencreator_apply_revision": {
+      "valid": {
+        "project": {
+          "schema": "gencreator.studio-project.v1",
+          "brief": {
+            "creator": "GenCreator editorial",
+            "title": "Give the next draft a reason",
+            "audience": "Expert creators adapting their own essays for a newsletter and LinkedIn",
+            "sourceLabel": "GenCreator identity brief, 5 September 2026, The ambition",
+            "source": "GenCreator should help establish a culture of deliberate authorship with generative tools. The meaningful distinction is the person behind the work: their source, their taste, their decisions, and what they are willing to put their name to.\n\nStyle means judgment made visible. It is expressed in the sentence retained, the image selected, the sequence arranged, and the unnecessary part removed. It is not a preset applied after generation.\n\nThe cultural ambition is long term. The present product must earn it through one useful act at a time.",
+            "callToAction": "Explore the GenCreator working preview",
+            "destination": "https://gencreator.ai/creator-studio",
+            "channels": [
+              "newsletter",
+              "linkedin"
+            ],
+            "sourcePermission": true
+          },
+          "compiledBrief": {
+            "creator": "GenCreator editorial",
+            "title": "Give the next draft a reason",
+            "audience": "Expert creators adapting their own essays for a newsletter and LinkedIn",
+            "source": "GenCreator should help establish a culture of deliberate authorship with generative tools. The meaningful distinction is the person behind the work: their source, their taste, their decisions, and what they are willing to put their name to.\n\nStyle means judgment made visible. It is expressed in the sentence retained, the image selected, the sequence arranged, and the unnecessary part removed. It is not a preset applied after generation.\n\nThe cultural ambition is long term. The present product must earn it through one useful act at a time.",
+            "sourceLabel": "GenCreator identity brief, 5 September 2026, The ambition",
+            "callToAction": "Explore the GenCreator working preview",
+            "destination": "https://gencreator.ai/creator-studio",
+            "channels": [
+              "newsletter",
+              "linkedin"
+            ],
+            "sourcePermission": true
+          },
+          "artifacts": [
+            {
+              "id": "newsletter",
+              "title": "Newsletter",
+              "content": "Give the next draft a reason\n\nGenCreator should help establish a culture of deliberate authorship with generative tools. The meaningful distinction is the person behind the work: their source, their taste, their decisions, and what they are willing to put their name to.\n\nStyle means judgment made visible. It is expressed in the sentence retained, the image selected, the sequence arranged, and the unnecessary part removed. It is not a preset applied after generation.\n\nThe cultural ambition is long term. The present product must earn it through one useful act at a time.\n\nExplore the GenCreator working preview\nhttps://gencreator.ai/creator-studio\n\nGenCreator editorial",
+              "sourceLabel": "GenCreator identity brief, 5 September 2026, The ambition",
+              "sourceDigest": "sha256:bbf0b3e7b6d52f92b07e66ca9ec7d1c9a36fdbc1c979ed3ab875511b287caccb",
+              "kind": "source_arrangement"
+            },
+            {
+              "id": "linkedin",
+              "title": "LinkedIn post",
+              "content": "GenCreator should help establish a culture of deliberate authorship with generative tools. The meaningful distinction is the person behind the work: their source, their taste, their decisions, and what they are willing to put their name to.\n\nStyle means judgment made visible. It is expressed in the sentence retained, the image selected, the sequence arranged, and the unnecessary part removed. It is not a preset applied after generation.\n\nExplore the GenCreator working preview\nhttps://gencreator.ai/creator-studio",
+              "sourceLabel": "GenCreator identity brief, 5 September 2026, The ambition",
+              "sourceDigest": "sha256:bbf0b3e7b6d52f92b07e66ca9ec7d1c9a36fdbc1c979ed3ab875511b287caccb",
+              "kind": "source_arrangement"
+            }
+          ],
+          "direction": {
+            "objective": "Help the reader make a deliberate editorial choice in one unfinished draft.",
+            "angle": "A useful revision gives each retained sentence a reason.",
+            "voice": "Specific, thoughtful and practical. No invented personal experience or results.",
+            "observation": "",
+            "nextExperiment": ""
+          },
+          "slides": [
+            {
+              "title": "Style is a decision.",
+              "body": "What you keep, remove and put your name to shapes the work."
+            }
+          ],
+          "carouselSource": "GenCreator should help establish a culture of deliberate authorship with generative tools. The meaningful distinction is the person behind the work: their source, their taste, their decisions, and what they are willing to put their name to.\n\nStyle means judgment made visible. It is expressed in the sentence retained, the image selected, the sequence arranged, and the unnecessary part removed. It is not a preset applied after generation.\n\nThe cultural ambition is long term. The present product must earn it through one useful act at a time."
+        },
+        "request": {
+          "schema": "gencreator.host-revision-request.v1",
+          "contextDigest": "sha256:9ca8e1610dd1fcd171f9b1d769a6da5ae58d15afca808ac1d99bdb62b716ece6",
+          "protectedPhrases": [
+            "Style means judgment made visible."
+          ],
+          "source": {
+            "label": "GenCreator identity brief, 5 September 2026, The ambition",
+            "text": "GenCreator should help establish a culture of deliberate authorship with generative tools. The meaningful distinction is the person behind the work: their source, their taste, their decisions, and what they are willing to put their name to.\n\nStyle means judgment made visible. It is expressed in the sentence retained, the image selected, the sequence arranged, and the unnecessary part removed. It is not a preset applied after generation.\n\nThe cultural ambition is long term. The present product must earn it through one useful act at a time."
+          },
+          "audience": "Expert creators adapting their own essays for a newsletter and LinkedIn",
+          "direction": {
+            "objective": "Help the reader make a deliberate editorial choice in one unfinished draft.",
+            "angle": "A useful revision gives each retained sentence a reason.",
+            "voice": "Specific, thoughtful and practical. No invented personal experience or results.",
+            "observation": "",
+            "nextExperiment": ""
+          },
+          "drafts": [
+            {
+              "kind": "draft",
+              "id": "newsletter",
+              "content": "Give the next draft a reason\n\nGenCreator should help establish a culture of deliberate authorship with generative tools. The meaningful distinction is the person behind the work: their source, their taste, their decisions, and what they are willing to put their name to.\n\nStyle means judgment made visible. It is expressed in the sentence retained, the image selected, the sequence arranged, and the unnecessary part removed. It is not a preset applied after generation.\n\nThe cultural ambition is long term. The present product must earn it through one useful act at a time.\n\nExplore the GenCreator working preview\nhttps://gencreator.ai/creator-studio\n\nGenCreator editorial",
+              "beforeDigest": "sha256:2ba3df74f04a73e40d8768dc6d9b8d2df7827dfa246098f62d4e03b3ef956cf3"
+            },
+            {
+              "kind": "draft",
+              "id": "linkedin",
+              "content": "GenCreator should help establish a culture of deliberate authorship with generative tools. The meaningful distinction is the person behind the work: their source, their taste, their decisions, and what they are willing to put their name to.\n\nStyle means judgment made visible. It is expressed in the sentence retained, the image selected, the sequence arranged, and the unnecessary part removed. It is not a preset applied after generation.\n\nExplore the GenCreator working preview\nhttps://gencreator.ai/creator-studio",
+              "beforeDigest": "sha256:6118601a4f793178153186179a4ddf6b682fd6e76bc881998ce4544407863838"
+            }
+          ],
+          "slides": [
+            {
+              "kind": "slide",
+              "index": 0,
+              "title": "Style is a decision.",
+              "body": "What you keep, remove and put your name to shapes the work.",
+              "beforeDigest": "sha256:ef99d93cef1e5e5b8df440e02b0bf707a6ab0fe3d911ea17212417ff09b706c6"
+            }
+          ],
+          "requestDigest": "sha256:9bf1539359d1d3ab1cc0157927f6f43fb88ba2396dc7d11f8f87cd33a4dc4301"
+        },
+        "proposal": {
+          "schema": "gencreator.host-revision.v1",
+          "contextDigest": "sha256:9ca8e1610dd1fcd171f9b1d769a6da5ae58d15afca808ac1d99bdb62b716ece6",
+          "protectedPhrases": [
+            "Style means judgment made visible."
+          ],
+          "changes": [
+            {
+              "kind": "draft",
+              "id": "newsletter",
+              "beforeDigest": "sha256:2ba3df74f04a73e40d8768dc6d9b8d2df7827dfa246098f62d4e03b3ef956cf3",
+              "content": "Give the next draft a reason\n\nStyle means judgment made visible.\n\nA draft gives you material. The editorial work begins when you decide what the reader should carry away from it. Choose that thought before you make another version.\n\nOpen one unfinished piece. Find the sentence that states its point most clearly. Read the paragraph around it: does the surrounding detail help someone understand the idea, or does it pull attention elsewhere? Keep the detail that does useful work. Remove a passage when you cannot explain its place.\n\nMake the same choice with an image. Decide what it contributes before you add it. A picture may make an idea easier to grasp, hold the mood of a scene, or show a detail the prose cannot. Give it a reason to be there.\n\nThen read the sequence. Does the first sentence give the next one somewhere to go? Move a paragraph if the thought arrives before its context. Let the reader follow the decision you have made.\n\nThe source behind this piece calls style \u201cjudgment made visible.\u201d That judgment is yours to exercise in the words retained, the image selected and the order you choose. Generative tools can supply material; you still put your name to the finished work.\n\nFor the next revision, keep one sentence, remove one distraction, and write a short note explaining both choices. That note will tell you more about your editorial direction than another untouched draft.\n\nSource: GenCreator identity brief, The ambition, 5 September 2026.\nProposed adaptation by Codex; owner review pending.",
+              "reason": "Develop the owned source into a concrete editorial action; retain its point of view and credit without inventing results.",
+              "sourceQuotes": [
+                "Style means judgment made visible.",
+                "The present product must earn it through one useful act at a time."
+              ]
+            },
+            {
+              "kind": "draft",
+              "id": "linkedin",
+              "beforeDigest": "sha256:6118601a4f793178153186179a4ddf6b682fd6e76bc881998ce4544407863838",
+              "content": "What are you prepared to put your name to?\n\nStyle means judgment made visible.\n\nOpen one draft and find the sentence that carries its point. Give it room. Keep the detail that helps the reader understand it; remove the passage whose place you cannot explain.\n\nDo the same with an image. Decide what it adds before you include it. Then read the sequence and move any thought that arrives before its context.\n\nThe source for this piece describes style through a sentence retained, an image selected, a sequence arranged and an unnecessary part removed. Those are decisions you can make in the piece already on your desk.\n\nTry one revision: keep a sentence, remove a distraction, and write down why. What did your choices make clearer?\n\nSource: GenCreator identity brief, The ambition, 5 September 2026.\nProposed adaptation by Codex; owner review pending.",
+              "reason": "Develop the owned source into a concrete editorial action; retain its point of view and credit without inventing results.",
+              "sourceQuotes": [
+                "Style means judgment made visible.",
+                "The present product must earn it through one useful act at a time."
+              ]
+            }
+          ]
+        },
+        "selectedKeys": [
+          "draft:newsletter"
+        ]
+      },
+      "invalid": [
+        {
+          "note": "missing required arguments",
+          "args": {}
+        }
+      ]
+    },
+    "gencreator_get_director_lesson": {
+      "valid": {},
+      "invalid": [
+        {
+          "note": "shot has the wrong type",
+          "args": {
+            "shot": 12345
+          }
+        }
+      ]
+    },
+    "gencreator_agency_recipes": {
+      "valid": {}
+    },
+    "gencreator_prepare_agency_packet": {
+      "valid": {
+        "recipe": "expert-week",
+        "brief": {
+          "creator": "Sam Example",
+          "title": "Quote drafting for installers",
+          "audience": "Solo installers who quote at night",
+          "source": "I used to write every quote from memory after dinner. Now I keep one checklist, fill it on site, and draft the quote before I leave the driveway.",
+          "sourceLabel": "Synthetic talk notes",
+          "callToAction": "Reply with your checklist",
+          "destination": "https://example.com/checklist",
+          "channels": [
+            "linkedin",
+            "x",
+            "newsletter"
+          ],
+          "sourcePermission": true
+        },
+        "weekOf": "2027-01-04",
+        "timezone": "Europe/Amsterdam",
+        "operator": "Sam Example"
+      },
+      "invalid": [
+        {
+          "note": "missing required arguments",
+          "args": {}
+        }
+      ]
+    },
+    "gencreator_validate_agency_drafts": {
+      "valid": {
+        "request": {
+          "recipe": "expert-week",
+          "brief": {
+            "creator": "Sam Example",
+            "title": "Quote drafting for installers",
+            "audience": "Solo installers who quote at night",
+            "source": "I used to write every quote from memory after dinner. Now I keep one checklist, fill it on site, and draft the quote before I leave the driveway.",
+            "sourceLabel": "Synthetic talk notes",
+            "callToAction": "Reply with your checklist",
+            "destination": "https://example.com/checklist",
+            "channels": [
+              "linkedin",
+              "x",
+              "newsletter"
+            ],
+            "sourcePermission": true
+          },
+          "weekOf": "2027-01-04",
+          "timezone": "Europe/Amsterdam",
+          "operator": "Sam Example"
+        },
+        "proposal": {
+          "packetDigest": "sha256:ad11b49224a96eb976e7da16b5f82568530e9cb6adab432c6f006adcf1a2c0a5",
+          "drafts": [
+            {
+              "format": "linkedin",
+              "content": "One checklist, filled on site, and the quote is drafted before you leave.",
+              "editorialReason": "Keeps the single concrete change from the source.",
+              "evidence": [
+                {
+                  "start": 0,
+                  "end": 145,
+                  "quote": "I used to write every quote from memory after dinner. Now I keep one checklist, fill it on site, and draft the quote before I leave the driveway."
+                }
+              ]
+            },
+            {
+              "format": "x",
+              "content": "One checklist, filled on site, and the quote is drafted before you leave.",
+              "editorialReason": "Keeps the single concrete change from the source.",
+              "evidence": [
+                {
+                  "start": 0,
+                  "end": 145,
+                  "quote": "I used to write every quote from memory after dinner. Now I keep one checklist, fill it on site, and draft the quote before I leave the driveway."
+                }
+              ]
+            },
+            {
+              "format": "newsletter",
+              "content": "One checklist, filled on site, and the quote is drafted before you leave.",
+              "editorialReason": "Keeps the single concrete change from the source.",
+              "evidence": [
+                {
+                  "start": 0,
+                  "end": 145,
+                  "quote": "I used to write every quote from memory after dinner. Now I keep one checklist, fill it on site, and draft the quote before I leave the driveway."
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "invalid": [
+        {
+          "note": "missing required arguments",
+          "args": {}
+        }
+      ]
+    },
+    "gencreator_prepare_peer_review": {
+      "valid": {
+        "artifact": {
+          "id": "x",
+          "title": "X post",
+          "content": "I used to write every quote from memory after dinner. Now I keep one checklist, fill it on site, and draft the quote before I leave the driveway.\n\nhttps://example.com/checklist",
+          "sourceLabel": "Synthetic talk notes",
+          "sourceDigest": "sha256:965d93342c02950071cb69a4f14631d4f665586d785f1e8e9306f6596d0a8e5e",
+          "kind": "source_arrangement"
+        },
+        "reviewDigest": "sha256:46c23b65830fc503c21510591d99e758c91bdd003393e6cc4d443c8a00401973",
+        "question": "Is the first sentence clear to an installer?",
+        "audience": "Solo installers",
+        "nonConfidentialSummary": "A short post about quoting on site.",
+        "focus": "clarity",
+        "sharing": "include_draft"
+      },
+      "invalid": [
+        {
+          "note": "missing required arguments",
+          "args": {}
+        }
+      ]
+    },
+    "gencreator_record_peer_feedback": {
+      "valid": {
+        "artifact": {
+          "id": "x",
+          "title": "X post",
+          "content": "I used to write every quote from memory after dinner. Now I keep one checklist, fill it on site, and draft the quote before I leave the driveway.\n\nhttps://example.com/checklist",
+          "sourceLabel": "Synthetic talk notes",
+          "sourceDigest": "sha256:965d93342c02950071cb69a4f14631d4f665586d785f1e8e9306f6596d0a8e5e",
+          "kind": "source_arrangement"
+        },
+        "packet": {
+          "schema": "gencreator.peer-review.v1",
+          "artifact": {
+            "id": "x",
+            "title": "X post",
+            "digest": "sha256:46c23b65830fc503c21510591d99e758c91bdd003393e6cc4d443c8a00401973",
+            "sourceDigest": "sha256:965d93342c02950071cb69a4f14631d4f665586d785f1e8e9306f6596d0a8e5e"
+          },
+          "question": "Is the first sentence clear to an installer?",
+          "audience": "Solo installers",
+          "summary": "A short post about quoting on site.",
+          "focus": "clarity",
+          "sharing": "include_draft",
+          "draft": "I used to write every quote from memory after dinner. Now I keep one checklist, fill it on site, and draft the quote before I leave the driveway.\n\nhttps://example.com/checklist",
+          "authority": "local_content_confirmation_only",
+          "packetDigest": "sha256:6298e46f13922c2ef231cb54782afe3898cb1f10d09a8cd1baf7b7e38d56b743"
+        },
+        "reviewer": "Alex Example",
+        "feedback": [
+          {
+            "focus": "clarity",
+            "suggestion": "Lead with the checklist, then the timing.",
+            "action": "consider_change"
+          }
+        ]
+      },
+      "invalid": [
+        {
+          "note": "missing required arguments",
+          "args": {}
+        }
+      ]
+    },
+    "gencreator_compile_campaign": {
+      "valid": {
+        "creator": "Sam Example",
+        "title": "Quote drafting for installers",
+        "audience": "Solo installers who quote at night",
+        "source": "I used to write every quote from memory after dinner. Now I keep one checklist, fill it on site, and draft the quote before I leave the driveway.",
+        "sourceLabel": "Synthetic talk notes",
+        "callToAction": "Reply with your checklist",
+        "destination": "https://example.com/checklist",
+        "channels": [
+          "linkedin",
+          "x",
+          "newsletter"
+        ],
+        "sourcePermission": true
+      },
+      "invalid": [
+        {
+          "note": "missing required arguments",
+          "args": {}
+        }
+      ]
+    },
+    "gencreator_render_website": {
+      "valid": {
+        "creator": "Sam Example",
+        "title": "Quote drafting for installers",
+        "audience": "Solo installers who quote at night",
+        "source": "I used to write every quote from memory after dinner. Now I keep one checklist, fill it on site, and draft the quote before I leave the driveway.",
+        "sourceLabel": "Synthetic talk notes",
+        "callToAction": "Reply with your checklist",
+        "destination": "https://example.com/checklist",
+        "channels": [
+          "linkedin",
+          "x",
+          "newsletter"
+        ],
+        "sourcePermission": true
+      },
+      "invalid": [
+        {
+          "note": "missing required arguments",
+          "args": {}
+        }
+      ]
+    },
+    "gencreator_review_export": {
+      "valid": {
+        "artifacts": [
+          {
+            "id": "x",
+            "title": "X post",
+            "content": "I used to write every quote from memory after dinner. Now I keep one checklist, fill it on site, and draft the quote before I leave the driveway.\n\nhttps://example.com/checklist",
+            "sourceLabel": "Synthetic talk notes",
+            "sourceDigest": "sha256:965d93342c02950071cb69a4f14631d4f665586d785f1e8e9306f6596d0a8e5e",
+            "kind": "source_arrangement"
+          }
+        ],
+        "approvals": [
+          {
+            "id": "x",
+            "digest": "sha256:46c23b65830fc503c21510591d99e758c91bdd003393e6cc4d443c8a00401973"
+          }
+        ]
+      },
+      "invalid": [
+        {
+          "note": "missing required arguments",
+          "args": {}
+        }
+      ]
+    },
+    "gencreator_prepare_postiz_draft": {
+      "valid": {
+        "artifact": {
+          "id": "x",
+          "title": "X post",
+          "content": "I used to write every quote from memory after dinner. Now I keep one checklist, fill it on site, and draft the quote before I leave the driveway.\n\nhttps://example.com/checklist",
+          "sourceLabel": "Synthetic talk notes",
+          "sourceDigest": "sha256:965d93342c02950071cb69a4f14631d4f665586d785f1e8e9306f6596d0a8e5e",
+          "kind": "source_arrangement"
+        },
+        "reviewDigest": "sha256:46c23b65830fc503c21510591d99e758c91bdd003393e6cc4d443c8a00401973",
+        "integrationId": "example-integration",
+        "date": "2027-01-05T09:00:00Z"
+      },
+      "invalid": [
+        {
+          "note": "missing required arguments",
+          "args": {}
+        }
+      ]
+    },
+    "gencreator_analyze_performance": {
+      "valid": {
+        "rows": [
+          {
+            "artifactId": "x-1",
+            "channel": "x",
+            "period": "2026-W50",
+            "impressions": 100,
+            "clicks": 4,
+            "conversions": 1
+          }
+        ]
+      },
+      "invalid": [
+        {
+          "note": "missing required arguments",
+          "args": {}
+        }
+      ]
+    },
+    "gencreator_check_draft": {
+      "valid": {
+        "source": "I used to write every quote from memory after dinner. Now I keep one checklist, fill it on site, and draft the quote before I leave the driveway.",
+        "draft": "I keep one checklist and draft the quote before I leave the driveway."
+      },
+      "invalid": [
+        {
+          "note": "missing required arguments",
+          "args": {}
+        }
+      ]
+    },
+    "gencreator_import_native_edition": {
+      "valid": {
+        "edition": {
+          "schema": "gencreator.local-edition.v1",
+          "creator": "Sam Example",
+          "audience": "Solo installers who quote at night",
+          "source": {
+            "label": "Synthetic talk notes",
+            "text": "I used to write every quote from memory after dinner. Now I keep one checklist, fill it on site, and draft the quote before I leave the driveway.",
+            "rights": "owned"
+          },
+          "artifacts": [
+            {
+              "id": "x",
+              "channel": "x",
+              "title": "Quote on site",
+              "content": "Draft the quote before you leave.",
+              "evidence": [
+                {
+                  "start": 0,
+                  "end": 145,
+                  "quote": "I used to write every quote from memory after dinner. Now I keep one checklist, fill it on site, and draft the quote before I leave the driveway."
+                }
+              ]
+            }
+          ],
+          "confirmations": []
+        },
+        "context": {
+          "title": "Quote drafting for installers",
+          "callToAction": "Reply with your checklist",
+          "destination": "https://example.com/checklist"
+        }
+      },
+      "invalid": [
+        {
+          "note": "missing required arguments",
+          "args": {}
+        }
+      ]
+    },
+    "gencreator_integration_catalog": {
+      "valid": {}
+    },
+    "gencreator_inspect_launch": {
+      "valid": {
+        "schema": "gencreator.launch.v1",
+        "packId": "example-lesson-workbook",
+        "missionId": "first-waitlist",
+        "brand": {
+          "name": "Example lesson workbook (fictional example)",
+          "url": "https://example.com"
+        },
+        "offer": {
+          "audience": "independent educators turning their own notes into a short course",
+          "problem": "Useful lessons are scattered across unfinished notes.",
+          "promise": "Turn one owned source into a reviewable lesson outline.",
+          "description": "a downloadable lesson-planning workbook",
+          "ctaLabel": "Join the workbook waitlist",
+          "ctaUrl": "https://example.com/waitlist"
+        },
+        "source": {
+          "text": "Start with a question your readers ask. Select one passage from your own notes. Write a worked example, explain its limits, and invite the reader to try it.",
+          "excerpt": "Write a worked example, explain its limits, and invite the reader to try it.",
+          "permission": "owned",
+          "redistribution": "permitted"
+        },
+        "evidence": [
+          {
+            "id": "method",
+            "quote": "Write a worked example, explain its limits, and invite the reader to try it."
+          }
+        ],
+        "funnel": "waitlist",
+        "channels": [
+          "email",
+          "linkedin",
+          "search",
+          "relationships"
+        ],
+        "stack": {
+          "website": "nextjs-vercel",
+          "email": "resend",
+          "data": "none",
+          "analytics": "undecided"
+        },
+        "goal": {
+          "metric": "qualified_leads",
+          "target": 10,
+          "windowDays": 30,
+          "qualification": "An educator with owned notes who wants to make a workbook within the next month."
+        },
+        "drafts": {
+          "pageHeadline": "Give your scattered teaching notes a first lesson.",
+          "pageBody": "This example workbook helps you choose one learner question, find a useful passage in your own notes, and turn it into a worked example. Join the waitlist to help shape the first edition.",
+          "welcomeSubject": "What have you been meaning to teach?",
+          "welcomeBody": "Thanks for joining the example workbook waitlist.\n\nStart with one question your learners keep asking. You do not need a complete course to answer it well.\n\nReply with that question and the kind of notes you already have. Your answer will help shape the workbook.\n\nExample lesson workbook",
+          "lessonSubject": "Try this with one passage from your notes",
+          "lessonBody": "Pick one passage from notes you own.\n\nWrite a short example that shows the idea at work. Then add one sentence explaining where the example stops being useful.\n\nThat gives your learner both a starting point and a boundary. What question would you add to help them try it?\n\nExample lesson workbook",
+          "invitationSubject": "Help shape the example workbook",
+          "invitationBody": "If you have useful teaching notes but no clear first lesson, that is the problem this workbook is designed to address.\n\nTell us what you teach and what you want a learner to be able to try.\n\nJoin the workbook waitlist: https://example.com/waitlist\n\nExample lesson workbook",
+          "linkedin": "A useful first lesson can begin with one learner question and one passage from your own notes.\n\nWrite an example. Explain its limits. Invite the reader to try it.\n\nI am developing a workbook around that sequence. If your teaching ideas are scattered across unfinished notes, what would help you choose the first one?\n\nJoin the workbook waitlist: https://example.com/waitlist",
+          "searchAnswer": "To turn teaching notes into a first lesson, choose one question your learners ask. Find a passage in your own notes that addresses it. Write an example, explain the example's limits, and ask the learner to try the method. This is a starting structure, not evidence that every topic can be taught in one short lesson."
+        }
+      },
+      "invalid": [
+        {
+          "note": "missing required arguments",
+          "args": {}
+        }
+      ]
+    },
+    "gencreator_compile_launch": {
+      "valid": {
+        "schema": "gencreator.launch.v1",
+        "packId": "example-lesson-workbook",
+        "missionId": "first-waitlist",
+        "brand": {
+          "name": "Example lesson workbook (fictional example)",
+          "url": "https://example.com"
+        },
+        "offer": {
+          "audience": "independent educators turning their own notes into a short course",
+          "problem": "Useful lessons are scattered across unfinished notes.",
+          "promise": "Turn one owned source into a reviewable lesson outline.",
+          "description": "a downloadable lesson-planning workbook",
+          "ctaLabel": "Join the workbook waitlist",
+          "ctaUrl": "https://example.com/waitlist"
+        },
+        "source": {
+          "text": "Start with a question your readers ask. Select one passage from your own notes. Write a worked example, explain its limits, and invite the reader to try it.",
+          "excerpt": "Write a worked example, explain its limits, and invite the reader to try it.",
+          "permission": "owned",
+          "redistribution": "permitted"
+        },
+        "evidence": [
+          {
+            "id": "method",
+            "quote": "Write a worked example, explain its limits, and invite the reader to try it."
+          }
+        ],
+        "funnel": "waitlist",
+        "channels": [
+          "email",
+          "linkedin",
+          "search",
+          "relationships"
+        ],
+        "stack": {
+          "website": "nextjs-vercel",
+          "email": "resend",
+          "data": "none",
+          "analytics": "undecided"
+        },
+        "goal": {
+          "metric": "qualified_leads",
+          "target": 10,
+          "windowDays": 30,
+          "qualification": "An educator with owned notes who wants to make a workbook within the next month."
+        },
+        "drafts": {
+          "pageHeadline": "Give your scattered teaching notes a first lesson.",
+          "pageBody": "This example workbook helps you choose one learner question, find a useful passage in your own notes, and turn it into a worked example. Join the waitlist to help shape the first edition.",
+          "welcomeSubject": "What have you been meaning to teach?",
+          "welcomeBody": "Thanks for joining the example workbook waitlist.\n\nStart with one question your learners keep asking. You do not need a complete course to answer it well.\n\nReply with that question and the kind of notes you already have. Your answer will help shape the workbook.\n\nExample lesson workbook",
+          "lessonSubject": "Try this with one passage from your notes",
+          "lessonBody": "Pick one passage from notes you own.\n\nWrite a short example that shows the idea at work. Then add one sentence explaining where the example stops being useful.\n\nThat gives your learner both a starting point and a boundary. What question would you add to help them try it?\n\nExample lesson workbook",
+          "invitationSubject": "Help shape the example workbook",
+          "invitationBody": "If you have useful teaching notes but no clear first lesson, that is the problem this workbook is designed to address.\n\nTell us what you teach and what you want a learner to be able to try.\n\nJoin the workbook waitlist: https://example.com/waitlist\n\nExample lesson workbook",
+          "linkedin": "A useful first lesson can begin with one learner question and one passage from your own notes.\n\nWrite an example. Explain its limits. Invite the reader to try it.\n\nI am developing a workbook around that sequence. If your teaching ideas are scattered across unfinished notes, what would help you choose the first one?\n\nJoin the workbook waitlist: https://example.com/waitlist",
+          "searchAnswer": "To turn teaching notes into a first lesson, choose one question your learners ask. Find a passage in your own notes that addresses it. Write an example, explain the example's limits, and ask the learner to try the method. This is a starting structure, not evidence that every topic can be taught in one short lesson."
+        }
+      },
+      "invalid": [
+        {
+          "note": "missing required arguments",
+          "args": {}
+        }
+      ]
+    },
+    "gencreator_export_launch": {
+      "valid": {
+        "launch": {
+          "schema": "gencreator.launch.v1",
+          "packId": "example-lesson-workbook",
+          "missionId": "first-waitlist",
+          "brand": {
+            "name": "Example lesson workbook (fictional example)",
+            "url": "https://example.com"
+          },
+          "offer": {
+            "audience": "independent educators turning their own notes into a short course",
+            "problem": "Useful lessons are scattered across unfinished notes.",
+            "promise": "Turn one owned source into a reviewable lesson outline.",
+            "description": "a downloadable lesson-planning workbook",
+            "ctaLabel": "Join the workbook waitlist",
+            "ctaUrl": "https://example.com/waitlist"
+          },
+          "source": {
+            "text": "Start with a question your readers ask. Select one passage from your own notes. Write a worked example, explain its limits, and invite the reader to try it.",
+            "excerpt": "Write a worked example, explain its limits, and invite the reader to try it.",
+            "permission": "owned",
+            "redistribution": "permitted"
+          },
+          "evidence": [
+            {
+              "id": "method",
+              "quote": "Write a worked example, explain its limits, and invite the reader to try it."
+            }
+          ],
+          "funnel": "waitlist",
+          "channels": [
+            "email",
+            "linkedin",
+            "search",
+            "relationships"
+          ],
+          "stack": {
+            "website": "nextjs-vercel",
+            "email": "resend",
+            "data": "none",
+            "analytics": "undecided"
+          },
+          "goal": {
+            "metric": "qualified_leads",
+            "target": 10,
+            "windowDays": 30,
+            "qualification": "An educator with owned notes who wants to make a workbook within the next month."
+          },
+          "drafts": {
+            "pageHeadline": "Give your scattered teaching notes a first lesson.",
+            "pageBody": "This example workbook helps you choose one learner question, find a useful passage in your own notes, and turn it into a worked example. Join the waitlist to help shape the first edition.",
+            "welcomeSubject": "What have you been meaning to teach?",
+            "welcomeBody": "Thanks for joining the example workbook waitlist.\n\nStart with one question your learners keep asking. You do not need a complete course to answer it well.\n\nReply with that question and the kind of notes you already have. Your answer will help shape the workbook.\n\nExample lesson workbook",
+            "lessonSubject": "Try this with one passage from your notes",
+            "lessonBody": "Pick one passage from notes you own.\n\nWrite a short example that shows the idea at work. Then add one sentence explaining where the example stops being useful.\n\nThat gives your learner both a starting point and a boundary. What question would you add to help them try it?\n\nExample lesson workbook",
+            "invitationSubject": "Help shape the example workbook",
+            "invitationBody": "If you have useful teaching notes but no clear first lesson, that is the problem this workbook is designed to address.\n\nTell us what you teach and what you want a learner to be able to try.\n\nJoin the workbook waitlist: https://example.com/waitlist\n\nExample lesson workbook",
+            "linkedin": "A useful first lesson can begin with one learner question and one passage from your own notes.\n\nWrite an example. Explain its limits. Invite the reader to try it.\n\nI am developing a workbook around that sequence. If your teaching ideas are scattered across unfinished notes, what would help you choose the first one?\n\nJoin the workbook waitlist: https://example.com/waitlist",
+            "searchAnswer": "To turn teaching notes into a first lesson, choose one question your learners ask. Find a passage in your own notes that addresses it. Write an example, explain the example's limits, and ask the learner to try the method. This is a starting structure, not evidence that every topic can be taught in one short lesson."
+          }
+        },
+        "confirmation": {
+          "digest": "sha256:a12d1803102f1abaee31c69e09d3ad869433fce1d45605d4efa12477662123c0",
+          "decision": "reviewed"
+        }
+      },
+      "invalid": [
+        {
+          "note": "missing required arguments",
+          "args": {}
+        }
+      ]
+    },
+    "gencreator_measure_launch": {
+      "valid": {
+        "packId": "example-lesson-workbook",
+        "missionId": "first-waitlist",
+        "cohort": "synthetic",
+        "start": "2026-12-01",
+        "end": "2026-12-07",
+        "visitors": 100,
+        "leads": 5,
+        "qualifiedLeads": 2,
+        "customers": 1,
+        "goal": {
+          "target": 10,
+          "windowDays": 30
+        }
+      },
+      "invalid": [
+        {
+          "note": "missing required arguments",
+          "args": {}
+        }
+      ]
+    },
+    "gencreator.get_pack": {
+      "valid": {
+        "id": "example-pack"
+      },
+      "expect": "refused",
+      "invalid": [
+        {
+          "note": "missing required arguments",
+          "args": {}
+        }
+      ]
+    },
+    "gencreator.create_mission": {
+      "valid": {
+        "mission": {},
+        "idempotencyKey": "conformance-1"
+      },
+      "expect": "refused",
+      "invalid": [
+        {
+          "note": "missing required arguments",
+          "args": {}
+        }
+      ]
+    },
+    "gencreator.compile_mission": {
+      "valid": {
+        "id": "example-mission",
+        "idempotencyKey": "conformance-1"
+      },
+      "expect": "refused",
+      "invalid": [
+        {
+          "note": "missing required arguments",
+          "args": {}
+        }
+      ]
+    },
+    "gencreator.review_artifact": {
+      "valid": {
+        "id": "example-artifact",
+        "decision": "rejected",
+        "remainingProofGaps": [
+          "none stated"
+        ],
+        "idempotencyKey": "conformance-1"
+      },
+      "expect": "refused",
+      "invalid": [
+        {
+          "note": "missing required arguments",
+          "args": {}
+        }
+      ]
+    },
+    "gencreator.export_mission": {
+      "valid": {
+        "id": "example-mission"
+      },
+      "expect": "refused",
+      "invalid": [
+        {
+          "note": "missing required arguments",
+          "args": {}
+        }
+      ]
+    },
+    "gencreator.prepare_publication": {
+      "valid": {
+        "manifest": {},
+        "idempotencyKey": "conformance-1"
+      },
+      "expect": "refused",
+      "invalid": [
+        {
+          "note": "missing required arguments",
+          "args": {}
+        }
+      ]
+    },
+    "gencreator.get_creator_profile": {
+      "valid": {}
+    },
+    "gencreator.run_readiness_diagnostic": {
+      "valid": {},
+      "invalid": [
+        {
+          "note": "creatorType has the wrong type",
+          "args": {
+            "creatorType": 12345
+          }
+        }
+      ]
+    },
+    "gencreator.generate_creation_engine_packet": {
+      "valid": {
+        "idea": "A quoting checklist"
+      },
+      "invalid": [
+        {
+          "note": "missing required arguments",
+          "args": {}
+        }
+      ]
+    },
+    "gencreator.generate_creator_intelligence_system": {
+      "valid": {
+        "sourceSignal": "A quoting checklist"
+      },
+      "invalid": [
+        {
+          "note": "missing required arguments",
+          "args": {}
+        }
+      ]
+    },
+    "gencreator.generate_product_offer_system": {
+      "valid": {
+        "sourceSignal": "A quoting checklist"
+      },
+      "invalid": [
+        {
+          "note": "missing required arguments",
+          "args": {}
+        }
+      ]
+    },
+    "gencreator.generate_activation_plan": {
+      "valid": {},
+      "invalid": [
+        {
+          "note": "audience has the wrong type",
+          "args": {
+            "audience": 12345
+          }
+        }
+      ]
+    },
+    "gencreator.generate_learning_path": {
+      "valid": {},
+      "invalid": [
+        {
+          "note": "stage has the wrong type",
+          "args": {
+            "stage": 12345
+          }
+        }
+      ]
+    },
+    "gencreator.generate_community_proof_loop": {
+      "valid": {},
+      "invalid": [
+        {
+          "note": "artifactTitle has the wrong type",
+          "args": {
+            "artifactTitle": 12345
+          }
+        }
+      ]
+    },
+    "gencreator.generate_community_os": {
+      "valid": {},
+      "invalid": [
+        {
+          "note": "creatorName has the wrong type",
+          "args": {
+            "creatorName": 12345
+          }
+        }
+      ]
+    },
+    "gencreator.generate_creator_vault_state": {
+      "valid": {},
+      "invalid": [
+        {
+          "note": "creatorName has the wrong type",
+          "args": {
+            "creatorName": 12345
+          }
+        }
+      ]
+    },
+    "gencreator.find_outlier_content": {
+      "valid": {},
+      "invalid": [
+        {
+          "note": "videos has the wrong type",
+          "args": {
+            "videos": 12345
+          }
+        }
+      ]
+    },
+    "gencreator.decode_hook": {
+      "valid": {
+        "text": "Stop quoting from memory."
+      },
+      "invalid": [
+        {
+          "note": "missing required arguments",
+          "args": {}
+        }
+      ]
+    },
+    "gencreator.generate_campaign_pack": {
+      "valid": {
+        "idea": "A quoting checklist"
+      },
+      "invalid": [
+        {
+          "note": "missing required arguments",
+          "args": {}
+        }
+      ]
+    },
+    "gencreator.generate_brand_social_packet": {
+      "valid": {
+        "sourceSignal": "A quoting checklist"
+      },
+      "invalid": [
+        {
+          "note": "missing required arguments",
+          "args": {}
+        }
+      ]
+    },
+    "gencreator.generate_eve_command_center": {
+      "valid": {},
+      "invalid": [
+        {
+          "note": "artifactType has the wrong type",
+          "args": {
+            "artifactType": 12345
+          }
+        }
+      ]
+    },
+    "gencreator.prepare_postiz_schedule": {
+      "valid": {
+        "idea": "A quoting checklist"
+      },
+      "invalid": [
+        {
+          "note": "missing required arguments",
+          "args": {}
+        }
+      ]
+    },
+    "gencreator.request_approval": {
+      "valid": {
+        "action": "publish one draft"
+      },
+      "invalid": [
+        {
+          "note": "missing required arguments",
+          "args": {}
+        }
+      ]
+    }
+  },
+  "manifests": [
+    {
+      "path": "/api/mcp/manifest",
+      "key": "tools"
+    }
+  ],
+  "firstCall": {
+    "name": "gencreator_integration_catalog",
+    "arguments": {}
+  }
+}

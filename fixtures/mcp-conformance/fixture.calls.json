@@ -1,0 +1,18 @@
+{
+  "server": "fixture",
+  "tools": {
+    "list_guides": {
+      "valid": {}
+    },
+    "get_guide": {
+      "valid": { "id": "getting-started" },
+      "invalid": [
+        { "note": "missing id", "args": {} },
+        { "note": "unknown id", "args": { "id": "nope" } }
+      ]
+    },
+    "get_private_note": { "valid": {}, "expect": "auth-required" }
+  },
+  "manifests": [{ "path": "/.well-known/mcp.json", "key": "tools" }],
+  "firstCall": { "name": "list_guides", "arguments": {} }
+}

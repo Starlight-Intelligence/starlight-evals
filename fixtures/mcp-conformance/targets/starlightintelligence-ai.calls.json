@@ -1,0 +1,230 @@
+{
+  "server": "starlight-department-catalog",
+  "tools": {
+    "list_department_packages": {
+      "valid": {}
+    },
+    "get_department_package": {
+      "valid": {
+        "slug": "growth-studio"
+      },
+      "invalid": [
+        {
+          "note": "unknown id",
+          "args": {
+            "slug": "no-such-package"
+          }
+        },
+        {
+          "note": "missing slug",
+          "args": {}
+        }
+      ]
+    },
+    "recommend_department": {
+      "valid": {
+        "outcome": "growth",
+        "team": "solo",
+        "runtime": "claude",
+        "autonomy": "draft",
+        "delivery": "self-serve"
+      },
+      "invalid": [
+        {
+          "note": "missing required fields",
+          "args": {
+            "outcome": "growth"
+          }
+        }
+      ]
+    },
+    "compile_install_plan": {
+      "valid": {
+        "slug": "growth-studio",
+        "target": "claude"
+      },
+      "invalid": [
+        {
+          "note": "unknown target",
+          "args": {
+            "slug": "growth-studio",
+            "target": "emacs"
+          }
+        }
+      ]
+    },
+    "atlas_search": {
+      "valid": {
+        "limit": 3
+      },
+      "invalid": [
+        {
+          "note": "limit over maximum",
+          "args": {
+            "limit": 500
+          }
+        }
+      ]
+    },
+    "atlas_get_article": {
+      "valid": {
+        "slug": "planet-shattering-collisions"
+      },
+      "invalid": [
+        {
+          "note": "unknown id",
+          "args": {
+            "slug": "no-such-article"
+          }
+        }
+      ]
+    },
+    "stack_summarize": {
+      "valid": {
+        "stack": {
+          "schema": "starlight.stack.v1",
+          "plans": []
+        }
+      },
+      "invalid": [
+        {
+          "note": "missing stack",
+          "args": {}
+        }
+      ]
+    },
+    "stack_plan": {
+      "valid": {
+        "stack": {
+          "schema": "starlight.stack.v1",
+          "plans": []
+        },
+        "actions": [
+          "research"
+        ]
+      },
+      "invalid": [
+        {
+          "note": "unknown action",
+          "args": {
+            "stack": {
+              "schema": "starlight.stack.v1",
+              "plans": []
+            },
+            "actions": [
+              "teleport"
+            ]
+          }
+        }
+      ]
+    },
+    "list_capability_templates": {
+      "valid": {}
+    },
+    "compile_capability": {
+      "valid": {
+        "name": "weekly-review",
+        "description": "Summarise the week from supplied notes.",
+        "outcome": "A one page review.",
+        "kind": "skill",
+        "targets": [
+          "claude"
+        ]
+      },
+      "invalid": [
+        {
+          "note": "unknown kind",
+          "args": {
+            "name": "weekly-review",
+            "description": "d",
+            "outcome": "o",
+            "kind": "robot",
+            "targets": [
+              "claude"
+            ]
+          }
+        }
+      ]
+    },
+    "search_skills": {
+      "valid": {
+        "query": "memory"
+      },
+      "invalid": [
+        {
+          "note": "query over maximum length",
+          "args": {
+            "query": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+          }
+        }
+      ]
+    },
+    "get_skill": {
+      "valid": {
+        "slug": "memory-prune"
+      },
+      "invalid": [
+        {
+          "note": "unknown id",
+          "args": {
+            "slug": "no-such-skill"
+          }
+        }
+      ]
+    },
+    "compare_skills": {
+      "valid": {
+        "slugs": [
+          "memory-prune",
+          "brand-voice"
+        ]
+      },
+      "invalid": [
+        {
+          "note": "only one slug",
+          "args": {
+            "slugs": [
+              "memory-prune"
+            ]
+          }
+        },
+        {
+          "note": "unknown id",
+          "args": {
+            "slugs": [
+              "no-such-skill",
+              "memory-prune"
+            ]
+          }
+        }
+      ]
+    },
+    "list_playbooks": {
+      "valid": {}
+    },
+    "get_playbook": {
+      "valid": {
+        "id": "search-visibility-sprint"
+      },
+      "invalid": [
+        {
+          "note": "unknown id",
+          "args": {
+            "id": "no-such-playbook"
+          }
+        }
+      ]
+    }
+  },
+  "manifests": [
+    {
+      "path": "/.well-known/agent.json",
+      "key": "skills.tools",
+      "partial": true
+    }
+  ],
+  "firstCall": {
+    "name": "list_playbooks",
+    "arguments": {}
+  }
+}

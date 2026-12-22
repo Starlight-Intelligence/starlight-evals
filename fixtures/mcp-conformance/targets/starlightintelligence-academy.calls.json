@@ -1,0 +1,61 @@
+{
+  "server": "starlight-academy",
+  "tools": {
+    "get_academy": {
+      "valid": {}
+    },
+    "get_teacher": {
+      "valid": {
+        "teacherId": "sophia"
+      },
+      "invalid": [
+        {
+          "note": "unknown id",
+          "args": {
+            "teacherId": "nobody"
+          }
+        },
+        {
+          "note": "missing id",
+          "args": {}
+        }
+      ]
+    },
+    "get_challenge": {
+      "valid": {
+        "challengeId": "build-your-ai-team"
+      },
+      "invalid": [
+        {
+          "note": "unknown id",
+          "args": {
+            "challengeId": "no-such-challenge"
+          }
+        }
+      ]
+    },
+    "get_feedback_guide": {
+      "valid": {
+        "kind": "missing-context"
+      },
+      "invalid": [
+        {
+          "note": "unknown kind",
+          "args": {
+            "kind": "rude"
+          }
+        }
+      ]
+    }
+  },
+  "manifests": [
+    {
+      "path": "/.well-known/starlight.json",
+      "key": "mcp.tools"
+    }
+  ],
+  "firstCall": {
+    "name": "get_academy",
+    "arguments": {}
+  }
+}

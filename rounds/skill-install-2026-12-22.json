@@ -1,0 +1,86 @@
+{
+  "ranAt": "2026-12-22",
+  "cli": "skills (npx) 1.12.1",
+  "environment": "scratch project, scratch HOME, non-interactive shell",
+  "catalog": "starlightintelligence.ai data/skills-catalog.v1.json @ 5711462",
+  "results": [
+    {
+      "repo": "frankxai/gencreator-skills",
+      "skill": "acos-meta",
+      "commit": "982aa4a400fdc7eace03b65d118ada6c8a2c0cfe",
+      "command": "npx skills add https://github.com/frankxai/gencreator-skills/tree/982aa4a400fdc7eace03b65d118ada6c8a2c0cfe/core/skills/acos-meta",
+      "exit": 0,
+      "catalogFiles": 1,
+      "matched": 1,
+      "mismatched": [],
+      "extraFiles": [],
+      "installedTo": ".agents/skills",
+      "claudeSkillsDir": true
+    },
+    {
+      "repo": "frankxai/creator-skills",
+      "skill": "acos-visual-gen",
+      "commit": "b87c6bdbfb3252dfec4a271309af31ae92226a04",
+      "command": "npx skills add https://github.com/frankxai/creator-skills/tree/b87c6bdbfb3252dfec4a271309af31ae92226a04/skills/images/acos-visual-gen",
+      "exit": 0,
+      "catalogFiles": 1,
+      "matched": 1,
+      "mismatched": [],
+      "extraFiles": [],
+      "installedTo": ".agents/skills",
+      "claudeSkillsDir": true
+    },
+    {
+      "repo": "frankxai/starlight-agent-skills",
+      "skill": "affiliate-audit",
+      "commit": "e70074a8207b987df92c97dfd59a2217dc03551a",
+      "command": "npx skills add https://github.com/frankxai/starlight-agent-skills/tree/e70074a8207b987df92c97dfd59a2217dc03551a/skills/substrate/affiliate-audit",
+      "exit": 0,
+      "catalogFiles": 1,
+      "matched": 1,
+      "mismatched": [],
+      "extraFiles": [],
+      "installedTo": ".agents/skills",
+      "claudeSkillsDir": true
+    },
+    {
+      "repo": "frankxai/skills",
+      "skill": "agent-design-review",
+      "commit": "9f5124a814e44f33b395b80bf9ed58443c38e742",
+      "command": "npx skills add https://github.com/frankxai/skills/tree/9f5124a814e44f33b395b80bf9ed58443c38e742/skills/reviews/agent-design-review",
+      "exit": 0,
+      "catalogFiles": 1,
+      "matched": 1,
+      "mismatched": [],
+      "extraFiles": [],
+      "installedTo": ".agents/skills",
+      "claudeSkillsDir": true
+    },
+    {
+      "repo": "frankxai/claude-skills-library",
+      "skill": "agentic-jujutsu",
+      "commit": "e198190b500a1b19b4a232a5ca433a02d3b8ba52",
+      "command": "npx skills add https://github.com/frankxai/claude-skills-library/tree/e198190b500a1b19b4a232a5ca433a02d3b8ba52/free-skills/agentic-jujutsu",
+      "exit": 0,
+      "catalogFiles": 2,
+      "matched": 2,
+      "mismatched": [],
+      "extraFiles": [],
+      "installedTo": ".agents/skills",
+      "claudeSkillsDir": true
+    },
+    {
+      "repo": "Starlight-Intelligence/marketing-intelligence",
+      "skill": "gencreator-growth-handoff",
+      "commit": "4b873d23dbd3a34432c95a2bbb811f2f9ed1421a",
+      "command": "npx skills add https://github.com/Starlight-Intelligence/marketing-intelligence/tree/4b873d23dbd3a34432c95a2bbb811f2f9ed1421a/plugins/starlight-search-intelligence/skills/gencreator-growth-handoff",
+      "exit": 0,
+      "catalogFiles": 1,
+      "matched": 1,
+      "mismatched": [],
+      "extraFiles": [],
+      "installedTo": ".agents/skills",
+      "claudeSkillsDir": true
+    }
+  ]
+}
