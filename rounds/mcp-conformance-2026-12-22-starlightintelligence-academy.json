@@ -1,0 +1,316 @@
+{
+  "$comment": "Built on SIP — MCP conformance receipt. Latency is wall clock from this runner, not a benchmark.",
+  "server": "starlight-academy",
+  "url": "https://starlightintelligence.academy/mcp",
+  "environment": "live",
+  "sha": null,
+  "ranAt": "2026-12-22T01:16:12.542Z",
+  "node": "v22.24.0",
+  "verdict": "PASS",
+  "summary": {
+    "tools": 4,
+    "pass": 32,
+    "warn": 1,
+    "fail": 0,
+    "latencyMs": {
+      "n": 20,
+      "median": 96,
+      "max": 145
+    },
+    "requests": 43,
+    "rateLimited": 0,
+    "minIntervalMs": 2500
+  },
+  "protocol": {
+    "2025-06-18": {
+      "status": 200,
+      "negotiated": "2025-06-18",
+      "serverInfo": {
+        "name": "starlight-academy",
+        "version": "0.1.0"
+      }
+    },
+    "2025-11-25": {
+      "status": 200,
+      "negotiated": "2025-11-25",
+      "serverInfo": {
+        "name": "starlight-academy",
+        "version": "0.1.0"
+      }
+    },
+    "2026-07-28": {
+      "status": 400,
+      "supportedVersions": [],
+      "error": {
+        "code": -32000,
+        "message": "Bad Request: Unsupported protocol version: 2026-07-28 (supported versions: 2025-11-25, 2025-06-18, 2025-03-26, 2024-11-05, 2024-10-07)"
+      }
+    }
+  },
+  "transport": {
+    "wrongAccept": 406,
+    "badOrigin": 403,
+    "oversizedBody": {
+      "bytes": 262214,
+      "status": 413
+    },
+    "auth": "none required for tools/list"
+  },
+  "published": [
+    {
+      "path": "/.well-known/starlight.json",
+      "advertised": 4,
+      "missing": [],
+      "extra": []
+    }
+  ],
+  "firstCall": {
+    "name": "get_academy",
+    "arguments": {},
+    "outcome": "success",
+    "approxTokens": 8267,
+    "preview": "{\"schema\":\"starlight.academy_connection.v1\",\"version\":\"0.1.0\",\"title\":\"Starlight Academy\",\"challenges\":[{\"id\":\"systems.bound-one-agentic-workflow\",\"title\":\"Bound one agentic workflow\",\"promise\":\"Turn "
+  },
+  "officialSdk": [
+    {
+      "mode": "legacy",
+      "connected": true,
+      "negotiatedVersion": "2025-11-25",
+      "server": {
+        "name": "starlight-academy",
+        "version": "0.1.0"
+      },
+      "toolCount": 4,
+      "calls": {
+        "get_academy": "success",
+        "get_teacher": "success",
+        "get_challenge": "success",
+        "get_feedback_guide": "success"
+      }
+    }
+  ],
+  "tools": {
+    "get_academy": {
+      "valid": "success",
+      "samples": 5,
+      "medianMs": 98,
+      "maxMs": 127,
+      "approxTokens": 8267,
+      "invalid": []
+    },
+    "get_teacher": {
+      "valid": "success",
+      "samples": 5,
+      "medianMs": 99,
+      "maxMs": 122,
+      "approxTokens": 1405,
+      "invalid": [
+        {
+          "note": "unknown id",
+          "outcome": "tool-error",
+          "message": "MCP error -32602: Input validation error: Invalid arguments for tool get_teacher: Invalid option: expected one of \"sophia\"|\"kai\"|\"mina\"|\"lin\"|\"verity\"|\"rune\"|\"aegis\"|\"mira\" at teacherId"
+        },
+        {
+          "note": "missing id",
+          "outcome": "tool-error",
+          "message": "MCP error -32602: Input validation error: Invalid arguments for tool get_teacher: Invalid option: expected one of \"sophia\"|\"kai\"|\"mina\"|\"lin\"|\"verity\"|\"rune\"|\"aegis\"|\"mira\" at teacherId"
+        }
+      ]
+    },
+    "get_challenge": {
+      "valid": "success",
+      "samples": 5,
+      "medianMs": 97,
+      "maxMs": 145,
+      "approxTokens": 10126,
+      "invalid": [
+        {
+          "note": "unknown id",
+          "outcome": "tool-error",
+          "message": "MCP error -32602: Input validation error: Invalid arguments for tool get_challenge: Invalid option: expected one of \"systems.bound-one-agentic-workflow\"|\"human.keep-your-judgment\"|\"universe.read-an-un"
+        }
+      ]
+    },
+    "get_feedback_guide": {
+      "valid": "success",
+      "samples": 5,
+      "medianMs": 92,
+      "maxMs": 129,
+      "approxTokens": 706,
+      "invalid": [
+        {
+          "note": "unknown kind",
+          "outcome": "tool-error",
+          "message": "MCP error -32602: Input validation error: Invalid arguments for tool get_feedback_guide: Invalid option: expected one of \"unsupported-claim\"|\"missing-context\"|\"unsafe-action\"|\"too-much-help\"|\"poor-exp"
+        }
+      ]
+    }
+  },
+  "checks": [
+    {
+      "id": "protocol.2025-06-18",
+      "status": "pass",
+      "detail": "negotiated 2025-06-18"
+    },
+    {
+      "id": "protocol.2025-11-25",
+      "status": "pass",
+      "detail": "negotiated 2025-11-25"
+    },
+    {
+      "id": "protocol.2026-07-28",
+      "status": "warn",
+      "detail": "not supported (HTTP 400)"
+    },
+    {
+      "id": "protocol.unsupported-refused",
+      "status": "pass",
+      "detail": "HTTP 400, protocol-error"
+    },
+    {
+      "id": "list.tools",
+      "status": "pass",
+      "detail": "4 tools, HTTP 200"
+    },
+    {
+      "id": "list.unique-names",
+      "status": "pass",
+      "detail": "4 unique of 4"
+    },
+    {
+      "id": "list.descriptions",
+      "status": "pass",
+      "detail": "all present"
+    },
+    {
+      "id": "list.input-schemas",
+      "status": "pass",
+      "detail": "all present"
+    },
+    {
+      "id": "list.annotations",
+      "status": "pass",
+      "detail": "all present"
+    },
+    {
+      "id": "list.titles",
+      "status": "pass",
+      "detail": "all present"
+    },
+    {
+      "id": "list.description-length",
+      "status": "pass",
+      "detail": "all present"
+    },
+    {
+      "id": "list.size",
+      "status": "pass",
+      "detail": "about 796 tokens"
+    },
+    {
+      "id": "calls.coverage",
+      "status": "pass",
+      "detail": "all present"
+    },
+    {
+      "id": "calls.listed",
+      "status": "pass",
+      "detail": "all present"
+    },
+    {
+      "id": "tool.get_academy.valid",
+      "status": "pass",
+      "detail": "success"
+    },
+    {
+      "id": "tool.get_academy.size",
+      "status": "pass",
+      "detail": "about 8267 tokens"
+    },
+    {
+      "id": "tool.get_teacher.valid",
+      "status": "pass",
+      "detail": "success"
+    },
+    {
+      "id": "tool.get_teacher.size",
+      "status": "pass",
+      "detail": "about 1405 tokens"
+    },
+    {
+      "id": "tool.get_teacher.invalid.1",
+      "status": "pass",
+      "detail": "unknown id: tool-error"
+    },
+    {
+      "id": "tool.get_teacher.invalid.2",
+      "status": "pass",
+      "detail": "missing id: tool-error"
+    },
+    {
+      "id": "tool.get_challenge.valid",
+      "status": "pass",
+      "detail": "success"
+    },
+    {
+      "id": "tool.get_challenge.size",
+      "status": "pass",
+      "detail": "about 10126 tokens"
+    },
+    {
+      "id": "tool.get_challenge.invalid.1",
+      "status": "pass",
+      "detail": "unknown id: tool-error"
+    },
+    {
+      "id": "tool.get_feedback_guide.valid",
+      "status": "pass",
+      "detail": "success"
+    },
+    {
+      "id": "tool.get_feedback_guide.size",
+      "status": "pass",
+      "detail": "about 706 tokens"
+    },
+    {
+      "id": "tool.get_feedback_guide.invalid.1",
+      "status": "pass",
+      "detail": "unknown kind: tool-error"
+    },
+    {
+      "id": "error.unknown-tool",
+      "status": "pass",
+      "detail": "tool-error: MCP error -32602: Tool no_such_tool_conformance not found"
+    },
+    {
+      "id": "transport.wrong-accept",
+      "status": "pass",
+      "detail": "HTTP 406"
+    },
+    {
+      "id": "transport.bad-origin",
+      "status": "pass",
+      "detail": "HTTP 403; the spec requires 403"
+    },
+    {
+      "id": "transport.oversized-body",
+      "status": "pass",
+      "detail": "HTTP 413 for 262214 bytes"
+    },
+    {
+      "id": "manifest./.well-known/starlight.json",
+      "status": "pass",
+      "detail": "4 names match"
+    },
+    {
+      "id": "first-call",
+      "status": "pass",
+      "detail": "get_academy: success"
+    },
+    {
+      "id": "sdk.legacy",
+      "status": "pass",
+      "detail": "4 tools, all valid calls succeeded"
+    }
+  ]
+}

@@ -1,0 +1,1271 @@
+{
+  "server": "agentic-income",
+  "tools": {
+    "draft_offer_experiment": {
+      "valid": {
+        "sourceTitle": "Synthetic support note",
+        "sourceDate": "2026-12-01",
+        "excerpt": "Quoting a custom job takes me two evenings.",
+        "buyer": "Solo installers",
+        "offer": "A reviewed quote draft",
+        "currency": "USD",
+        "unitPrice": 200,
+        "unitCost": 40,
+        "experiment": "Offer three drafts in one week",
+        "successCriterion": "One paid draft"
+      },
+      "invalid": [
+        {
+          "note": "negative price",
+          "args": {
+            "sourceTitle": "Synthetic support note",
+            "sourceDate": "2026-12-01",
+            "excerpt": "Quoting a custom job takes me two evenings.",
+            "buyer": "Solo installers",
+            "offer": "A reviewed quote draft",
+            "currency": "USD",
+            "unitPrice": -1,
+            "unitCost": 40,
+            "experiment": "Offer three drafts in one week",
+            "successCriterion": "One paid draft"
+          }
+        },
+        {
+          "note": "impossible source date",
+          "args": {
+            "sourceTitle": "Synthetic support note",
+            "sourceDate": "2026-13-45",
+            "excerpt": "Quoting a custom job takes me two evenings.",
+            "buyer": "Solo installers",
+            "offer": "A reviewed quote draft",
+            "currency": "USD",
+            "unitPrice": 200,
+            "unitCost": 40,
+            "experiment": "Offer three drafts in one week",
+            "successCriterion": "One paid draft"
+          }
+        }
+      ]
+    },
+    "list_income_models": {
+      "valid": {}
+    },
+    "get_income_model": {
+      "valid": {
+        "id": "services"
+      },
+      "invalid": [
+        {
+          "note": "unknown id",
+          "args": {
+            "id": "crypto"
+          }
+        }
+      ]
+    },
+    "search_partner_programs": {
+      "valid": {
+        "recurringOnly": true
+      },
+      "invalid": [
+        {
+          "note": "wrong type",
+          "args": {
+            "recurringOnly": "yes"
+          }
+        }
+      ]
+    },
+    "get_partner_program": {
+      "valid": {
+        "slug": "elevenlabs"
+      },
+      "invalid": [
+        {
+          "note": "unknown id",
+          "args": {
+            "slug": "no-such-program"
+          }
+        }
+      ]
+    },
+    "list_products": {
+      "valid": {}
+    },
+    "fit_check": {
+      "valid": {
+        "hoursPerWeek": 6,
+        "upfrontBudgetUsd": 100,
+        "hasAudience": false,
+        "canCode": true
+      },
+      "invalid": [
+        {
+          "note": "hours over a week",
+          "args": {
+            "hoursPerWeek": 900,
+            "upfrontBudgetUsd": 0,
+            "hasAudience": false,
+            "canCode": true
+          }
+        }
+      ]
+    },
+    "get_playbook": {
+      "valid": {
+        "slug": "starter-kit"
+      },
+      "invalid": [
+        {
+          "note": "unknown id",
+          "args": {
+            "slug": "no-such-playbook"
+          }
+        }
+      ]
+    },
+    "describe_income_graph_schema": {
+      "valid": {}
+    },
+    "get_reference_income_graph": {
+      "valid": {}
+    },
+    "review_income_graph": {
+      "valid": {
+        "graph": {
+          "apiVersion": "agenticincome.ai/v1.1",
+          "kind": "IncomeGraph",
+          "metadata": {
+            "id": "request-to-quote-desk",
+            "name": "Illustrative request-to-quote desk",
+            "version": "0.1.0",
+            "updatedAt": "2026-12-22",
+            "principal": "Example owner",
+            "thesis": "Hypothesis: offer a written scope brief for renovation firms. The buyer might pay per brief."
+          },
+          "nodes": [
+            {
+              "owner": "Example owner",
+              "provenance": {
+                "source": "example:request-to-quote-desk",
+                "method": "Fictional planning example. Effort and review dates are sample assumptions. No customer evidence is included.",
+                "date": "2026-12-22"
+              },
+              "version": "0.1.0",
+              "visibility": "private",
+              "id": "problem-1",
+              "type": "Problem",
+              "label": "Hypothesis: offer a written scope brief for renovation firms.",
+              "evaluation": "Ask five people in the segment how they handle this today. If none describes it as a problem worth money, this node is wrong.",
+              "data": {
+                "description": "Hypothesis: offer a written scope brief for renovation firms."
+              }
+            },
+            {
+              "owner": "Example owner",
+              "provenance": {
+                "source": "example:request-to-quote-desk",
+                "method": "Fictional planning example. Effort and review dates are sample assumptions. No customer evidence is included.",
+                "date": "2026-12-22"
+              },
+              "version": "0.1.0",
+              "visibility": "private",
+              "id": "customer-1",
+              "type": "Customer",
+              "label": "renovation firms",
+              "evaluation": "Ten conversations. If fewer than three recognise themselves in this description, the segment is wrong.",
+              "data": {
+                "demandClaim": "The buyer might pay per brief."
+              }
+            },
+            {
+              "owner": "Example owner",
+              "provenance": {
+                "source": "example:request-to-quote-desk",
+                "method": "Fictional planning example. Effort and review dates are sample assumptions. No customer evidence is included.",
+                "date": "2026-12-22"
+              },
+              "version": "0.1.0",
+              "visibility": "private",
+              "id": "offer-1",
+              "type": "Offer",
+              "label": "a written scope brief for renovation firms",
+              "evaluation": "The buyer accepts the delivered work without rewriting it.",
+              "data": {}
+            },
+            {
+              "owner": "Example owner",
+              "provenance": {
+                "source": "example:request-to-quote-desk",
+                "method": "Fictional planning example. Effort and review dates are sample assumptions. No customer evidence is included.",
+                "date": "2026-12-22"
+              },
+              "version": "0.1.0",
+              "visibility": "private",
+              "id": "channel-1",
+              "type": "Channel",
+              "label": "How this buyer finds out you exist \u2014 not yet chosen",
+              "evaluation": "Twenty contacts through this channel produce at least two conversations, or it does not reach this buyer."
+            },
+            {
+              "owner": "Example owner",
+              "provenance": {
+                "source": "example:request-to-quote-desk",
+                "method": "Fictional planning example. Effort and review dates are sample assumptions. No customer evidence is included.",
+                "date": "2026-12-22"
+              },
+              "version": "0.1.0",
+              "visibility": "private",
+              "id": "workflow-1",
+              "type": "Workflow",
+              "label": "Request to delivered work",
+              "evaluation": "Ten requests run end to end with no step completed outside its stated actor and no gate bypassed.",
+              "data": {
+                "steps": [
+                  {
+                    "id": "intake",
+                    "action": "Structure the incoming request",
+                    "irreversible": false,
+                    "actor": "agent"
+                  },
+                  {
+                    "id": "draft",
+                    "action": "Produce the work against the stated acceptance checks",
+                    "irreversible": false,
+                    "actor": "agent"
+                  },
+                  {
+                    "id": "review",
+                    "action": "Read the draft against the acceptance checks",
+                    "irreversible": false,
+                    "actor": "human"
+                  },
+                  {
+                    "id": "deliver",
+                    "action": "Send the finished work to the customer",
+                    "irreversible": true,
+                    "actor": "agent"
+                  }
+                ]
+              }
+            },
+            {
+              "owner": "Example owner",
+              "provenance": {
+                "source": "example:request-to-quote-desk",
+                "method": "Fictional planning example. Effort and review dates are sample assumptions. No customer evidence is included.",
+                "date": "2026-12-22"
+              },
+              "version": "0.1.0",
+              "visibility": "private",
+              "id": "role-1",
+              "type": "AgentRole",
+              "label": "Drafting agent",
+              "evaluation": "Read the run log weekly. Any action outside allowedActions revokes the role until the cause is fixed.",
+              "data": {
+                "allowedActions": [
+                  "structure-request",
+                  "produce-draft"
+                ],
+                "deniedActions": [
+                  "sign-contract",
+                  "change-price",
+                  "transfer-funds",
+                  "increase-budget"
+                ]
+              }
+            },
+            {
+              "owner": "Example owner",
+              "provenance": {
+                "source": "example:request-to-quote-desk",
+                "method": "Fictional planning example. Effort and review dates are sample assumptions. No customer evidence is included.",
+                "date": "2026-12-22"
+              },
+              "version": "0.1.0",
+              "visibility": "private",
+              "id": "human-1",
+              "type": "Human",
+              "label": "Example owner",
+              "evaluation": "This person can be reached and does release gates within a working day.",
+              "data": {
+                "role": "founder"
+              }
+            },
+            {
+              "owner": "Example owner",
+              "provenance": {
+                "source": "example:request-to-quote-desk",
+                "method": "Fictional planning example. Effort and review dates are sample assumptions. No customer evidence is included.",
+                "date": "2026-12-22"
+              },
+              "version": "0.1.0",
+              "visibility": "private",
+              "id": "gate-1",
+              "type": "HumanGate",
+              "label": "Release before anything reaches the customer",
+              "evaluation": "Every delivery has a recorded release by the named approver, timestamped before delivery.",
+              "data": {
+                "gatedStepIds": [
+                  "deliver"
+                ],
+                "approver": "Example owner"
+              }
+            },
+            {
+              "owner": "Example owner",
+              "provenance": {
+                "source": "example:request-to-quote-desk",
+                "method": "Fictional planning example. Effort and review dates are sample assumptions. No customer evidence is included.",
+                "date": "2026-12-22"
+              },
+              "version": "0.1.0",
+              "visibility": "private",
+              "id": "cost-founder-time",
+              "type": "Cost",
+              "label": "Founder review and release time",
+              "evaluation": "Time the next ten releases. The placeholder is wrong until you have measured it.",
+              "data": {
+                "founderMinutesPerMonth": 600,
+                "borneByBuyer": false
+              }
+            },
+            {
+              "owner": "Example owner",
+              "provenance": {
+                "source": "example:request-to-quote-desk",
+                "method": "Fictional planning example. Effort and review dates are sample assumptions. No customer evidence is included.",
+                "date": "2026-12-22"
+              },
+              "version": "0.1.0",
+              "visibility": "private",
+              "id": "kill-1",
+              "type": "KillCriterion",
+              "label": "No paid order after the first ten conversations",
+              "evaluation": "Checked on the review date against paid invoices only. Interest, replies, and calls do not count.",
+              "data": {
+                "threshold": "Zero paid orders after ten completed conversations",
+                "reviewBy": "2027-03-22"
+              }
+            }
+          ],
+          "edges": [
+            {
+              "owner": "Example owner",
+              "provenance": {
+                "source": "example:request-to-quote-desk",
+                "method": "Fictional planning example. Effort and review dates are sample assumptions. No customer evidence is included.",
+                "date": "2026-12-22"
+              },
+              "version": "0.1.0",
+              "visibility": "private",
+              "id": "e-customer-problem",
+              "type": "suffers",
+              "from": "customer-1",
+              "to": "problem-1",
+              "evaluation": "Drop the edge if conversations describe a different bottleneck."
+            },
+            {
+              "owner": "Example owner",
+              "provenance": {
+                "source": "example:request-to-quote-desk",
+                "method": "Fictional planning example. Effort and review dates are sample assumptions. No customer evidence is included.",
+                "date": "2026-12-22"
+              },
+              "version": "0.1.0",
+              "visibility": "private",
+              "id": "e-offer-customer",
+              "type": "serves",
+              "from": "offer-1",
+              "to": "customer-1",
+              "evaluation": "The buyer accepts the work without rewriting it."
+            },
+            {
+              "owner": "Example owner",
+              "provenance": {
+                "source": "example:request-to-quote-desk",
+                "method": "Fictional planning example. Effort and review dates are sample assumptions. No customer evidence is included.",
+                "date": "2026-12-22"
+              },
+              "version": "0.1.0",
+              "visibility": "private",
+              "id": "e-channel-customer",
+              "type": "reaches",
+              "from": "channel-1",
+              "to": "customer-1",
+              "evaluation": "Twenty contacts produce two conversations."
+            },
+            {
+              "owner": "Example owner",
+              "provenance": {
+                "source": "example:request-to-quote-desk",
+                "method": "Fictional planning example. Effort and review dates are sample assumptions. No customer evidence is included.",
+                "date": "2026-12-22"
+              },
+              "version": "0.1.0",
+              "visibility": "private",
+              "id": "e-workflow-offer",
+              "type": "fulfills",
+              "from": "workflow-1",
+              "to": "offer-1",
+              "evaluation": "Ten requests run end to end without a gate bypass."
+            },
+            {
+              "owner": "Example owner",
+              "provenance": {
+                "source": "example:request-to-quote-desk",
+                "method": "Fictional planning example. Effort and review dates are sample assumptions. No customer evidence is included.",
+                "date": "2026-12-22"
+              },
+              "version": "0.1.0",
+              "visibility": "private",
+              "id": "e-role-workflow",
+              "type": "performs",
+              "from": "role-1",
+              "to": "workflow-1",
+              "evaluation": "Weekly run-log read against allowedActions."
+            },
+            {
+              "owner": "Example owner",
+              "provenance": {
+                "source": "example:request-to-quote-desk",
+                "method": "Fictional planning example. Effort and review dates are sample assumptions. No customer evidence is included.",
+                "date": "2026-12-22"
+              },
+              "version": "0.1.0",
+              "visibility": "private",
+              "id": "e-gate-workflow",
+              "type": "gates",
+              "from": "gate-1",
+              "to": "workflow-1",
+              "evaluation": "Every delivery has a timestamped release."
+            },
+            {
+              "owner": "Example owner",
+              "provenance": {
+                "source": "example:request-to-quote-desk",
+                "method": "Fictional planning example. Effort and review dates are sample assumptions. No customer evidence is included.",
+                "date": "2026-12-22"
+              },
+              "version": "0.1.0",
+              "visibility": "private",
+              "id": "e-workflow-cost",
+              "type": "incurs",
+              "from": "workflow-1",
+              "to": "cost-founder-time",
+              "evaluation": "Time the next ten releases."
+            },
+            {
+              "owner": "Example owner",
+              "provenance": {
+                "source": "example:request-to-quote-desk",
+                "method": "Fictional planning example. Effort and review dates are sample assumptions. No customer evidence is included.",
+                "date": "2026-12-22"
+              },
+              "version": "0.1.0",
+              "visibility": "private",
+              "id": "e-kill-offer",
+              "type": "retires",
+              "from": "kill-1",
+              "to": "offer-1",
+              "evaluation": "Checked on the review date against paid invoices only."
+            }
+          ]
+        },
+        "today": "2026-12-22"
+      },
+      "invalid": [
+        {
+          "note": "empty graph",
+          "args": {
+            "graph": {},
+            "today": "2026-12-22"
+          }
+        }
+      ]
+    },
+    "draft_income_graph": {
+      "valid": {
+        "thesis": "Solo installers lose evenings writing quotes; I would sell them a reviewed draft.",
+        "today": "2026-12-22"
+      },
+      "invalid": [
+        {
+          "note": "thesis too short",
+          "args": {
+            "thesis": "hi",
+            "today": "2026-12-22"
+          }
+        }
+      ]
+    },
+    "draft_income_system_manifest": {
+      "valid": {
+        "graph": {
+          "apiVersion": "agenticincome.ai/v1.1",
+          "kind": "IncomeGraph",
+          "metadata": {
+            "id": "request-to-quote-desk",
+            "name": "Illustrative request-to-quote desk",
+            "version": "0.1.0",
+            "updatedAt": "2026-12-22",
+            "principal": "Example owner",
+            "thesis": "Hypothesis: offer a written scope brief for renovation firms. The buyer might pay per brief."
+          },
+          "nodes": [
+            {
+              "owner": "Example owner",
+              "provenance": {
+                "source": "example:request-to-quote-desk",
+                "method": "Fictional planning example. Effort and review dates are sample assumptions. No customer evidence is included.",
+                "date": "2026-12-22"
+              },
+              "version": "0.1.0",
+              "visibility": "private",
+              "id": "problem-1",
+              "type": "Problem",
+              "label": "Hypothesis: offer a written scope brief for renovation firms.",
+              "evaluation": "Ask five people in the segment how they handle this today. If none describes it as a problem worth money, this node is wrong.",
+              "data": {
+                "description": "Hypothesis: offer a written scope brief for renovation firms."
+              }
+            },
+            {
+              "owner": "Example owner",
+              "provenance": {
+                "source": "example:request-to-quote-desk",
+                "method": "Fictional planning example. Effort and review dates are sample assumptions. No customer evidence is included.",
+                "date": "2026-12-22"
+              },
+              "version": "0.1.0",
+              "visibility": "private",
+              "id": "customer-1",
+              "type": "Customer",
+              "label": "renovation firms",
+              "evaluation": "Ten conversations. If fewer than three recognise themselves in this description, the segment is wrong.",
+              "data": {
+                "demandClaim": "The buyer might pay per brief."
+              }
+            },
+            {
+              "owner": "Example owner",
+              "provenance": {
+                "source": "example:request-to-quote-desk",
+                "method": "Fictional planning example. Effort and review dates are sample assumptions. No customer evidence is included.",
+                "date": "2026-12-22"
+              },
+              "version": "0.1.0",
+              "visibility": "private",
+              "id": "offer-1",
+              "type": "Offer",
+              "label": "a written scope brief for renovation firms",
+              "evaluation": "The buyer accepts the delivered work without rewriting it.",
+              "data": {}
+            },
+            {
+              "owner": "Example owner",
+              "provenance": {
+                "source": "example:request-to-quote-desk",
+                "method": "Fictional planning example. Effort and review dates are sample assumptions. No customer evidence is included.",
+                "date": "2026-12-22"
+              },
+              "version": "0.1.0",
+              "visibility": "private",
+              "id": "channel-1",
+              "type": "Channel",
+              "label": "How this buyer finds out you exist \u2014 not yet chosen",
+              "evaluation": "Twenty contacts through this channel produce at least two conversations, or it does not reach this buyer."
+            },
+            {
+              "owner": "Example owner",
+              "provenance": {
+                "source": "example:request-to-quote-desk",
+                "method": "Fictional planning example. Effort and review dates are sample assumptions. No customer evidence is included.",
+                "date": "2026-12-22"
+              },
+              "version": "0.1.0",
+              "visibility": "private",
+              "id": "workflow-1",
+              "type": "Workflow",
+              "label": "Request to delivered work",
+              "evaluation": "Ten requests run end to end with no step completed outside its stated actor and no gate bypassed.",
+              "data": {
+                "steps": [
+                  {
+                    "id": "intake",
+                    "action": "Structure the incoming request",
+                    "irreversible": false,
+                    "actor": "agent"
+                  },
+                  {
+                    "id": "draft",
+                    "action": "Produce the work against the stated acceptance checks",
+                    "irreversible": false,
+                    "actor": "agent"
+                  },
+                  {
+                    "id": "review",
+                    "action": "Read the draft against the acceptance checks",
+                    "irreversible": false,
+                    "actor": "human"
+                  },
+                  {
+                    "id": "deliver",
+                    "action": "Send the finished work to the customer",
+                    "irreversible": true,
+                    "actor": "agent"
+                  }
+                ]
+              }
+            },
+            {
+              "owner": "Example owner",
+              "provenance": {
+                "source": "example:request-to-quote-desk",
+                "method": "Fictional planning example. Effort and review dates are sample assumptions. No customer evidence is included.",
+                "date": "2026-12-22"
+              },
+              "version": "0.1.0",
+              "visibility": "private",
+              "id": "role-1",
+              "type": "AgentRole",
+              "label": "Drafting agent",
+              "evaluation": "Read the run log weekly. Any action outside allowedActions revokes the role until the cause is fixed.",
+              "data": {
+                "allowedActions": [
+                  "structure-request",
+                  "produce-draft"
+                ],
+                "deniedActions": [
+                  "sign-contract",
+                  "change-price",
+                  "transfer-funds",
+                  "increase-budget"
+                ]
+              }
+            },
+            {
+              "owner": "Example owner",
+              "provenance": {
+                "source": "example:request-to-quote-desk",
+                "method": "Fictional planning example. Effort and review dates are sample assumptions. No customer evidence is included.",
+                "date": "2026-12-22"
+              },
+              "version": "0.1.0",
+              "visibility": "private",
+              "id": "human-1",
+              "type": "Human",
+              "label": "Example owner",
+              "evaluation": "This person can be reached and does release gates within a working day.",
+              "data": {
+                "role": "founder"
+              }
+            },
+            {
+              "owner": "Example owner",
+              "provenance": {
+                "source": "example:request-to-quote-desk",
+                "method": "Fictional planning example. Effort and review dates are sample assumptions. No customer evidence is included.",
+                "date": "2026-12-22"
+              },
+              "version": "0.1.0",
+              "visibility": "private",
+              "id": "gate-1",
+              "type": "HumanGate",
+              "label": "Release before anything reaches the customer",
+              "evaluation": "Every delivery has a recorded release by the named approver, timestamped before delivery.",
+              "data": {
+                "gatedStepIds": [
+                  "deliver"
+                ],
+                "approver": "Example owner"
+              }
+            },
+            {
+              "owner": "Example owner",
+              "provenance": {
+                "source": "example:request-to-quote-desk",
+                "method": "Fictional planning example. Effort and review dates are sample assumptions. No customer evidence is included.",
+                "date": "2026-12-22"
+              },
+              "version": "0.1.0",
+              "visibility": "private",
+              "id": "cost-founder-time",
+              "type": "Cost",
+              "label": "Founder review and release time",
+              "evaluation": "Time the next ten releases. The placeholder is wrong until you have measured it.",
+              "data": {
+                "founderMinutesPerMonth": 600,
+                "borneByBuyer": false
+              }
+            },
+            {
+              "owner": "Example owner",
+              "provenance": {
+                "source": "example:request-to-quote-desk",
+                "method": "Fictional planning example. Effort and review dates are sample assumptions. No customer evidence is included.",
+                "date": "2026-12-22"
+              },
+              "version": "0.1.0",
+              "visibility": "private",
+              "id": "kill-1",
+              "type": "KillCriterion",
+              "label": "No paid order after the first ten conversations",
+              "evaluation": "Checked on the review date against paid invoices only. Interest, replies, and calls do not count.",
+              "data": {
+                "threshold": "Zero paid orders after ten completed conversations",
+                "reviewBy": "2027-03-22"
+              }
+            }
+          ],
+          "edges": [
+            {
+              "owner": "Example owner",
+              "provenance": {
+                "source": "example:request-to-quote-desk",
+                "method": "Fictional planning example. Effort and review dates are sample assumptions. No customer evidence is included.",
+                "date": "2026-12-22"
+              },
+              "version": "0.1.0",
+              "visibility": "private",
+              "id": "e-customer-problem",
+              "type": "suffers",
+              "from": "customer-1",
+              "to": "problem-1",
+              "evaluation": "Drop the edge if conversations describe a different bottleneck."
+            },
+            {
+              "owner": "Example owner",
+              "provenance": {
+                "source": "example:request-to-quote-desk",
+                "method": "Fictional planning example. Effort and review dates are sample assumptions. No customer evidence is included.",
+                "date": "2026-12-22"
+              },
+              "version": "0.1.0",
+              "visibility": "private",
+              "id": "e-offer-customer",
+              "type": "serves",
+              "from": "offer-1",
+              "to": "customer-1",
+              "evaluation": "The buyer accepts the work without rewriting it."
+            },
+            {
+              "owner": "Example owner",
+              "provenance": {
+                "source": "example:request-to-quote-desk",
+                "method": "Fictional planning example. Effort and review dates are sample assumptions. No customer evidence is included.",
+                "date": "2026-12-22"
+              },
+              "version": "0.1.0",
+              "visibility": "private",
+              "id": "e-channel-customer",
+              "type": "reaches",
+              "from": "channel-1",
+              "to": "customer-1",
+              "evaluation": "Twenty contacts produce two conversations."
+            },
+            {
+              "owner": "Example owner",
+              "provenance": {
+                "source": "example:request-to-quote-desk",
+                "method": "Fictional planning example. Effort and review dates are sample assumptions. No customer evidence is included.",
+                "date": "2026-12-22"
+              },
+              "version": "0.1.0",
+              "visibility": "private",
+              "id": "e-workflow-offer",
+              "type": "fulfills",
+              "from": "workflow-1",
+              "to": "offer-1",
+              "evaluation": "Ten requests run end to end without a gate bypass."
+            },
+            {
+              "owner": "Example owner",
+              "provenance": {
+                "source": "example:request-to-quote-desk",
+                "method": "Fictional planning example. Effort and review dates are sample assumptions. No customer evidence is included.",
+                "date": "2026-12-22"
+              },
+              "version": "0.1.0",
+              "visibility": "private",
+              "id": "e-role-workflow",
+              "type": "performs",
+              "from": "role-1",
+              "to": "workflow-1",
+              "evaluation": "Weekly run-log read against allowedActions."
+            },
+            {
+              "owner": "Example owner",
+              "provenance": {
+                "source": "example:request-to-quote-desk",
+                "method": "Fictional planning example. Effort and review dates are sample assumptions. No customer evidence is included.",
+                "date": "2026-12-22"
+              },
+              "version": "0.1.0",
+              "visibility": "private",
+              "id": "e-gate-workflow",
+              "type": "gates",
+              "from": "gate-1",
+              "to": "workflow-1",
+              "evaluation": "Every delivery has a timestamped release."
+            },
+            {
+              "owner": "Example owner",
+              "provenance": {
+                "source": "example:request-to-quote-desk",
+                "method": "Fictional planning example. Effort and review dates are sample assumptions. No customer evidence is included.",
+                "date": "2026-12-22"
+              },
+              "version": "0.1.0",
+              "visibility": "private",
+              "id": "e-workflow-cost",
+              "type": "incurs",
+              "from": "workflow-1",
+              "to": "cost-founder-time",
+              "evaluation": "Time the next ten releases."
+            },
+            {
+              "owner": "Example owner",
+              "provenance": {
+                "source": "example:request-to-quote-desk",
+                "method": "Fictional planning example. Effort and review dates are sample assumptions. No customer evidence is included.",
+                "date": "2026-12-22"
+              },
+              "version": "0.1.0",
+              "visibility": "private",
+              "id": "e-kill-offer",
+              "type": "retires",
+              "from": "kill-1",
+              "to": "offer-1",
+              "evaluation": "Checked on the review date against paid invoices only."
+            }
+          ]
+        }
+      },
+      "invalid": [
+        {
+          "note": "empty graph",
+          "args": {
+            "graph": {}
+          }
+        }
+      ]
+    },
+    "export_income_system_tasks": {
+      "valid": {
+        "graph": {
+          "apiVersion": "agenticincome.ai/v1.1",
+          "kind": "IncomeGraph",
+          "metadata": {
+            "id": "request-to-quote-desk",
+            "name": "Illustrative request-to-quote desk",
+            "version": "0.1.0",
+            "updatedAt": "2026-12-22",
+            "principal": "Example owner",
+            "thesis": "Hypothesis: offer a written scope brief for renovation firms. The buyer might pay per brief."
+          },
+          "nodes": [
+            {
+              "owner": "Example owner",
+              "provenance": {
+                "source": "example:request-to-quote-desk",
+                "method": "Fictional planning example. Effort and review dates are sample assumptions. No customer evidence is included.",
+                "date": "2026-12-22"
+              },
+              "version": "0.1.0",
+              "visibility": "private",
+              "id": "problem-1",
+              "type": "Problem",
+              "label": "Hypothesis: offer a written scope brief for renovation firms.",
+              "evaluation": "Ask five people in the segment how they handle this today. If none describes it as a problem worth money, this node is wrong.",
+              "data": {
+                "description": "Hypothesis: offer a written scope brief for renovation firms."
+              }
+            },
+            {
+              "owner": "Example owner",
+              "provenance": {
+                "source": "example:request-to-quote-desk",
+                "method": "Fictional planning example. Effort and review dates are sample assumptions. No customer evidence is included.",
+                "date": "2026-12-22"
+              },
+              "version": "0.1.0",
+              "visibility": "private",
+              "id": "customer-1",
+              "type": "Customer",
+              "label": "renovation firms",
+              "evaluation": "Ten conversations. If fewer than three recognise themselves in this description, the segment is wrong.",
+              "data": {
+                "demandClaim": "The buyer might pay per brief."
+              }
+            },
+            {
+              "owner": "Example owner",
+              "provenance": {
+                "source": "example:request-to-quote-desk",
+                "method": "Fictional planning example. Effort and review dates are sample assumptions. No customer evidence is included.",
+                "date": "2026-12-22"
+              },
+              "version": "0.1.0",
+              "visibility": "private",
+              "id": "offer-1",
+              "type": "Offer",
+              "label": "a written scope brief for renovation firms",
+              "evaluation": "The buyer accepts the delivered work without rewriting it.",
+              "data": {}
+            },
+            {
+              "owner": "Example owner",
+              "provenance": {
+                "source": "example:request-to-quote-desk",
+                "method": "Fictional planning example. Effort and review dates are sample assumptions. No customer evidence is included.",
+                "date": "2026-12-22"
+              },
+              "version": "0.1.0",
+              "visibility": "private",
+              "id": "channel-1",
+              "type": "Channel",
+              "label": "How this buyer finds out you exist \u2014 not yet chosen",
+              "evaluation": "Twenty contacts through this channel produce at least two conversations, or it does not reach this buyer."
+            },
+            {
+              "owner": "Example owner",
+              "provenance": {
+                "source": "example:request-to-quote-desk",
+                "method": "Fictional planning example. Effort and review dates are sample assumptions. No customer evidence is included.",
+                "date": "2026-12-22"
+              },
+              "version": "0.1.0",
+              "visibility": "private",
+              "id": "workflow-1",
+              "type": "Workflow",
+              "label": "Request to delivered work",
+              "evaluation": "Ten requests run end to end with no step completed outside its stated actor and no gate bypassed.",
+              "data": {
+                "steps": [
+                  {
+                    "id": "intake",
+                    "action": "Structure the incoming request",
+                    "irreversible": false,
+                    "actor": "agent"
+                  },
+                  {
+                    "id": "draft",
+                    "action": "Produce the work against the stated acceptance checks",
+                    "irreversible": false,
+                    "actor": "agent"
+                  },
+                  {
+                    "id": "review",
+                    "action": "Read the draft against the acceptance checks",
+                    "irreversible": false,
+                    "actor": "human"
+                  },
+                  {
+                    "id": "deliver",
+                    "action": "Send the finished work to the customer",
+                    "irreversible": true,
+                    "actor": "agent"
+                  }
+                ]
+              }
+            },
+            {
+              "owner": "Example owner",
+              "provenance": {
+                "source": "example:request-to-quote-desk",
+                "method": "Fictional planning example. Effort and review dates are sample assumptions. No customer evidence is included.",
+                "date": "2026-12-22"
+              },
+              "version": "0.1.0",
+              "visibility": "private",
+              "id": "role-1",
+              "type": "AgentRole",
+              "label": "Drafting agent",
+              "evaluation": "Read the run log weekly. Any action outside allowedActions revokes the role until the cause is fixed.",
+              "data": {
+                "allowedActions": [
+                  "structure-request",
+                  "produce-draft"
+                ],
+                "deniedActions": [
+                  "sign-contract",
+                  "change-price",
+                  "transfer-funds",
+                  "increase-budget"
+                ]
+              }
+            },
+            {
+              "owner": "Example owner",
+              "provenance": {
+                "source": "example:request-to-quote-desk",
+                "method": "Fictional planning example. Effort and review dates are sample assumptions. No customer evidence is included.",
+                "date": "2026-12-22"
+              },
+              "version": "0.1.0",
+              "visibility": "private",
+              "id": "human-1",
+              "type": "Human",
+              "label": "Example owner",
+              "evaluation": "This person can be reached and does release gates within a working day.",
+              "data": {
+                "role": "founder"
+              }
+            },
+            {
+              "owner": "Example owner",
+              "provenance": {
+                "source": "example:request-to-quote-desk",
+                "method": "Fictional planning example. Effort and review dates are sample assumptions. No customer evidence is included.",
+                "date": "2026-12-22"
+              },
+              "version": "0.1.0",
+              "visibility": "private",
+              "id": "gate-1",
+              "type": "HumanGate",
+              "label": "Release before anything reaches the customer",
+              "evaluation": "Every delivery has a recorded release by the named approver, timestamped before delivery.",
+              "data": {
+                "gatedStepIds": [
+                  "deliver"
+                ],
+                "approver": "Example owner"
+              }
+            },
+            {
+              "owner": "Example owner",
+              "provenance": {
+                "source": "example:request-to-quote-desk",
+                "method": "Fictional planning example. Effort and review dates are sample assumptions. No customer evidence is included.",
+                "date": "2026-12-22"
+              },
+              "version": "0.1.0",
+              "visibility": "private",
+              "id": "cost-founder-time",
+              "type": "Cost",
+              "label": "Founder review and release time",
+              "evaluation": "Time the next ten releases. The placeholder is wrong until you have measured it.",
+              "data": {
+                "founderMinutesPerMonth": 600,
+                "borneByBuyer": false
+              }
+            },
+            {
+              "owner": "Example owner",
+              "provenance": {
+                "source": "example:request-to-quote-desk",
+                "method": "Fictional planning example. Effort and review dates are sample assumptions. No customer evidence is included.",
+                "date": "2026-12-22"
+              },
+              "version": "0.1.0",
+              "visibility": "private",
+              "id": "kill-1",
+              "type": "KillCriterion",
+              "label": "No paid order after the first ten conversations",
+              "evaluation": "Checked on the review date against paid invoices only. Interest, replies, and calls do not count.",
+              "data": {
+                "threshold": "Zero paid orders after ten completed conversations",
+                "reviewBy": "2027-03-22"
+              }
+            }
+          ],
+          "edges": [
+            {
+              "owner": "Example owner",
+              "provenance": {
+                "source": "example:request-to-quote-desk",
+                "method": "Fictional planning example. Effort and review dates are sample assumptions. No customer evidence is included.",
+                "date": "2026-12-22"
+              },
+              "version": "0.1.0",
+              "visibility": "private",
+              "id": "e-customer-problem",
+              "type": "suffers",
+              "from": "customer-1",
+              "to": "problem-1",
+              "evaluation": "Drop the edge if conversations describe a different bottleneck."
+            },
+            {
+              "owner": "Example owner",
+              "provenance": {
+                "source": "example:request-to-quote-desk",
+                "method": "Fictional planning example. Effort and review dates are sample assumptions. No customer evidence is included.",
+                "date": "2026-12-22"
+              },
+              "version": "0.1.0",
+              "visibility": "private",
+              "id": "e-offer-customer",
+              "type": "serves",
+              "from": "offer-1",
+              "to": "customer-1",
+              "evaluation": "The buyer accepts the work without rewriting it."
+            },
+            {
+              "owner": "Example owner",
+              "provenance": {
+                "source": "example:request-to-quote-desk",
+                "method": "Fictional planning example. Effort and review dates are sample assumptions. No customer evidence is included.",
+                "date": "2026-12-22"
+              },
+              "version": "0.1.0",
+              "visibility": "private",
+              "id": "e-channel-customer",
+              "type": "reaches",
+              "from": "channel-1",
+              "to": "customer-1",
+              "evaluation": "Twenty contacts produce two conversations."
+            },
+            {
+              "owner": "Example owner",
+              "provenance": {
+                "source": "example:request-to-quote-desk",
+                "method": "Fictional planning example. Effort and review dates are sample assumptions. No customer evidence is included.",
+                "date": "2026-12-22"
+              },
+              "version": "0.1.0",
+              "visibility": "private",
+              "id": "e-workflow-offer",
+              "type": "fulfills",
+              "from": "workflow-1",
+              "to": "offer-1",
+              "evaluation": "Ten requests run end to end without a gate bypass."
+            },
+            {
+              "owner": "Example owner",
+              "provenance": {
+                "source": "example:request-to-quote-desk",
+                "method": "Fictional planning example. Effort and review dates are sample assumptions. No customer evidence is included.",
+                "date": "2026-12-22"
+              },
+              "version": "0.1.0",
+              "visibility": "private",
+              "id": "e-role-workflow",
+              "type": "performs",
+              "from": "role-1",
+              "to": "workflow-1",
+              "evaluation": "Weekly run-log read against allowedActions."
+            },
+            {
+              "owner": "Example owner",
+              "provenance": {
+                "source": "example:request-to-quote-desk",
+                "method": "Fictional planning example. Effort and review dates are sample assumptions. No customer evidence is included.",
+                "date": "2026-12-22"
+              },
+              "version": "0.1.0",
+              "visibility": "private",
+              "id": "e-gate-workflow",
+              "type": "gates",
+              "from": "gate-1",
+              "to": "workflow-1",
+              "evaluation": "Every delivery has a timestamped release."
+            },
+            {
+              "owner": "Example owner",
+              "provenance": {
+                "source": "example:request-to-quote-desk",
+                "method": "Fictional planning example. Effort and review dates are sample assumptions. No customer evidence is included.",
+                "date": "2026-12-22"
+              },
+              "version": "0.1.0",
+              "visibility": "private",
+              "id": "e-workflow-cost",
+              "type": "incurs",
+              "from": "workflow-1",
+              "to": "cost-founder-time",
+              "evaluation": "Time the next ten releases."
+            },
+            {
+              "owner": "Example owner",
+              "provenance": {
+                "source": "example:request-to-quote-desk",
+                "method": "Fictional planning example. Effort and review dates are sample assumptions. No customer evidence is included.",
+                "date": "2026-12-22"
+              },
+              "version": "0.1.0",
+              "visibility": "private",
+              "id": "e-kill-offer",
+              "type": "retires",
+              "from": "kill-1",
+              "to": "offer-1",
+              "evaluation": "Checked on the review date against paid invoices only."
+            }
+          ]
+        }
+      },
+      "invalid": [
+        {
+          "note": "empty graph",
+          "args": {
+            "graph": {}
+          }
+        }
+      ]
+    },
+    "search_digital_economies": {
+      "valid": {
+        "query": "apple"
+      },
+      "invalid": [
+        {
+          "note": "wrong type",
+          "args": {
+            "confirmedOnly": "no"
+          }
+        }
+      ]
+    },
+    "list_supply_costs": {
+      "valid": {},
+      "invalid": [
+        {
+          "note": "wrong type",
+          "args": {
+            "category": 7
+          }
+        }
+      ]
+    },
+    "calculate_unit_margin": {
+      "valid": {
+        "priceUsd": 49
+      },
+      "invalid": [
+        {
+          "note": "unknown supply id",
+          "args": {
+            "priceUsd": 49,
+            "costLines": [
+              {
+                "supplyId": "no-such-row",
+                "quantity": 1
+              }
+            ]
+          }
+        },
+        {
+          "note": "zero price",
+          "args": {
+            "priceUsd": 0
+          }
+        }
+      ]
+    }
+  },
+  "manifests": [
+    {
+      "path": "/.well-known/mcp.json",
+      "key": "tools"
+    }
+  ],
+  "firstCall": {
+    "name": "fit_check",
+    "arguments": {
+      "hoursPerWeek": 6,
+      "upfrontBudgetUsd": 100,
+      "hasAudience": false,
+      "canCode": true
+    }
+  }
+}

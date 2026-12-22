@@ -1,0 +1,686 @@
+{
+  "$comment": "Built on SIP — MCP conformance receipt. Latency is wall clock from this runner, not a benchmark.",
+  "server": "starlight-department-catalog",
+  "url": "https://starlightintelligence.ai/mcp",
+  "environment": "live",
+  "sha": null,
+  "ranAt": "2026-12-22T01:21:50.177Z",
+  "node": "v22.24.0",
+  "verdict": "PASS",
+  "summary": {
+    "tools": 15,
+    "pass": 65,
+    "warn": 2,
+    "fail": 0,
+    "latencyMs": {
+      "n": 75,
+      "median": 89,
+      "max": 181
+    },
+    "requests": 136,
+    "rateLimited": 0,
+    "minIntervalMs": 2500
+  },
+  "protocol": {
+    "2025-06-18": {
+      "status": 200,
+      "negotiated": "2025-06-18",
+      "serverInfo": {
+        "name": "starlight-department-catalog",
+        "title": "Starlight Department Catalog",
+        "version": "0.3.0"
+      }
+    },
+    "2025-11-25": {
+      "status": 200,
+      "negotiated": "2025-11-25",
+      "serverInfo": {
+        "name": "starlight-department-catalog",
+        "title": "Starlight Department Catalog",
+        "version": "0.3.0"
+      }
+    },
+    "2026-07-28": {
+      "status": 200,
+      "supportedVersions": [
+        "2026-07-28"
+      ],
+      "error": null
+    }
+  },
+  "transport": {
+    "wrongAccept": 406,
+    "badOrigin": 403,
+    "oversizedBody": {
+      "bytes": 262214,
+      "status": 413
+    },
+    "auth": "none required for tools/list"
+  },
+  "published": [
+    {
+      "path": "/.well-known/agent.json",
+      "advertised": 4,
+      "missing": [
+        "list_department_packages",
+        "get_department_package",
+        "recommend_department",
+        "compile_install_plan",
+        "atlas_search",
+        "atlas_get_article",
+        "stack_summarize",
+        "stack_plan",
+        "list_capability_templates",
+        "compile_capability",
+        "compare_skills"
+      ],
+      "extra": []
+    }
+  ],
+  "firstCall": {
+    "name": "list_playbooks",
+    "arguments": {},
+    "outcome": "success",
+    "approxTokens": 1124,
+    "preview": "{\"playbooks\":[{\"id\":\"search-visibility-sprint\",\"title\":\"Search visibility sprint\",\"outcome\":\"Find what keeps a site out of search results and AI answers, then brief the one page worth writing next.\",\""
+  },
+  "officialSdk": [
+    {
+      "mode": "legacy",
+      "connected": true,
+      "negotiatedVersion": "2025-11-25",
+      "server": {
+        "name": "starlight-department-catalog",
+        "title": "Starlight Department Catalog",
+        "version": "0.3.0"
+      },
+      "toolCount": 15,
+      "calls": {
+        "list_department_packages": "success",
+        "get_department_package": "success",
+        "recommend_department": "success",
+        "compile_install_plan": "success",
+        "atlas_search": "success",
+        "atlas_get_article": "success",
+        "stack_summarize": "success",
+        "stack_plan": "success",
+        "list_capability_templates": "success",
+        "compile_capability": "success",
+        "search_skills": "success",
+        "get_skill": "success",
+        "compare_skills": "success",
+        "list_playbooks": "success",
+        "get_playbook": "success"
+      }
+    },
+    {
+      "mode": "2026-07-28",
+      "connected": true,
+      "negotiatedVersion": "2026-07-28",
+      "server": {
+        "name": "starlight-department-catalog",
+        "title": "Starlight Department Catalog",
+        "version": "0.3.0"
+      },
+      "toolCount": 15,
+      "calls": {
+        "list_department_packages": "success",
+        "get_department_package": "success",
+        "recommend_department": "success",
+        "compile_install_plan": "success",
+        "atlas_search": "success",
+        "atlas_get_article": "success",
+        "stack_summarize": "success",
+        "stack_plan": "success",
+        "list_capability_templates": "success",
+        "compile_capability": "success",
+        "search_skills": "success",
+        "get_skill": "success",
+        "compare_skills": "success",
+        "list_playbooks": "success",
+        "get_playbook": "success"
+      }
+    }
+  ],
+  "tools": {
+    "list_department_packages": {
+      "valid": "success",
+      "samples": 5,
+      "medianMs": 99,
+      "maxMs": 181,
+      "approxTokens": 791,
+      "invalid": []
+    },
+    "get_department_package": {
+      "valid": "success",
+      "samples": 5,
+      "medianMs": 84,
+      "maxMs": 100,
+      "approxTokens": 6129,
+      "invalid": [
+        {
+          "note": "unknown id",
+          "outcome": "tool-error",
+          "message": "{\"error\":\"Release-candidate department not found.\"}"
+        },
+        {
+          "note": "missing slug",
+          "outcome": "tool-error",
+          "message": "{\"error\":\"Provide only the release-candidate package slug.\"}"
+        }
+      ]
+    },
+    "recommend_department": {
+      "valid": "success",
+      "samples": 5,
+      "medianMs": 85,
+      "maxMs": 91,
+      "approxTokens": 536,
+      "invalid": [
+        {
+          "note": "missing required fields",
+          "outcome": "tool-error",
+          "message": "{\"error\":\"Provide one supported outcome, team, runtime, authority, and delivery value.\"}"
+        }
+      ]
+    },
+    "compile_install_plan": {
+      "valid": "success",
+      "samples": 5,
+      "medianMs": 90,
+      "maxMs": 107,
+      "approxTokens": 1090,
+      "invalid": [
+        {
+          "note": "unknown target",
+          "outcome": "tool-error",
+          "message": "{\"error\":\"Provide only a supported package slug and runtime target.\"}"
+        }
+      ]
+    },
+    "atlas_search": {
+      "valid": "success",
+      "samples": 5,
+      "medianMs": 86,
+      "maxMs": 102,
+      "approxTokens": 2874,
+      "invalid": [
+        {
+          "note": "limit over maximum",
+          "outcome": "tool-error",
+          "message": "{\"error\":\"limit must be an integer from 1 to 50\"}"
+        }
+      ]
+    },
+    "atlas_get_article": {
+      "valid": "success",
+      "samples": 5,
+      "medianMs": 84,
+      "maxMs": 103,
+      "approxTokens": 4352,
+      "invalid": [
+        {
+          "note": "unknown id",
+          "outcome": "tool-error",
+          "message": "{\"error\":\"Atlas article not found.\"}"
+        }
+      ]
+    },
+    "stack_summarize": {
+      "valid": "success",
+      "samples": 5,
+      "medianMs": 89,
+      "maxMs": 101,
+      "approxTokens": 272,
+      "invalid": [
+        {
+          "note": "missing stack",
+          "outcome": "tool-error",
+          "message": "{\"error\":\"Choose a valid Starlight stack.\"}"
+        }
+      ]
+    },
+    "stack_plan": {
+      "valid": "success",
+      "samples": 5,
+      "medianMs": 84,
+      "maxMs": 149,
+      "approxTokens": 147,
+      "invalid": [
+        {
+          "note": "unknown action",
+          "outcome": "tool-error",
+          "message": "{\"error\":\"Choose at least one supported, distinct required action.\"}"
+        }
+      ]
+    },
+    "list_capability_templates": {
+      "valid": "success",
+      "samples": 5,
+      "medianMs": 97,
+      "maxMs": 111,
+      "approxTokens": 6985,
+      "invalid": []
+    },
+    "compile_capability": {
+      "valid": "success",
+      "samples": 5,
+      "medianMs": 97,
+      "maxMs": 111,
+      "approxTokens": 12156,
+      "invalid": [
+        {
+          "note": "unknown kind",
+          "outcome": "tool-error",
+          "message": "{\"error\":\"kind must be skill, agent, or plugin\"}"
+        }
+      ]
+    },
+    "search_skills": {
+      "valid": "success",
+      "samples": 5,
+      "medianMs": 101,
+      "maxMs": 103,
+      "approxTokens": 4680,
+      "invalid": [
+        {
+          "note": "query over maximum length",
+          "outcome": "tool-error",
+          "message": "{\"error\":\"query must be text up to 121 characters.\"}"
+        }
+      ]
+    },
+    "get_skill": {
+      "valid": "success",
+      "samples": 5,
+      "medianMs": 89,
+      "maxMs": 90,
+      "approxTokens": 1112,
+      "invalid": [
+        {
+          "note": "unknown id",
+          "outcome": "tool-error",
+          "message": "{\"error\":\"No public skill named no-such-skill. Use search_skills to find one.\"}"
+        }
+      ]
+    },
+    "compare_skills": {
+      "valid": "success",
+      "samples": 5,
+      "medianMs": 90,
+      "maxMs": 123,
+      "approxTokens": 747,
+      "invalid": [
+        {
+          "note": "only one slug",
+          "outcome": "tool-error",
+          "message": "{\"error\":\"Provide two to five distinct public skill slugs.\"}"
+        },
+        {
+          "note": "unknown id",
+          "outcome": "tool-error",
+          "message": "{\"error\":\"No public skill named no-such-skill. Use search_skills to find one.\"}"
+        }
+      ]
+    },
+    "list_playbooks": {
+      "valid": "success",
+      "samples": 5,
+      "medianMs": 87,
+      "maxMs": 96,
+      "approxTokens": 1124,
+      "invalid": []
+    },
+    "get_playbook": {
+      "valid": "success",
+      "samples": 5,
+      "medianMs": 90,
+      "maxMs": 143,
+      "approxTokens": 1810,
+      "invalid": [
+        {
+          "note": "unknown id",
+          "outcome": "tool-error",
+          "message": "{\"error\":\"No playbook named no-such-playbook. Use list_playbooks.\"}"
+        }
+      ]
+    }
+  },
+  "checks": [
+    {
+      "id": "protocol.2025-06-18",
+      "status": "pass",
+      "detail": "negotiated 2025-06-18"
+    },
+    {
+      "id": "protocol.2025-11-25",
+      "status": "pass",
+      "detail": "negotiated 2025-11-25"
+    },
+    {
+      "id": "protocol.2026-07-28",
+      "status": "pass",
+      "detail": "server/discover lists it"
+    },
+    {
+      "id": "protocol.unsupported-refused",
+      "status": "pass",
+      "detail": "HTTP 400, protocol-error"
+    },
+    {
+      "id": "list.tools",
+      "status": "pass",
+      "detail": "15 tools, HTTP 200"
+    },
+    {
+      "id": "list.unique-names",
+      "status": "pass",
+      "detail": "15 unique of 15"
+    },
+    {
+      "id": "list.descriptions",
+      "status": "pass",
+      "detail": "all present"
+    },
+    {
+      "id": "list.input-schemas",
+      "status": "pass",
+      "detail": "all present"
+    },
+    {
+      "id": "list.annotations",
+      "status": "pass",
+      "detail": "all present"
+    },
+    {
+      "id": "list.titles",
+      "status": "warn",
+      "detail": "no title: atlas_search, atlas_get_article, stack_summarize, stack_plan, search_skills, get_skill, compare_skills, list_playbooks, get_playbook"
+    },
+    {
+      "id": "list.description-length",
+      "status": "pass",
+      "detail": "all present"
+    },
+    {
+      "id": "list.size",
+      "status": "pass",
+      "detail": "about 3512 tokens"
+    },
+    {
+      "id": "calls.coverage",
+      "status": "pass",
+      "detail": "all present"
+    },
+    {
+      "id": "calls.listed",
+      "status": "pass",
+      "detail": "all present"
+    },
+    {
+      "id": "tool.list_department_packages.valid",
+      "status": "pass",
+      "detail": "success"
+    },
+    {
+      "id": "tool.list_department_packages.size",
+      "status": "pass",
+      "detail": "about 791 tokens"
+    },
+    {
+      "id": "tool.get_department_package.valid",
+      "status": "pass",
+      "detail": "success"
+    },
+    {
+      "id": "tool.get_department_package.size",
+      "status": "pass",
+      "detail": "about 6129 tokens"
+    },
+    {
+      "id": "tool.get_department_package.invalid.1",
+      "status": "pass",
+      "detail": "unknown id: tool-error"
+    },
+    {
+      "id": "tool.get_department_package.invalid.2",
+      "status": "pass",
+      "detail": "missing slug: tool-error"
+    },
+    {
+      "id": "tool.recommend_department.valid",
+      "status": "pass",
+      "detail": "success"
+    },
+    {
+      "id": "tool.recommend_department.size",
+      "status": "pass",
+      "detail": "about 536 tokens"
+    },
+    {
+      "id": "tool.recommend_department.invalid.1",
+      "status": "pass",
+      "detail": "missing required fields: tool-error"
+    },
+    {
+      "id": "tool.compile_install_plan.valid",
+      "status": "pass",
+      "detail": "success"
+    },
+    {
+      "id": "tool.compile_install_plan.size",
+      "status": "pass",
+      "detail": "about 1090 tokens"
+    },
+    {
+      "id": "tool.compile_install_plan.invalid.1",
+      "status": "pass",
+      "detail": "unknown target: tool-error"
+    },
+    {
+      "id": "tool.atlas_search.valid",
+      "status": "pass",
+      "detail": "success"
+    },
+    {
+      "id": "tool.atlas_search.size",
+      "status": "pass",
+      "detail": "about 2874 tokens"
+    },
+    {
+      "id": "tool.atlas_search.invalid.1",
+      "status": "pass",
+      "detail": "limit over maximum: tool-error"
+    },
+    {
+      "id": "tool.atlas_get_article.valid",
+      "status": "pass",
+      "detail": "success"
+    },
+    {
+      "id": "tool.atlas_get_article.size",
+      "status": "pass",
+      "detail": "about 4352 tokens"
+    },
+    {
+      "id": "tool.atlas_get_article.invalid.1",
+      "status": "pass",
+      "detail": "unknown id: tool-error"
+    },
+    {
+      "id": "tool.stack_summarize.valid",
+      "status": "pass",
+      "detail": "success"
+    },
+    {
+      "id": "tool.stack_summarize.size",
+      "status": "pass",
+      "detail": "about 272 tokens"
+    },
+    {
+      "id": "tool.stack_summarize.invalid.1",
+      "status": "pass",
+      "detail": "missing stack: tool-error"
+    },
+    {
+      "id": "tool.stack_plan.valid",
+      "status": "pass",
+      "detail": "success"
+    },
+    {
+      "id": "tool.stack_plan.size",
+      "status": "pass",
+      "detail": "about 147 tokens"
+    },
+    {
+      "id": "tool.stack_plan.invalid.1",
+      "status": "pass",
+      "detail": "unknown action: tool-error"
+    },
+    {
+      "id": "tool.list_capability_templates.valid",
+      "status": "pass",
+      "detail": "success"
+    },
+    {
+      "id": "tool.list_capability_templates.size",
+      "status": "pass",
+      "detail": "about 6985 tokens"
+    },
+    {
+      "id": "tool.compile_capability.valid",
+      "status": "pass",
+      "detail": "success"
+    },
+    {
+      "id": "tool.compile_capability.size",
+      "status": "pass",
+      "detail": "about 12156 tokens"
+    },
+    {
+      "id": "tool.compile_capability.invalid.1",
+      "status": "pass",
+      "detail": "unknown kind: tool-error"
+    },
+    {
+      "id": "tool.search_skills.valid",
+      "status": "pass",
+      "detail": "success"
+    },
+    {
+      "id": "tool.search_skills.size",
+      "status": "pass",
+      "detail": "about 4680 tokens"
+    },
+    {
+      "id": "tool.search_skills.invalid.1",
+      "status": "pass",
+      "detail": "query over maximum length: tool-error"
+    },
+    {
+      "id": "tool.get_skill.valid",
+      "status": "pass",
+      "detail": "success"
+    },
+    {
+      "id": "tool.get_skill.size",
+      "status": "pass",
+      "detail": "about 1112 tokens"
+    },
+    {
+      "id": "tool.get_skill.invalid.1",
+      "status": "pass",
+      "detail": "unknown id: tool-error"
+    },
+    {
+      "id": "tool.compare_skills.valid",
+      "status": "pass",
+      "detail": "success"
+    },
+    {
+      "id": "tool.compare_skills.size",
+      "status": "pass",
+      "detail": "about 747 tokens"
+    },
+    {
+      "id": "tool.compare_skills.invalid.1",
+      "status": "pass",
+      "detail": "only one slug: tool-error"
+    },
+    {
+      "id": "tool.compare_skills.invalid.2",
+      "status": "pass",
+      "detail": "unknown id: tool-error"
+    },
+    {
+      "id": "tool.list_playbooks.valid",
+      "status": "pass",
+      "detail": "success"
+    },
+    {
+      "id": "tool.list_playbooks.size",
+      "status": "pass",
+      "detail": "about 1124 tokens"
+    },
+    {
+      "id": "tool.get_playbook.valid",
+      "status": "pass",
+      "detail": "success"
+    },
+    {
+      "id": "tool.get_playbook.size",
+      "status": "pass",
+      "detail": "about 1810 tokens"
+    },
+    {
+      "id": "tool.get_playbook.invalid.1",
+      "status": "pass",
+      "detail": "unknown id: tool-error"
+    },
+    {
+      "id": "error.unknown-tool",
+      "status": "pass",
+      "detail": "protocol-error: Unknown tool: no_such_tool_conformance"
+    },
+    {
+      "id": "transport.wrong-accept",
+      "status": "pass",
+      "detail": "HTTP 406"
+    },
+    {
+      "id": "transport.bad-origin",
+      "status": "pass",
+      "detail": "HTTP 403; the spec requires 403"
+    },
+    {
+      "id": "transport.oversized-body",
+      "status": "pass",
+      "detail": "HTTP 413 for 262214 bytes"
+    },
+    {
+      "id": "manifest./.well-known/agent.json",
+      "status": "pass",
+      "detail": "4 names match"
+    },
+    {
+      "id": "manifest./.well-known/agent.json.subset",
+      "status": "warn",
+      "detail": "names 4 of 15 tools"
+    },
+    {
+      "id": "first-call",
+      "status": "pass",
+      "detail": "list_playbooks: success"
+    },
+    {
+      "id": "sdk.legacy",
+      "status": "pass",
+      "detail": "15 tools, all valid calls succeeded"
+    },
+    {
+      "id": "sdk.2026-07-28",
+      "status": "pass",
+      "detail": "15 tools, all valid calls succeeded"
+    }
+  ]
+}

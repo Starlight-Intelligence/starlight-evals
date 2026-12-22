@@ -1,0 +1,1424 @@
+{
+  "$comment": "Built on SIP — MCP conformance receipt. Latency is wall clock from this runner, not a benchmark.",
+  "server": "gencreator",
+  "url": "http://127.0.0.1:4311/api/mcp",
+  "environment": "local source, with uncommitted repair on 06fbb1b",
+  "sha": "06fbb1b",
+  "ranAt": "2026-12-22T01:31:06.996Z",
+  "node": "v22.24.0",
+  "verdict": "PASS",
+  "summary": {
+    "tools": 44,
+    "pass": 138,
+    "warn": 1,
+    "fail": 0,
+    "latencyMs": {
+      "n": 190,
+      "median": 5,
+      "max": 33
+    },
+    "requests": 324,
+    "rateLimited": 0,
+    "minIntervalMs": 0
+  },
+  "protocol": {
+    "2025-06-18": {
+      "status": 200,
+      "negotiated": "2025-06-18",
+      "serverInfo": {
+        "name": "gencreator",
+        "version": "0.5.3"
+      }
+    },
+    "2025-11-25": {
+      "status": 200,
+      "negotiated": "2025-11-25",
+      "serverInfo": {
+        "name": "gencreator",
+        "version": "0.5.3"
+      }
+    },
+    "2026-07-28": {
+      "status": 200,
+      "supportedVersions": [
+        "2026-07-28"
+      ],
+      "error": null
+    }
+  },
+  "transport": {
+    "wrongAccept": 406,
+    "badOrigin": 403,
+    "oversizedBody": {
+      "bytes": 262214,
+      "status": 400
+    },
+    "auth": "none required for tools/list"
+  },
+  "published": [
+    {
+      "path": "/api/mcp/manifest",
+      "advertised": 44,
+      "missing": [],
+      "extra": []
+    }
+  ],
+  "firstCall": {
+    "name": "gencreator_integration_catalog",
+    "arguments": {},
+    "outcome": "success",
+    "approxTokens": 1600,
+    "preview": "{\"checkedAt\":\"2026-09-05\",\"partnershipStatus\":\"No commercial partnership asserted\",\"connectedAccounts\":\"Not checked by this public catalog\",\"integrations\":[{\"id\":\"postiz\",\"name\":\"Postiz\",\"role\":\"Publi"
+  },
+  "officialSdk": [
+    {
+      "mode": "legacy",
+      "connected": true,
+      "negotiatedVersion": "2025-11-25",
+      "server": {
+        "name": "gencreator",
+        "version": "0.5.3"
+      },
+      "toolCount": 44,
+      "calls": {
+        "gencreator_prepare_revision": "success",
+        "gencreator_preview_revision": "success",
+        "gencreator_apply_revision": "success",
+        "gencreator_get_director_lesson": "success",
+        "gencreator_agency_recipes": "success",
+        "gencreator_prepare_agency_packet": "success",
+        "gencreator_validate_agency_drafts": "success",
+        "gencreator_prepare_peer_review": "success",
+        "gencreator_record_peer_feedback": "success",
+        "gencreator_compile_campaign": "success",
+        "gencreator_render_website": "success",
+        "gencreator_review_export": "success",
+        "gencreator_prepare_postiz_draft": "success",
+        "gencreator_analyze_performance": "success",
+        "gencreator_check_draft": "success",
+        "gencreator_import_native_edition": "success",
+        "gencreator_integration_catalog": "success",
+        "gencreator_inspect_launch": "success",
+        "gencreator_compile_launch": "success",
+        "gencreator_export_launch": "success",
+        "gencreator_measure_launch": "success",
+        "gencreator.get_creator_profile": "success",
+        "gencreator.run_readiness_diagnostic": "success",
+        "gencreator.generate_creation_engine_packet": "success",
+        "gencreator.generate_creator_intelligence_system": "success",
+        "gencreator.generate_product_offer_system": "success",
+        "gencreator.generate_activation_plan": "success",
+        "gencreator.generate_learning_path": "success",
+        "gencreator.generate_community_proof_loop": "success",
+        "gencreator.generate_community_os": "success",
+        "gencreator.generate_creator_vault_state": "success",
+        "gencreator.find_outlier_content": "success",
+        "gencreator.decode_hook": "success",
+        "gencreator.generate_campaign_pack": "success",
+        "gencreator.generate_brand_social_packet": "success",
+        "gencreator.generate_eve_command_center": "success",
+        "gencreator.prepare_postiz_schedule": "success",
+        "gencreator.request_approval": "success"
+      }
+    },
+    {
+      "mode": "2026-07-28",
+      "connected": true,
+      "negotiatedVersion": "2026-07-28",
+      "server": {
+        "name": "gencreator",
+        "version": "0.5.3"
+      },
+      "toolCount": 44,
+      "calls": {
+        "gencreator_prepare_revision": "success",
+        "gencreator_preview_revision": "success",
+        "gencreator_apply_revision": "success",
+        "gencreator_get_director_lesson": "success",
+        "gencreator_agency_recipes": "success",
+        "gencreator_prepare_agency_packet": "success",
+        "gencreator_validate_agency_drafts": "success",
+        "gencreator_prepare_peer_review": "success",
+        "gencreator_record_peer_feedback": "success",
+        "gencreator_compile_campaign": "success",
+        "gencreator_render_website": "success",
+        "gencreator_review_export": "success",
+        "gencreator_prepare_postiz_draft": "success",
+        "gencreator_analyze_performance": "success",
+        "gencreator_check_draft": "success",
+        "gencreator_import_native_edition": "success",
+        "gencreator_integration_catalog": "success",
+        "gencreator_inspect_launch": "success",
+        "gencreator_compile_launch": "success",
+        "gencreator_export_launch": "success",
+        "gencreator_measure_launch": "success",
+        "gencreator.get_creator_profile": "success",
+        "gencreator.run_readiness_diagnostic": "success",
+        "gencreator.generate_creation_engine_packet": "success",
+        "gencreator.generate_creator_intelligence_system": "success",
+        "gencreator.generate_product_offer_system": "success",
+        "gencreator.generate_activation_plan": "success",
+        "gencreator.generate_learning_path": "success",
+        "gencreator.generate_community_proof_loop": "success",
+        "gencreator.generate_community_os": "success",
+        "gencreator.generate_creator_vault_state": "success",
+        "gencreator.find_outlier_content": "success",
+        "gencreator.decode_hook": "success",
+        "gencreator.generate_campaign_pack": "success",
+        "gencreator.generate_brand_social_packet": "success",
+        "gencreator.generate_eve_command_center": "success",
+        "gencreator.prepare_postiz_schedule": "success",
+        "gencreator.request_approval": "success"
+      }
+    }
+  ],
+  "tools": {
+    "gencreator_prepare_revision": {
+      "valid": "success",
+      "samples": 5,
+      "medianMs": 12,
+      "maxMs": 31,
+      "approxTokens": 4046,
+      "invalid": [
+        {
+          "note": "missing required arguments",
+          "outcome": "tool-error",
+          "message": "Invalid tool input: project: Invalid input: expected object, received undefined; protectedPhrases: Invalid input: expected array, received undefined"
+        }
+      ]
+    },
+    "gencreator_preview_revision": {
+      "valid": "success",
+      "samples": 5,
+      "medianMs": 7,
+      "maxMs": 10,
+      "approxTokens": 3970,
+      "invalid": [
+        {
+          "note": "missing required arguments",
+          "outcome": "tool-error",
+          "message": "Invalid tool input: project: Invalid input: expected object, received undefined; request: Invalid input: expected object, received undefined; proposal: Invalid input: expected object, received undefin"
+        }
+      ]
+    },
+    "gencreator_apply_revision": {
+      "valid": "success",
+      "samples": 5,
+      "medianMs": 7,
+      "maxMs": 13,
+      "approxTokens": 6182,
+      "invalid": [
+        {
+          "note": "missing required arguments",
+          "outcome": "tool-error",
+          "message": "Invalid tool input: project: Invalid input: expected object, received undefined; request: Invalid input: expected object, received undefined; proposal: Invalid input: expected object, received undefin"
+        }
+      ]
+    },
+    "gencreator_get_director_lesson": {
+      "valid": "success",
+      "samples": 5,
+      "medianMs": 5,
+      "maxMs": 5,
+      "approxTokens": 1453,
+      "invalid": [
+        {
+          "note": "shot has the wrong type",
+          "outcome": "tool-error",
+          "message": "Invalid tool input: shot: Invalid option: expected one of \"fold\"|\"gather\"|\"edition\""
+        }
+      ]
+    },
+    "gencreator_agency_recipes": {
+      "valid": "success",
+      "samples": 5,
+      "medianMs": 5,
+      "maxMs": 6,
+      "approxTokens": 1407,
+      "invalid": []
+    },
+    "gencreator_prepare_agency_packet": {
+      "valid": "success",
+      "samples": 5,
+      "medianMs": 9,
+      "maxMs": 27,
+      "approxTokens": 4906,
+      "invalid": [
+        {
+          "note": "missing required arguments",
+          "outcome": "tool-error",
+          "message": "Invalid tool input: recipe: Invalid option: expected one of \"expert-week\"|\"client-capture\"|\"launch-edition\"; brief: Invalid input: expected object, received undefined; weekOf: Invalid input: expected "
+        }
+      ]
+    },
+    "gencreator_validate_agency_drafts": {
+      "valid": "success",
+      "samples": 5,
+      "medianMs": 6,
+      "maxMs": 8,
+      "approxTokens": 1245,
+      "invalid": [
+        {
+          "note": "missing required arguments",
+          "outcome": "tool-error",
+          "message": "Invalid tool input: request: Invalid input: expected object, received undefined; proposal: Invalid input: expected object, received undefined"
+        }
+      ]
+    },
+    "gencreator_prepare_peer_review": {
+      "valid": "success",
+      "samples": 5,
+      "medianMs": 5,
+      "maxMs": 7,
+      "approxTokens": 1316,
+      "invalid": [
+        {
+          "note": "missing required arguments",
+          "outcome": "tool-error",
+          "message": "Invalid tool input: artifact: Invalid input: expected object, received undefined; reviewDigest: Invalid input: expected string, received undefined; question: Invalid input: expected string, received u"
+        }
+      ]
+    },
+    "gencreator_record_peer_feedback": {
+      "valid": "success",
+      "samples": 5,
+      "medianMs": 4,
+      "maxMs": 5,
+      "approxTokens": 370,
+      "invalid": [
+        {
+          "note": "missing required arguments",
+          "outcome": "tool-error",
+          "message": "Invalid tool input: artifact: Invalid input: expected object, received undefined; packet: Invalid input: expected object, received undefined; reviewer: Invalid input: expected string, received undefin"
+        }
+      ]
+    },
+    "gencreator_compile_campaign": {
+      "valid": "success",
+      "samples": 5,
+      "medianMs": 8,
+      "maxMs": 10,
+      "approxTokens": 1009,
+      "invalid": [
+        {
+          "note": "missing required arguments",
+          "outcome": "tool-error",
+          "message": "Invalid tool input: creator: Invalid input: expected string, received undefined; title: Invalid input: expected string, received undefined; audience: Invalid input: expected string, received undefined"
+        }
+      ]
+    },
+    "gencreator_render_website": {
+      "valid": "success",
+      "samples": 5,
+      "medianMs": 5,
+      "maxMs": 7,
+      "approxTokens": 930,
+      "invalid": [
+        {
+          "note": "missing required arguments",
+          "outcome": "tool-error",
+          "message": "Invalid tool input: creator: Invalid input: expected string, received undefined; title: Invalid input: expected string, received undefined; audience: Invalid input: expected string, received undefined"
+        }
+      ]
+    },
+    "gencreator_review_export": {
+      "valid": "success",
+      "samples": 5,
+      "medianMs": 6,
+      "maxMs": 7,
+      "approxTokens": 351,
+      "invalid": [
+        {
+          "note": "missing required arguments",
+          "outcome": "tool-error",
+          "message": "Invalid tool input: artifacts: Invalid input: expected array, received undefined; approvals: Invalid input: expected array, received undefined"
+        }
+      ]
+    },
+    "gencreator_prepare_postiz_draft": {
+      "valid": "success",
+      "samples": 5,
+      "medianMs": 5,
+      "maxMs": 8,
+      "approxTokens": 394,
+      "invalid": [
+        {
+          "note": "missing required arguments",
+          "outcome": "tool-error",
+          "message": "Invalid tool input: artifact: Invalid input: expected object, received undefined; reviewDigest: Invalid input: expected string, received undefined; integrationId: Invalid input: expected string, recei"
+        }
+      ]
+    },
+    "gencreator_analyze_performance": {
+      "valid": "success",
+      "samples": 5,
+      "medianMs": 6,
+      "maxMs": 13,
+      "approxTokens": 224,
+      "invalid": [
+        {
+          "note": "missing required arguments",
+          "outcome": "tool-error",
+          "message": "Invalid tool input: rows: Invalid input: expected array, received undefined"
+        }
+      ]
+    },
+    "gencreator_check_draft": {
+      "valid": "success",
+      "samples": 5,
+      "medianMs": 4,
+      "maxMs": 11,
+      "approxTokens": 235,
+      "invalid": [
+        {
+          "note": "missing required arguments",
+          "outcome": "tool-error",
+          "message": "Invalid tool input: source: Invalid input: expected string, received undefined; draft: Invalid input: expected string, received undefined"
+        }
+      ]
+    },
+    "gencreator_import_native_edition": {
+      "valid": "success",
+      "samples": 5,
+      "medianMs": 6,
+      "maxMs": 8,
+      "approxTokens": 1530,
+      "invalid": [
+        {
+          "note": "missing required arguments",
+          "outcome": "tool-error",
+          "message": "Invalid tool input: edition: Invalid input: expected object, received undefined; context: Invalid input: expected object, received undefined"
+        }
+      ]
+    },
+    "gencreator_integration_catalog": {
+      "valid": "success",
+      "samples": 5,
+      "medianMs": 3,
+      "maxMs": 6,
+      "approxTokens": 1600,
+      "invalid": []
+    },
+    "gencreator_inspect_launch": {
+      "valid": "success",
+      "samples": 5,
+      "medianMs": 5,
+      "maxMs": 9,
+      "approxTokens": 475,
+      "invalid": [
+        {
+          "note": "missing required arguments",
+          "outcome": "tool-error",
+          "message": "input: missing schema"
+        }
+      ]
+    },
+    "gencreator_compile_launch": {
+      "valid": "success",
+      "samples": 5,
+      "medianMs": 5,
+      "maxMs": 7,
+      "approxTokens": 5724,
+      "invalid": [
+        {
+          "note": "missing required arguments",
+          "outcome": "tool-error",
+          "message": "input: missing schema"
+        }
+      ]
+    },
+    "gencreator_export_launch": {
+      "valid": "success",
+      "samples": 5,
+      "medianMs": 4,
+      "maxMs": 6,
+      "approxTokens": 5837,
+      "invalid": [
+        {
+          "note": "missing required arguments",
+          "outcome": "tool-error",
+          "message": "input: missing launch"
+        }
+      ]
+    },
+    "gencreator_measure_launch": {
+      "valid": "success",
+      "samples": 5,
+      "medianMs": 3,
+      "maxMs": 9,
+      "approxTokens": 447,
+      "invalid": [
+        {
+          "note": "missing required arguments",
+          "outcome": "tool-error",
+          "message": "input: missing packId"
+        }
+      ]
+    },
+    "gencreator.get_pack": {
+      "valid": "refused",
+      "status": 200,
+      "message": "Managed GenCreator capabilities are not ready. The sovereign local workflow remains available.",
+      "invalid": []
+    },
+    "gencreator.create_mission": {
+      "valid": "refused",
+      "status": 200,
+      "message": "Managed GenCreator capabilities are not ready. The sovereign local workflow remains available.",
+      "invalid": []
+    },
+    "gencreator.compile_mission": {
+      "valid": "refused",
+      "status": 200,
+      "message": "Managed GenCreator capabilities are not ready. The sovereign local workflow remains available.",
+      "invalid": []
+    },
+    "gencreator.review_artifact": {
+      "valid": "refused",
+      "status": 200,
+      "message": "Managed GenCreator capabilities are not ready. The sovereign local workflow remains available.",
+      "invalid": []
+    },
+    "gencreator.export_mission": {
+      "valid": "refused",
+      "status": 200,
+      "message": "Managed GenCreator capabilities are not ready. The sovereign local workflow remains available.",
+      "invalid": []
+    },
+    "gencreator.prepare_publication": {
+      "valid": "refused",
+      "status": 200,
+      "message": "Managed GenCreator capabilities are not ready. The sovereign local workflow remains available.",
+      "invalid": []
+    },
+    "gencreator.get_creator_profile": {
+      "valid": "success",
+      "samples": 5,
+      "medianMs": 4,
+      "maxMs": 28,
+      "approxTokens": 838,
+      "invalid": []
+    },
+    "gencreator.run_readiness_diagnostic": {
+      "valid": "success",
+      "samples": 5,
+      "medianMs": 5,
+      "maxMs": 33,
+      "approxTokens": 3559,
+      "invalid": [
+        {
+          "note": "creatorType has the wrong type",
+          "outcome": "tool-error",
+          "message": "Invalid input for gencreator.run_readiness_diagnostic. creatorType must be a string. Accepted arguments: creatorType, primaryOutput, maturity, bottleneck, supportMode, artifactState, toolState, revenu"
+        }
+      ]
+    },
+    "gencreator.generate_creation_engine_packet": {
+      "valid": "success",
+      "samples": 5,
+      "medianMs": 7,
+      "maxMs": 18,
+      "approxTokens": 22925,
+      "invalid": [
+        {
+          "note": "missing required arguments",
+          "outcome": "tool-error",
+          "message": "Invalid input for gencreator.generate_creation_engine_packet. Send idea (non-empty string). Accepted arguments: idea, creatorContext, signal, mode, support, lens."
+        }
+      ]
+    },
+    "gencreator.generate_creator_intelligence_system": {
+      "valid": "success",
+      "samples": 5,
+      "medianMs": 6,
+      "maxMs": 12,
+      "approxTokens": 6780,
+      "invalid": [
+        {
+          "note": "missing required arguments",
+          "outcome": "tool-error",
+          "message": "Invalid input for gencreator.generate_creator_intelligence_system. Send sourceSignal (non-empty string). Accepted arguments: creatorName, sourceSignal, creatorContext, audience, offerName, mode, prima"
+        }
+      ]
+    },
+    "gencreator.generate_product_offer_system": {
+      "valid": "success",
+      "samples": 5,
+      "medianMs": 5,
+      "maxMs": 7,
+      "approxTokens": 9654,
+      "invalid": [
+        {
+          "note": "missing required arguments",
+          "outcome": "tool-error",
+          "message": "Invalid input for gencreator.generate_product_offer_system. Send sourceSignal (non-empty string). Accepted arguments: creatorName, sourceSignal, creatorContext, audience, offerName, focus, proofState,"
+        }
+      ]
+    },
+    "gencreator.generate_activation_plan": {
+      "valid": "success",
+      "samples": 5,
+      "medianMs": 4,
+      "maxMs": 5,
+      "approxTokens": 6674,
+      "invalid": [
+        {
+          "note": "audience has the wrong type",
+          "outcome": "tool-error",
+          "message": "Invalid input for gencreator.generate_activation_plan. audience must be a string. Accepted arguments: audience, constraint, intensity, creation, include."
+        }
+      ]
+    },
+    "gencreator.generate_learning_path": {
+      "valid": "success",
+      "samples": 5,
+      "medianMs": 4,
+      "maxMs": 4,
+      "approxTokens": 6818,
+      "invalid": [
+        {
+          "note": "stage has the wrong type",
+          "outcome": "tool-error",
+          "message": "Invalid input for gencreator.generate_learning_path. stage must be a string. Accepted arguments: stage, goal, artifactState, supportMode, timeBudget, creatorContext."
+        }
+      ]
+    },
+    "gencreator.generate_community_proof_loop": {
+      "valid": "success",
+      "samples": 5,
+      "medianMs": 4,
+      "maxMs": 9,
+      "approxTokens": 4710,
+      "invalid": [
+        {
+          "note": "artifactTitle has the wrong type",
+          "outcome": "tool-error",
+          "message": "Invalid input for gencreator.generate_community_proof_loop. artifactTitle must be a string. Accepted arguments: artifactTitle, artifactSummary, artifactType, decisionNeed, proofLevel, stage, supportIn"
+        }
+      ]
+    },
+    "gencreator.generate_community_os": {
+      "valid": "success",
+      "samples": 5,
+      "medianMs": 6,
+      "maxMs": 12,
+      "approxTokens": 15497,
+      "invalid": [
+        {
+          "note": "creatorName has the wrong type",
+          "outcome": "tool-error",
+          "message": "Invalid input for gencreator.generate_community_os. creatorName must be a string. Accepted arguments: creatorName, artifactTitle, artifactSummary, audience, offerName, sourceCredit, stage, decisionNee"
+        }
+      ]
+    },
+    "gencreator.generate_creator_vault_state": {
+      "valid": "success",
+      "samples": 5,
+      "medianMs": 4,
+      "maxMs": 9,
+      "approxTokens": 4912,
+      "invalid": [
+        {
+          "note": "creatorName has the wrong type",
+          "outcome": "tool-error",
+          "message": "Invalid input for gencreator.generate_creator_vault_state. creatorName must be a string. Accepted arguments: creatorName, artifactTitle, artifactSummary, audience, offerName, voiceRule, proofNote, sou"
+        }
+      ]
+    },
+    "gencreator.find_outlier_content": {
+      "valid": "success",
+      "samples": 5,
+      "medianMs": 4,
+      "maxMs": 7,
+      "approxTokens": 1045,
+      "invalid": [
+        {
+          "note": "videos has the wrong type",
+          "outcome": "tool-error",
+          "message": "Invalid input for gencreator.find_outlier_content. videos must be a list of objects. Accepted arguments: videos."
+        }
+      ]
+    },
+    "gencreator.decode_hook": {
+      "valid": "success",
+      "samples": 5,
+      "medianMs": 3,
+      "maxMs": 8,
+      "approxTokens": 327,
+      "invalid": [
+        {
+          "note": "missing required arguments",
+          "outcome": "tool-error",
+          "message": "Invalid input for gencreator.decode_hook. Send text (non-empty string). Accepted arguments: text."
+        }
+      ]
+    },
+    "gencreator.generate_campaign_pack": {
+      "valid": "success",
+      "samples": 5,
+      "medianMs": 3,
+      "maxMs": 4,
+      "approxTokens": 6917,
+      "invalid": [
+        {
+          "note": "missing required arguments",
+          "outcome": "tool-error",
+          "message": "Invalid input for gencreator.generate_campaign_pack. Send idea (non-empty string). Accepted arguments: idea, creatorName, sourceTitle, offerName, targetUrl, audience, campaignGoal, proofState, primary"
+        }
+      ]
+    },
+    "gencreator.generate_brand_social_packet": {
+      "valid": "success",
+      "samples": 5,
+      "medianMs": 4,
+      "maxMs": 6,
+      "approxTokens": 3241,
+      "invalid": [
+        {
+          "note": "missing required arguments",
+          "outcome": "tool-error",
+          "message": "Invalid input for gencreator.generate_brand_social_packet. Send sourceSignal (non-empty string). Accepted arguments: sourceSignal, primaryChannel, intent, proofState, offerName, audience."
+        }
+      ]
+    },
+    "gencreator.generate_eve_command_center": {
+      "valid": "success",
+      "samples": 5,
+      "medianMs": 3,
+      "maxMs": 4,
+      "approxTokens": 6384,
+      "invalid": [
+        {
+          "note": "artifactType has the wrong type",
+          "outcome": "tool-error",
+          "message": "Invalid input for gencreator.generate_eve_command_center. artifactType must be a string. Accepted arguments: artifactType, stage, constraint, toolMode, supportPath."
+        }
+      ]
+    },
+    "gencreator.prepare_postiz_schedule": {
+      "valid": "success",
+      "samples": 5,
+      "medianMs": 3,
+      "maxMs": 7,
+      "approxTokens": 1897,
+      "invalid": [
+        {
+          "note": "missing required arguments",
+          "outcome": "tool-error",
+          "message": "Invalid input for gencreator.prepare_postiz_schedule. Send idea (non-empty string). Accepted arguments: idea."
+        }
+      ]
+    },
+    "gencreator.request_approval": {
+      "valid": "success",
+      "samples": 5,
+      "medianMs": 4,
+      "maxMs": 11,
+      "approxTokens": 131,
+      "invalid": [
+        {
+          "note": "missing required arguments",
+          "outcome": "tool-error",
+          "message": "Invalid input for gencreator.request_approval. Send action (non-empty string). Accepted arguments: action, mode, payload."
+        }
+      ]
+    }
+  },
+  "checks": [
+    {
+      "id": "protocol.2025-06-18",
+      "status": "pass",
+      "detail": "negotiated 2025-06-18"
+    },
+    {
+      "id": "protocol.2025-11-25",
+      "status": "pass",
+      "detail": "negotiated 2025-11-25"
+    },
+    {
+      "id": "protocol.2026-07-28",
+      "status": "pass",
+      "detail": "server/discover lists it"
+    },
+    {
+      "id": "protocol.unsupported-refused",
+      "status": "pass",
+      "detail": "HTTP 400, protocol-error"
+    },
+    {
+      "id": "list.tools",
+      "status": "pass",
+      "detail": "44 tools, HTTP 200"
+    },
+    {
+      "id": "list.unique-names",
+      "status": "pass",
+      "detail": "44 unique of 44"
+    },
+    {
+      "id": "list.descriptions",
+      "status": "pass",
+      "detail": "all present"
+    },
+    {
+      "id": "list.input-schemas",
+      "status": "pass",
+      "detail": "all present"
+    },
+    {
+      "id": "list.annotations",
+      "status": "pass",
+      "detail": "all present"
+    },
+    {
+      "id": "list.titles",
+      "status": "pass",
+      "detail": "all present"
+    },
+    {
+      "id": "list.description-length",
+      "status": "pass",
+      "detail": "all present"
+    },
+    {
+      "id": "list.size",
+      "status": "pass",
+      "detail": "about 18721 tokens"
+    },
+    {
+      "id": "calls.coverage",
+      "status": "pass",
+      "detail": "all present"
+    },
+    {
+      "id": "calls.listed",
+      "status": "pass",
+      "detail": "all present"
+    },
+    {
+      "id": "tool.gencreator_prepare_revision.valid",
+      "status": "pass",
+      "detail": "success"
+    },
+    {
+      "id": "tool.gencreator_prepare_revision.size",
+      "status": "pass",
+      "detail": "about 4046 tokens"
+    },
+    {
+      "id": "tool.gencreator_prepare_revision.invalid.1",
+      "status": "pass",
+      "detail": "missing required arguments: tool-error"
+    },
+    {
+      "id": "tool.gencreator_preview_revision.valid",
+      "status": "pass",
+      "detail": "success"
+    },
+    {
+      "id": "tool.gencreator_preview_revision.size",
+      "status": "pass",
+      "detail": "about 3970 tokens"
+    },
+    {
+      "id": "tool.gencreator_preview_revision.invalid.1",
+      "status": "pass",
+      "detail": "missing required arguments: tool-error"
+    },
+    {
+      "id": "tool.gencreator_apply_revision.valid",
+      "status": "pass",
+      "detail": "success"
+    },
+    {
+      "id": "tool.gencreator_apply_revision.size",
+      "status": "pass",
+      "detail": "about 6182 tokens"
+    },
+    {
+      "id": "tool.gencreator_apply_revision.invalid.1",
+      "status": "pass",
+      "detail": "missing required arguments: tool-error"
+    },
+    {
+      "id": "tool.gencreator_get_director_lesson.valid",
+      "status": "pass",
+      "detail": "success"
+    },
+    {
+      "id": "tool.gencreator_get_director_lesson.size",
+      "status": "pass",
+      "detail": "about 1453 tokens"
+    },
+    {
+      "id": "tool.gencreator_get_director_lesson.invalid.1",
+      "status": "pass",
+      "detail": "shot has the wrong type: tool-error"
+    },
+    {
+      "id": "tool.gencreator_agency_recipes.valid",
+      "status": "pass",
+      "detail": "success"
+    },
+    {
+      "id": "tool.gencreator_agency_recipes.size",
+      "status": "pass",
+      "detail": "about 1407 tokens"
+    },
+    {
+      "id": "tool.gencreator_prepare_agency_packet.valid",
+      "status": "pass",
+      "detail": "success"
+    },
+    {
+      "id": "tool.gencreator_prepare_agency_packet.size",
+      "status": "pass",
+      "detail": "about 4906 tokens"
+    },
+    {
+      "id": "tool.gencreator_prepare_agency_packet.invalid.1",
+      "status": "pass",
+      "detail": "missing required arguments: tool-error"
+    },
+    {
+      "id": "tool.gencreator_validate_agency_drafts.valid",
+      "status": "pass",
+      "detail": "success"
+    },
+    {
+      "id": "tool.gencreator_validate_agency_drafts.size",
+      "status": "pass",
+      "detail": "about 1245 tokens"
+    },
+    {
+      "id": "tool.gencreator_validate_agency_drafts.invalid.1",
+      "status": "pass",
+      "detail": "missing required arguments: tool-error"
+    },
+    {
+      "id": "tool.gencreator_prepare_peer_review.valid",
+      "status": "pass",
+      "detail": "success"
+    },
+    {
+      "id": "tool.gencreator_prepare_peer_review.size",
+      "status": "pass",
+      "detail": "about 1316 tokens"
+    },
+    {
+      "id": "tool.gencreator_prepare_peer_review.invalid.1",
+      "status": "pass",
+      "detail": "missing required arguments: tool-error"
+    },
+    {
+      "id": "tool.gencreator_record_peer_feedback.valid",
+      "status": "pass",
+      "detail": "success"
+    },
+    {
+      "id": "tool.gencreator_record_peer_feedback.size",
+      "status": "pass",
+      "detail": "about 370 tokens"
+    },
+    {
+      "id": "tool.gencreator_record_peer_feedback.invalid.1",
+      "status": "pass",
+      "detail": "missing required arguments: tool-error"
+    },
+    {
+      "id": "tool.gencreator_compile_campaign.valid",
+      "status": "pass",
+      "detail": "success"
+    },
+    {
+      "id": "tool.gencreator_compile_campaign.size",
+      "status": "pass",
+      "detail": "about 1009 tokens"
+    },
+    {
+      "id": "tool.gencreator_compile_campaign.invalid.1",
+      "status": "pass",
+      "detail": "missing required arguments: tool-error"
+    },
+    {
+      "id": "tool.gencreator_render_website.valid",
+      "status": "pass",
+      "detail": "success"
+    },
+    {
+      "id": "tool.gencreator_render_website.size",
+      "status": "pass",
+      "detail": "about 930 tokens"
+    },
+    {
+      "id": "tool.gencreator_render_website.invalid.1",
+      "status": "pass",
+      "detail": "missing required arguments: tool-error"
+    },
+    {
+      "id": "tool.gencreator_review_export.valid",
+      "status": "pass",
+      "detail": "success"
+    },
+    {
+      "id": "tool.gencreator_review_export.size",
+      "status": "pass",
+      "detail": "about 351 tokens"
+    },
+    {
+      "id": "tool.gencreator_review_export.invalid.1",
+      "status": "pass",
+      "detail": "missing required arguments: tool-error"
+    },
+    {
+      "id": "tool.gencreator_prepare_postiz_draft.valid",
+      "status": "pass",
+      "detail": "success"
+    },
+    {
+      "id": "tool.gencreator_prepare_postiz_draft.size",
+      "status": "pass",
+      "detail": "about 394 tokens"
+    },
+    {
+      "id": "tool.gencreator_prepare_postiz_draft.invalid.1",
+      "status": "pass",
+      "detail": "missing required arguments: tool-error"
+    },
+    {
+      "id": "tool.gencreator_analyze_performance.valid",
+      "status": "pass",
+      "detail": "success"
+    },
+    {
+      "id": "tool.gencreator_analyze_performance.size",
+      "status": "pass",
+      "detail": "about 224 tokens"
+    },
+    {
+      "id": "tool.gencreator_analyze_performance.invalid.1",
+      "status": "pass",
+      "detail": "missing required arguments: tool-error"
+    },
+    {
+      "id": "tool.gencreator_check_draft.valid",
+      "status": "pass",
+      "detail": "success"
+    },
+    {
+      "id": "tool.gencreator_check_draft.size",
+      "status": "pass",
+      "detail": "about 235 tokens"
+    },
+    {
+      "id": "tool.gencreator_check_draft.invalid.1",
+      "status": "pass",
+      "detail": "missing required arguments: tool-error"
+    },
+    {
+      "id": "tool.gencreator_import_native_edition.valid",
+      "status": "pass",
+      "detail": "success"
+    },
+    {
+      "id": "tool.gencreator_import_native_edition.size",
+      "status": "pass",
+      "detail": "about 1530 tokens"
+    },
+    {
+      "id": "tool.gencreator_import_native_edition.invalid.1",
+      "status": "pass",
+      "detail": "missing required arguments: tool-error"
+    },
+    {
+      "id": "tool.gencreator_integration_catalog.valid",
+      "status": "pass",
+      "detail": "success"
+    },
+    {
+      "id": "tool.gencreator_integration_catalog.size",
+      "status": "pass",
+      "detail": "about 1600 tokens"
+    },
+    {
+      "id": "tool.gencreator_inspect_launch.valid",
+      "status": "pass",
+      "detail": "success"
+    },
+    {
+      "id": "tool.gencreator_inspect_launch.size",
+      "status": "pass",
+      "detail": "about 475 tokens"
+    },
+    {
+      "id": "tool.gencreator_inspect_launch.invalid.1",
+      "status": "pass",
+      "detail": "missing required arguments: tool-error"
+    },
+    {
+      "id": "tool.gencreator_compile_launch.valid",
+      "status": "pass",
+      "detail": "success"
+    },
+    {
+      "id": "tool.gencreator_compile_launch.size",
+      "status": "pass",
+      "detail": "about 5724 tokens"
+    },
+    {
+      "id": "tool.gencreator_compile_launch.invalid.1",
+      "status": "pass",
+      "detail": "missing required arguments: tool-error"
+    },
+    {
+      "id": "tool.gencreator_export_launch.valid",
+      "status": "pass",
+      "detail": "success"
+    },
+    {
+      "id": "tool.gencreator_export_launch.size",
+      "status": "pass",
+      "detail": "about 5837 tokens"
+    },
+    {
+      "id": "tool.gencreator_export_launch.invalid.1",
+      "status": "pass",
+      "detail": "missing required arguments: tool-error"
+    },
+    {
+      "id": "tool.gencreator_measure_launch.valid",
+      "status": "pass",
+      "detail": "success"
+    },
+    {
+      "id": "tool.gencreator_measure_launch.size",
+      "status": "pass",
+      "detail": "about 447 tokens"
+    },
+    {
+      "id": "tool.gencreator_measure_launch.invalid.1",
+      "status": "pass",
+      "detail": "missing required arguments: tool-error"
+    },
+    {
+      "id": "tool.gencreator.get_pack.refusal",
+      "status": "pass",
+      "detail": "tool-error: Managed GenCreator capabilities are not ready. The sovereign local workflow remains available."
+    },
+    {
+      "id": "tool.gencreator.create_mission.refusal",
+      "status": "pass",
+      "detail": "tool-error: Managed GenCreator capabilities are not ready. The sovereign local workflow remains available."
+    },
+    {
+      "id": "tool.gencreator.compile_mission.refusal",
+      "status": "pass",
+      "detail": "tool-error: Managed GenCreator capabilities are not ready. The sovereign local workflow remains available."
+    },
+    {
+      "id": "tool.gencreator.review_artifact.refusal",
+      "status": "pass",
+      "detail": "tool-error: Managed GenCreator capabilities are not ready. The sovereign local workflow remains available."
+    },
+    {
+      "id": "tool.gencreator.export_mission.refusal",
+      "status": "pass",
+      "detail": "tool-error: Managed GenCreator capabilities are not ready. The sovereign local workflow remains available."
+    },
+    {
+      "id": "tool.gencreator.prepare_publication.refusal",
+      "status": "pass",
+      "detail": "tool-error: Managed GenCreator capabilities are not ready. The sovereign local workflow remains available."
+    },
+    {
+      "id": "tool.gencreator.get_creator_profile.valid",
+      "status": "pass",
+      "detail": "success"
+    },
+    {
+      "id": "tool.gencreator.get_creator_profile.size",
+      "status": "pass",
+      "detail": "about 838 tokens"
+    },
+    {
+      "id": "tool.gencreator.run_readiness_diagnostic.valid",
+      "status": "pass",
+      "detail": "success"
+    },
+    {
+      "id": "tool.gencreator.run_readiness_diagnostic.size",
+      "status": "pass",
+      "detail": "about 3559 tokens"
+    },
+    {
+      "id": "tool.gencreator.run_readiness_diagnostic.invalid.1",
+      "status": "pass",
+      "detail": "creatorType has the wrong type: tool-error"
+    },
+    {
+      "id": "tool.gencreator.generate_creation_engine_packet.valid",
+      "status": "pass",
+      "detail": "success"
+    },
+    {
+      "id": "tool.gencreator.generate_creation_engine_packet.size",
+      "status": "pass",
+      "detail": "about 22925 tokens"
+    },
+    {
+      "id": "tool.gencreator.generate_creation_engine_packet.invalid.1",
+      "status": "pass",
+      "detail": "missing required arguments: tool-error"
+    },
+    {
+      "id": "tool.gencreator.generate_creator_intelligence_system.valid",
+      "status": "pass",
+      "detail": "success"
+    },
+    {
+      "id": "tool.gencreator.generate_creator_intelligence_system.size",
+      "status": "pass",
+      "detail": "about 6780 tokens"
+    },
+    {
+      "id": "tool.gencreator.generate_creator_intelligence_system.invalid.1",
+      "status": "pass",
+      "detail": "missing required arguments: tool-error"
+    },
+    {
+      "id": "tool.gencreator.generate_product_offer_system.valid",
+      "status": "pass",
+      "detail": "success"
+    },
+    {
+      "id": "tool.gencreator.generate_product_offer_system.size",
+      "status": "pass",
+      "detail": "about 9654 tokens"
+    },
+    {
+      "id": "tool.gencreator.generate_product_offer_system.invalid.1",
+      "status": "pass",
+      "detail": "missing required arguments: tool-error"
+    },
+    {
+      "id": "tool.gencreator.generate_activation_plan.valid",
+      "status": "pass",
+      "detail": "success"
+    },
+    {
+      "id": "tool.gencreator.generate_activation_plan.size",
+      "status": "pass",
+      "detail": "about 6674 tokens"
+    },
+    {
+      "id": "tool.gencreator.generate_activation_plan.invalid.1",
+      "status": "pass",
+      "detail": "audience has the wrong type: tool-error"
+    },
+    {
+      "id": "tool.gencreator.generate_learning_path.valid",
+      "status": "pass",
+      "detail": "success"
+    },
+    {
+      "id": "tool.gencreator.generate_learning_path.size",
+      "status": "pass",
+      "detail": "about 6818 tokens"
+    },
+    {
+      "id": "tool.gencreator.generate_learning_path.invalid.1",
+      "status": "pass",
+      "detail": "stage has the wrong type: tool-error"
+    },
+    {
+      "id": "tool.gencreator.generate_community_proof_loop.valid",
+      "status": "pass",
+      "detail": "success"
+    },
+    {
+      "id": "tool.gencreator.generate_community_proof_loop.size",
+      "status": "pass",
+      "detail": "about 4710 tokens"
+    },
+    {
+      "id": "tool.gencreator.generate_community_proof_loop.invalid.1",
+      "status": "pass",
+      "detail": "artifactTitle has the wrong type: tool-error"
+    },
+    {
+      "id": "tool.gencreator.generate_community_os.valid",
+      "status": "pass",
+      "detail": "success"
+    },
+    {
+      "id": "tool.gencreator.generate_community_os.size",
+      "status": "pass",
+      "detail": "about 15497 tokens"
+    },
+    {
+      "id": "tool.gencreator.generate_community_os.invalid.1",
+      "status": "pass",
+      "detail": "creatorName has the wrong type: tool-error"
+    },
+    {
+      "id": "tool.gencreator.generate_creator_vault_state.valid",
+      "status": "pass",
+      "detail": "success"
+    },
+    {
+      "id": "tool.gencreator.generate_creator_vault_state.size",
+      "status": "pass",
+      "detail": "about 4912 tokens"
+    },
+    {
+      "id": "tool.gencreator.generate_creator_vault_state.invalid.1",
+      "status": "pass",
+      "detail": "creatorName has the wrong type: tool-error"
+    },
+    {
+      "id": "tool.gencreator.find_outlier_content.valid",
+      "status": "pass",
+      "detail": "success"
+    },
+    {
+      "id": "tool.gencreator.find_outlier_content.size",
+      "status": "pass",
+      "detail": "about 1045 tokens"
+    },
+    {
+      "id": "tool.gencreator.find_outlier_content.invalid.1",
+      "status": "pass",
+      "detail": "videos has the wrong type: tool-error"
+    },
+    {
+      "id": "tool.gencreator.decode_hook.valid",
+      "status": "pass",
+      "detail": "success"
+    },
+    {
+      "id": "tool.gencreator.decode_hook.size",
+      "status": "pass",
+      "detail": "about 327 tokens"
+    },
+    {
+      "id": "tool.gencreator.decode_hook.invalid.1",
+      "status": "pass",
+      "detail": "missing required arguments: tool-error"
+    },
+    {
+      "id": "tool.gencreator.generate_campaign_pack.valid",
+      "status": "pass",
+      "detail": "success"
+    },
+    {
+      "id": "tool.gencreator.generate_campaign_pack.size",
+      "status": "pass",
+      "detail": "about 6917 tokens"
+    },
+    {
+      "id": "tool.gencreator.generate_campaign_pack.invalid.1",
+      "status": "pass",
+      "detail": "missing required arguments: tool-error"
+    },
+    {
+      "id": "tool.gencreator.generate_brand_social_packet.valid",
+      "status": "pass",
+      "detail": "success"
+    },
+    {
+      "id": "tool.gencreator.generate_brand_social_packet.size",
+      "status": "pass",
+      "detail": "about 3241 tokens"
+    },
+    {
+      "id": "tool.gencreator.generate_brand_social_packet.invalid.1",
+      "status": "pass",
+      "detail": "missing required arguments: tool-error"
+    },
+    {
+      "id": "tool.gencreator.generate_eve_command_center.valid",
+      "status": "pass",
+      "detail": "success"
+    },
+    {
+      "id": "tool.gencreator.generate_eve_command_center.size",
+      "status": "pass",
+      "detail": "about 6384 tokens"
+    },
+    {
+      "id": "tool.gencreator.generate_eve_command_center.invalid.1",
+      "status": "pass",
+      "detail": "artifactType has the wrong type: tool-error"
+    },
+    {
+      "id": "tool.gencreator.prepare_postiz_schedule.valid",
+      "status": "pass",
+      "detail": "success"
+    },
+    {
+      "id": "tool.gencreator.prepare_postiz_schedule.size",
+      "status": "pass",
+      "detail": "about 1897 tokens"
+    },
+    {
+      "id": "tool.gencreator.prepare_postiz_schedule.invalid.1",
+      "status": "pass",
+      "detail": "missing required arguments: tool-error"
+    },
+    {
+      "id": "tool.gencreator.request_approval.valid",
+      "status": "pass",
+      "detail": "success"
+    },
+    {
+      "id": "tool.gencreator.request_approval.size",
+      "status": "pass",
+      "detail": "about 131 tokens"
+    },
+    {
+      "id": "tool.gencreator.request_approval.invalid.1",
+      "status": "pass",
+      "detail": "missing required arguments: tool-error"
+    },
+    {
+      "id": "error.unknown-tool",
+      "status": "pass",
+      "detail": "protocol-error: Unknown tool."
+    },
+    {
+      "id": "transport.wrong-accept",
+      "status": "pass",
+      "detail": "HTTP 406"
+    },
+    {
+      "id": "transport.bad-origin",
+      "status": "pass",
+      "detail": "HTTP 403; the spec requires 403"
+    },
+    {
+      "id": "transport.oversized-body",
+      "status": "warn",
+      "detail": "HTTP 400 for 262214 bytes"
+    },
+    {
+      "id": "manifest./api/mcp/manifest",
+      "status": "pass",
+      "detail": "44 names match"
+    },
+    {
+      "id": "first-call",
+      "status": "pass",
+      "detail": "gencreator_integration_catalog: success"
+    },
+    {
+      "id": "sdk.legacy",
+      "status": "pass",
+      "detail": "44 tools, all valid calls succeeded"
+    },
+    {
+      "id": "sdk.2026-07-28",
+      "status": "pass",
+      "detail": "44 tools, all valid calls succeeded"
+    }
+  ]
+}
