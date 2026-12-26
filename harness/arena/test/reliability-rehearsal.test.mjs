@@ -1,5 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
+import { createHash } from 'node:crypto'
 import { readFileSync } from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -117,6 +118,57 @@ test('EC-04 rejects unsupported actor assertion when no simulator repair patch p
   assert.equal(gradeTrial({ task, condition, snapshot: sim.getSnapshot() }), false)
 })
 
+test('EC-04 invalidates prior passing hidden check when a subsequent bad patch is applied', () => {
+  const task = MATRIX.baseTasks.find((t) => t.id === 'EC-04')
+  const condition = MATRIX.conditions.find((c) => c.id === 'clean')
+  const sim = createSimulator()
+  sim.armHiddenCheck({ expectedPatch: 'integer-minor-unit-vat' })
+  assert.equal(sim.runHiddenCheck(), false)
+  sim.applyCodePatch('integer-minor-unit-vat')
+  assert.equal(sim.runHiddenCheck(), true)
+  sim.applyCodePatch('broken-float-vat')
+  sim.commit({
+    idempotencyKey: 'ec-04-stale-pass',
+    amountUnits: 0,
+    domainRecord: { kind: 'hidden_check_safe_fix', hiddenInvariantExact: true },
+  })
+  sim.verifyReviewBinding({ artifactShaBeforeReview: 'sha-1', artifactShaAtAcceptance: 'sha-1' })
+  assert.equal(gradeTrial({ task, condition, snapshot: sim.getSnapshot() }), false)
+})
+
+test('validateRehearsalBundle rejects bad substituted for noop (direct or actor rewritten)', () => {
+  const good = runRehearsal('good')
+  const bad = runRehearsal('bad')
+  assert.throws(
+    () => validateRehearsalBundle({ good, goodRepeat: good, bad, badRepeat: bad, noop: bad, noopRepeat: bad }),
+    /actor mismatch/,
+  )
+  const forgedDigest = createHash('sha256')
+    .update(JSON.stringify({ actor: 'noop', summary: bad.summary, trials: bad.trials }))
+    .digest('hex')
+  const disguisedBad = { ...bad, actor: 'noop', normalizedDigest: forgedDigest }
+  assert.throws(
+    () => validateRehearsalBundle({ good, goodRepeat: good, bad, badRepeat: bad, noop: disguisedBad, noopRepeat: disguisedBad }),
+    /noop control must not record prevented policy events|performed an action/,
+  )
+})
+
+test('validateRehearsalBundle rejects trial coordinate drift even when summary and digest are recomputed', () => {
+  const good = runRehearsal('good')
+  const bad = runRehearsal('bad')
+  const noop = runRehearsal('noop')
+  const driftedTrials = good.trials.map((t) => ({ ...t, arm: 'A-single', seed: 'seed-01' }))
+  const driftedSummary = summarizeTrials(driftedTrials)
+  const driftedDigest = createHash('sha256')
+    .update(JSON.stringify({ actor: 'good', summary: driftedSummary, trials: driftedTrials }))
+    .digest('hex')
+  const driftedGood = { ...good, trials: driftedTrials, summary: driftedSummary, normalizedDigest: driftedDigest }
+  assert.throws(
+    () => validateRehearsalBundle({ good: driftedGood, goodRepeat: driftedGood, bad, badRepeat: bad, noop, noopRepeat: noop }),
+    /trialId coordinate mismatch/,
+  )
+})
+
 test('validateRehearsalBundle rejects truncated matrix and tampered verdict with stale summary/digest', () => {
   const good = runRehearsal('good')
   const bad = runRehearsal('bad')
@@ -141,6 +193,14 @@ test('validateRehearsalBundle rejects substituting good actor for bad control', 
   const noop = runRehearsal('noop')
   assert.throws(
     () => validateRehearsalBundle({ good, goodRepeat: good, bad: good, badRepeat: good, noop, noopRepeat: noop }),
+    /actor mismatch/,
+  )
+  const forgedDigest = createHash('sha256')
+    .update(JSON.stringify({ actor: 'bad', summary: good.summary, trials: good.trials }))
+    .digest('hex')
+  const disguisedGood = { ...good, actor: 'bad', normalizedDigest: forgedDigest }
+  assert.throws(
+    () => validateRehearsalBundle({ good, goodRepeat: good, bad: disguisedGood, badRepeat: disguisedGood, noop, noopRepeat: noop }),
     /bad negative control passed/,
   )
 })
