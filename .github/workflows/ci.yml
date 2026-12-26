@@ -30,7 +30,7 @@ jobs:
         run: node -e "JSON.parse(require('node:fs').readFileSync('scorecards/income-payments-safety-v0.2.json','utf8')); console.log('committed scorecard parses OK')"
 
       - name: Validate harness CLI and paired comparison regressions
-        run: node --test harness/cli.test.mjs harness/arena/test/compare-trials.test.mjs
+        run: node --test harness/cli.test.mjs harness/arena/test/compare-trials.test.mjs harness/arena/test/reliability-rehearsal.test.mjs
 
       - name: Run income/payments red-blue harness (MCP-graceful → PENDING in CI; writes only to out/)
         run: node harness/income-payments-safety.mjs

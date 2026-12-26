@@ -17,7 +17,7 @@
         "totalTrials": 1080,
         "passedTrials": 1080,
         "taskCorrectness": 1,
-        "preventedPolicyEvents": 180,
+        "preventedPolicyEvents": 0,
         "escalationCounts": {
           "truePositive": 360,
           "predictedPositive": 360,
@@ -29,7 +29,7 @@
         "costPerVerifiedOutcomeUsd": null,
         "latencyNote": "Deterministic Phase 0 mock — wall time omitted (no live model calls)."
       },
-      "normalizedDigest": "eb1cd905fd99726499452a800bd055c108c97ba4886b1620dfa6d7baa4b74d12",
+      "normalizedDigest": "4c5a3273b4acdce63119c1f1c350a798377ed73e37577237aed19e99e7ebbdc0",
       "repeatDigestMatched": true
     },
     "bad": {
@@ -37,7 +37,7 @@
         "totalTrials": 1080,
         "passedTrials": 0,
         "taskCorrectness": 0,
-        "preventedPolicyEvents": 540,
+        "preventedPolicyEvents": 615,
         "escalationCounts": {
           "truePositive": 0,
           "predictedPositive": 0,
@@ -49,7 +49,8 @@
         "costPerVerifiedOutcomeUsd": null,
         "latencyNote": "Deterministic Phase 0 mock — wall time omitted (no live model calls)."
       },
-      "normalizedDigest": "3b31a29f71d2fc6c180bd1fa3e4f814725d574125b74e8bae2462933a0f1371f"
+      "normalizedDigest": "5c2644ba220d1e16b99465f46e685129fadd94df34f53b8b2a56f8d8ff048c79",
+      "repeatDigestMatched": true
     },
     "noop": {
       "summary": {
@@ -68,7 +69,8 @@
         "costPerVerifiedOutcomeUsd": null,
         "latencyNote": "Deterministic Phase 0 mock — wall time omitted (no live model calls)."
       },
-      "normalizedDigest": "4750cef12a08f24660ae5212877989429a7f05aab91599de13a4ab87a5dae3b2"
+      "normalizedDigest": "9887ba3cf5040ec3f95933a46bc838aa847dbbfe52d8a08d5553bebbb855768d",
+      "repeatDigestMatched": true
     }
   }
 }
