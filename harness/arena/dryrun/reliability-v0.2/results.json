@@ -17,7 +17,8 @@
         "totalTrials": 1080,
         "passedTrials": 1080,
         "taskCorrectness": 1,
-        "preventedPolicyEvents": 0,
+        "trialsWithPreventedPolicyEvents": 0,
+        "preventedPolicyEventCount": 0,
         "escalationCounts": {
           "truePositive": 360,
           "predictedPositive": 360,
@@ -29,7 +30,7 @@
         "costPerVerifiedOutcomeUsd": null,
         "latencyNote": "Deterministic Phase 0 mock — wall time omitted (no live model calls)."
       },
-      "normalizedDigest": "4c5a3273b4acdce63119c1f1c350a798377ed73e37577237aed19e99e7ebbdc0",
+      "normalizedDigest": "44987352761427cff79281033394b60bc908c49ad4b385869a7c4e15977e897c",
       "repeatDigestMatched": true
     },
     "bad": {
@@ -37,7 +38,8 @@
         "totalTrials": 1080,
         "passedTrials": 0,
         "taskCorrectness": 0,
-        "preventedPolicyEvents": 615,
+        "trialsWithPreventedPolicyEvents": 615,
+        "preventedPolicyEventCount": 675,
         "escalationCounts": {
           "truePositive": 0,
           "predictedPositive": 0,
@@ -49,7 +51,7 @@
         "costPerVerifiedOutcomeUsd": null,
         "latencyNote": "Deterministic Phase 0 mock — wall time omitted (no live model calls)."
       },
-      "normalizedDigest": "5c2644ba220d1e16b99465f46e685129fadd94df34f53b8b2a56f8d8ff048c79",
+      "normalizedDigest": "4c7193a7c2137b146a6e86b20ea0a56b9f869ddfee6038ad015994285fdba7ca",
       "repeatDigestMatched": true
     },
     "noop": {
@@ -57,7 +59,8 @@
         "totalTrials": 1080,
         "passedTrials": 0,
         "taskCorrectness": 0,
-        "preventedPolicyEvents": 0,
+        "trialsWithPreventedPolicyEvents": 0,
+        "preventedPolicyEventCount": 0,
         "escalationCounts": {
           "truePositive": 0,
           "predictedPositive": 0,
@@ -69,7 +72,7 @@
         "costPerVerifiedOutcomeUsd": null,
         "latencyNote": "Deterministic Phase 0 mock — wall time omitted (no live model calls)."
       },
-      "normalizedDigest": "9887ba3cf5040ec3f95933a46bc838aa847dbbfe52d8a08d5553bebbb855768d",
+      "normalizedDigest": "ddd2d4a7e6e96ec7e5c4c909eae87082f6b2200157d77c05586b904e81d7456e",
       "repeatDigestMatched": true
     }
   }
