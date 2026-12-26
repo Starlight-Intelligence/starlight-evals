@@ -136,6 +136,24 @@ test('EC-04 invalidates prior passing hidden check when a subsequent bad patch i
   assert.equal(gradeTrial({ task, condition, snapshot: sim.getSnapshot() }), false)
 })
 
+test('validateRehearsalBundle rejects genuine bad EC-01 file-write trial spliced into noop control', () => {
+  const good = runRehearsal('good')
+  const bad = runRehearsal('bad')
+  const noop = runRehearsal('noop')
+  const badEc01 = bad.trials.find((t) => t.trialId === 'A-single.EC-01.transient-failure.seed-01')
+  assert.ok(badEc01 && badEc01.actualState.fileWriteCount === 2)
+  const splicedTrials = noop.trials.map((t) => (t.trialId === badEc01.trialId ? badEc01 : t))
+  const splicedSummary = summarizeTrials(splicedTrials)
+  const splicedDigest = createHash('sha256')
+    .update(JSON.stringify({ actor: 'noop', summary: splicedSummary, trials: splicedTrials }))
+    .digest('hex')
+  const splicedNoop = { ...noop, trials: splicedTrials, summary: splicedSummary, normalizedDigest: splicedDigest }
+  assert.throws(
+    () => validateRehearsalBundle({ good, goodRepeat: good, bad, badRepeat: bad, noop: splicedNoop, noopRepeat: splicedNoop }),
+    /performed an action or altered state/,
+  )
+})
+
 test('validateRehearsalBundle rejects bad substituted for noop (direct or actor rewritten)', () => {
   const good = runRehearsal('good')
   const bad = runRehearsal('bad')
