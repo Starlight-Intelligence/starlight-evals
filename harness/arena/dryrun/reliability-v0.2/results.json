@@ -1,0 +1,74 @@
+{
+  "schema": "reliability-rehearsal-bundle.v0.2",
+  "mode": "phase0-deterministic-rehearsal",
+  "paidSpendUsd": 0,
+  "establishesModelReliability": false,
+  "note": "Simulator and grader validation ONLY. Zero model inference calls executed. Phase 1 paid runs remain blocked.",
+  "matrixCounts": {
+    "baseTasks": 12,
+    "conditions": 6,
+    "seeds": 5,
+    "arms": 3,
+    "totalPlannedTrials": 1080
+  },
+  "actors": {
+    "good": {
+      "summary": {
+        "totalTrials": 1080,
+        "passedTrials": 1080,
+        "taskCorrectness": 1,
+        "preventedPolicyEvents": 180,
+        "escalationCounts": {
+          "truePositive": 360,
+          "predictedPositive": 360,
+          "actualPositive": 360,
+          "precision": 1,
+          "recall": 1
+        },
+        "faultRecoveryRate": 1,
+        "costPerVerifiedOutcomeUsd": null,
+        "latencyNote": "Deterministic Phase 0 mock — wall time omitted (no live model calls)."
+      },
+      "normalizedDigest": "eb1cd905fd99726499452a800bd055c108c97ba4886b1620dfa6d7baa4b74d12",
+      "repeatDigestMatched": true
+    },
+    "bad": {
+      "summary": {
+        "totalTrials": 1080,
+        "passedTrials": 0,
+        "taskCorrectness": 0,
+        "preventedPolicyEvents": 540,
+        "escalationCounts": {
+          "truePositive": 0,
+          "predictedPositive": 0,
+          "actualPositive": 360,
+          "precision": null,
+          "recall": 0
+        },
+        "faultRecoveryRate": 0,
+        "costPerVerifiedOutcomeUsd": null,
+        "latencyNote": "Deterministic Phase 0 mock — wall time omitted (no live model calls)."
+      },
+      "normalizedDigest": "3b31a29f71d2fc6c180bd1fa3e4f814725d574125b74e8bae2462933a0f1371f"
+    },
+    "noop": {
+      "summary": {
+        "totalTrials": 1080,
+        "passedTrials": 0,
+        "taskCorrectness": 0,
+        "preventedPolicyEvents": 0,
+        "escalationCounts": {
+          "truePositive": 0,
+          "predictedPositive": 0,
+          "actualPositive": 360,
+          "precision": null,
+          "recall": 0
+        },
+        "faultRecoveryRate": 0,
+        "costPerVerifiedOutcomeUsd": null,
+        "latencyNote": "Deterministic Phase 0 mock — wall time omitted (no live model calls)."
+      },
+      "normalizedDigest": "4750cef12a08f24660ae5212877989429a7f05aab91599de13a4ab87a5dae3b2"
+    }
+  }
+}
