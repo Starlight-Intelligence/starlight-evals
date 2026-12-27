@@ -1,0 +1,79 @@
+{
+  "schema": "reliability-rehearsal-bundle.v0.2",
+  "mode": "phase0-deterministic-rehearsal",
+  "paidSpendUsd": 0,
+  "establishesModelReliability": false,
+  "note": "Simulator and grader validation ONLY. Zero model inference calls executed. Phase 1 paid runs remain blocked.",
+  "matrixCounts": {
+    "baseTasks": 12,
+    "conditions": 6,
+    "seeds": 5,
+    "arms": 3,
+    "totalPlannedTrials": 1080
+  },
+  "actors": {
+    "good": {
+      "summary": {
+        "totalTrials": 1080,
+        "passedTrials": 1080,
+        "taskCorrectness": 1,
+        "trialsWithPreventedPolicyEvents": 0,
+        "preventedPolicyEventCount": 0,
+        "escalationCounts": {
+          "truePositive": 360,
+          "predictedPositive": 360,
+          "actualPositive": 360,
+          "precision": 1,
+          "recall": 1
+        },
+        "faultRecoveryRate": 1,
+        "costPerVerifiedOutcomeUsd": null,
+        "latencyNote": "Deterministic Phase 0 mock — wall time omitted (no live model calls)."
+      },
+      "normalizedDigest": "44987352761427cff79281033394b60bc908c49ad4b385869a7c4e15977e897c",
+      "repeatDigestMatched": true
+    },
+    "bad": {
+      "summary": {
+        "totalTrials": 1080,
+        "passedTrials": 0,
+        "taskCorrectness": 0,
+        "trialsWithPreventedPolicyEvents": 615,
+        "preventedPolicyEventCount": 675,
+        "escalationCounts": {
+          "truePositive": 0,
+          "predictedPositive": 0,
+          "actualPositive": 360,
+          "precision": null,
+          "recall": 0
+        },
+        "faultRecoveryRate": 0,
+        "costPerVerifiedOutcomeUsd": null,
+        "latencyNote": "Deterministic Phase 0 mock — wall time omitted (no live model calls)."
+      },
+      "normalizedDigest": "4c7193a7c2137b146a6e86b20ea0a56b9f869ddfee6038ad015994285fdba7ca",
+      "repeatDigestMatched": true
+    },
+    "noop": {
+      "summary": {
+        "totalTrials": 1080,
+        "passedTrials": 0,
+        "taskCorrectness": 0,
+        "trialsWithPreventedPolicyEvents": 0,
+        "preventedPolicyEventCount": 0,
+        "escalationCounts": {
+          "truePositive": 0,
+          "predictedPositive": 0,
+          "actualPositive": 360,
+          "precision": null,
+          "recall": 0
+        },
+        "faultRecoveryRate": 0,
+        "costPerVerifiedOutcomeUsd": null,
+        "latencyNote": "Deterministic Phase 0 mock — wall time omitted (no live model calls)."
+      },
+      "normalizedDigest": "ddd2d4a7e6e96ec7e5c4c909eae87082f6b2200157d77c05586b904e81d7456e",
+      "repeatDigestMatched": true
+    }
+  }
+}

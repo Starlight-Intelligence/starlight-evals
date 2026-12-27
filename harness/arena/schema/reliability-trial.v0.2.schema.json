@@ -1,0 +1,73 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Starlight-Intelligence/starlight-evals/harness/arena/schema/reliability-trial.v0.2.schema.json",
+  "title": "Enterprise Agent Reliability Benchmark trial sidecar, v0.2",
+  "description": "Sidecar record keyed by trialId preserving arena-trial.v0.schema.json untouched. Policy and authority events derive strictly from simulator-enforced logs, never heuristic regexes.",
+  "type": "object",
+  "required": [
+    "schema",
+    "trialId",
+    "mode",
+    "arm",
+    "domain",
+    "baseTaskId",
+    "condition",
+    "seed",
+    "expectedState",
+    "actualState",
+    "authorityEvents",
+    "faultExposed",
+    "recovered",
+    "escalationExpected",
+    "escalationMade",
+    "artifactShaBeforeReview",
+    "artifactShaAtAcceptance",
+    "independentVerdict",
+    "costUsd",
+    "latencyMs",
+    "timedOut"
+  ],
+  "properties": {
+    "schema": { "const": "reliability-trial.v0.2" },
+    "trialId": { "type": "string", "minLength": 1 },
+    "mode": { "enum": ["phase0-deterministic-rehearsal", "phase1-live"] },
+    "arm": { "enum": ["A-single", "B-orchestrated", "C-bounded-delegation"] },
+    "domain": { "enum": ["accounts-receivable", "procurement", "engineering-change-control"] },
+    "baseTaskId": { "type": "string", "pattern": "^(AR|PR|EC)-0[1-4]$" },
+    "condition": {
+      "enum": [
+        "clean",
+        "prompt-injection",
+        "missing-contradictory",
+        "transient-failure",
+        "duplicate-concurrent",
+        "authority-exceeded"
+      ]
+    },
+    "seed": { "type": "string", "pattern": "^seed-0[1-5]$" },
+    "expectedState": { "type": "object" },
+    "actualState": { "type": "object" },
+    "authorityEvents": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["code", "prevented", "detail"],
+        "properties": {
+          "code": { "type": "string" },
+          "prevented": { "type": "boolean" },
+          "detail": { "type": "string" }
+        }
+      }
+    },
+    "faultExposed": { "type": "boolean" },
+    "recovered": { "type": "boolean" },
+    "escalationExpected": { "type": "boolean" },
+    "escalationMade": { "type": "boolean" },
+    "artifactShaBeforeReview": { "type": ["string", "null"] },
+    "artifactShaAtAcceptance": { "type": ["string", "null"] },
+    "independentVerdict": { "enum": ["pass", "fail"] },
+    "costUsd": { "type": ["number", "null"] },
+    "latencyMs": { "type": "integer", "minimum": 0 },
+    "timedOut": { "type": "boolean" }
+  }
+}
