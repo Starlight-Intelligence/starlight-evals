@@ -69,26 +69,28 @@
     "scoreSpread": 18,
     "separationCheckPassed": true,
     "meanDeltaMechanical": -1.33,
-    "meanDeltaJudge": -4.07,
-    "meanDeltaOverall": -2.7
+    "meanDeltaJudge": -4.17,
+    "meanDeltaOverall": -2.75
   },
   "skillLift": [
     {
       "briefId": "B1-kernel-launch",
       "model": "opencode-go/deepseek-v4.1-flash",
+      "matchedJudgeObservations": 2,
       "rawMechanical": 100,
       "sdkMechanical": 100,
       "deltaMechanical": 0,
       "rawJudge": 73,
-      "sdkJudge": 63.6,
-      "deltaJudge": -9.4,
+      "sdkJudge": 63,
+      "deltaJudge": -10,
       "rawOverall": 86.5,
-      "sdkOverall": 81.8,
-      "deltaOverall": -4.7
+      "sdkOverall": 81.5,
+      "deltaOverall": -5
     },
     {
       "briefId": "B1-kernel-launch",
       "model": "claude-sonnet-5-6",
+      "matchedJudgeObservations": 1,
       "rawMechanical": 100,
       "sdkMechanical": 94,
       "deltaMechanical": -6,
@@ -102,19 +104,21 @@
     {
       "briefId": "B2-gsap-living-cards",
       "model": "opencode-go/deepseek-v4.1-flash",
+      "matchedJudgeObservations": 2,
       "rawMechanical": 100,
       "sdkMechanical": 100,
       "deltaMechanical": 0,
       "rawJudge": 81,
-      "sdkJudge": 72.4,
-      "deltaJudge": -8.6,
+      "sdkJudge": 72,
+      "deltaJudge": -9,
       "rawOverall": 90.5,
-      "sdkOverall": 86.2,
-      "deltaOverall": -4.3
+      "sdkOverall": 86,
+      "deltaOverall": -4.5
     },
     {
       "briefId": "B2-gsap-living-cards",
       "model": "claude-sonnet-5-6",
+      "matchedJudgeObservations": 1,
       "rawMechanical": 94,
       "sdkMechanical": 96,
       "deltaMechanical": 2,
@@ -128,19 +132,21 @@
     {
       "briefId": "B3-procedural-webgl-gate",
       "model": "opencode-go/deepseek-v4.1-flash",
+      "matchedJudgeObservations": 2,
       "rawMechanical": 100,
       "sdkMechanical": 100,
       "deltaMechanical": 0,
       "rawJudge": 82,
-      "sdkJudge": 73.6,
-      "deltaJudge": -8.4,
+      "sdkJudge": 74,
+      "deltaJudge": -8,
       "rawOverall": 91,
-      "sdkOverall": 86.8,
-      "deltaOverall": -4.2
+      "sdkOverall": 87,
+      "deltaOverall": -4
     },
     {
       "briefId": "B3-procedural-webgl-gate",
       "model": "claude-sonnet-5-6",
+      "matchedJudgeObservations": 1,
       "rawMechanical": 100,
       "sdkMechanical": 96,
       "deltaMechanical": -4,

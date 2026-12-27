@@ -9,6 +9,7 @@ import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { pathToFileURL } from "node:url";
+import { Script } from "node:vm";
 import { parseCli } from "../cli.mjs";
 
 const USAGE = `Usage: node harness/design-arena/score-entry.mjs --input <file.html> [--brief <id>] [--json]
@@ -46,6 +47,63 @@ const SLOP_PHRASES = [
   "tapestry",
 ];
 
+function stripHtmlComments(html) {
+  return html.replace(/<!--[\s\S]*?-->/g, " ");
+}
+
+function stripCssComments(css) {
+  return css.replace(/\/\*[\s\S]*?\*\//g, " ");
+}
+
+function stripJsComments(src) {
+  let out = "";
+  let i = 0;
+  let quote = null;
+  while (i < src.length) {
+    const ch = src[i];
+    const next = src[i + 1];
+    if (quote) {
+      out += ch;
+      if (ch === "\\" && i + 1 < src.length) {
+        out += next;
+        i += 2;
+        continue;
+      }
+      if (ch === quote) quote = null;
+      i += 1;
+      continue;
+    }
+    if (ch === "'" || ch === '"' || ch === "`") {
+      quote = ch;
+      out += ch;
+      i += 1;
+      continue;
+    }
+    if (ch === "/" && next === "/") {
+      out += " ";
+      i += 2;
+      while (i < src.length && src[i] !== "\n") i += 1;
+      continue;
+    }
+    if (ch === "/" && next === "*") {
+      out += " ";
+      i += 2;
+      while (i < src.length && !(src[i] === "*" && src[i + 1] === "/")) i += 1;
+      i += 2;
+      continue;
+    }
+    out += ch;
+    i += 1;
+  }
+  return out;
+}
+
+function extractInlineStyleAttrs(html) {
+  return [...html.matchAll(/\bstyle\s*=\s*(?:"([^"]*)"|'([^']*)')/gi)]
+    .map((m) => m[1] ?? m[2] ?? "")
+    .join("\n");
+}
+
 function stripTags(html) {
   return html
     .replace(/<script[\s\S]*?<\/script>/gi, " ")
@@ -73,20 +131,36 @@ function checkRule(bucket, id, points, passed, evidence) {
 export function scoreHtmlEntry(html, { briefId = "B1-kernel-launch", filePath = null } = {}) {
   const bytes = Buffer.byteLength(html, "utf8");
   const sha256 = createHash("sha256").update(html, "utf8").digest("hex");
-  const styles = extractStyles(html);
-  const scripts = extractInlineScripts(html);
+  const activeHtml = stripHtmlComments(html);
+  const styles = extractStyles(activeHtml);
+  const activeStyles = stripCssComments(styles);
+  const allCss = `${activeStyles}\n${stripCssComments(extractInlineStyleAttrs(activeHtml))}`;
+  const scripts = extractInlineScripts(activeHtml);
+  const activeScripts = stripJsComments(scripts);
   const visibleText = stripTags(html);
   const visibleLower = visibleText.toLowerCase();
+
+  let scriptSyntaxValid = false;
+  if (activeScripts.trim().length > 0) {
+    try {
+      new Script(activeScripts);
+      scriptSyntaxValid = true;
+    } catch {
+      scriptSyntaxValid = false;
+    }
+  }
 
   const rules = [];
 
   // ── Bucket 1: Sandbox & Security Hygiene (25 pts) ──
   const externalRes = [
-    ...html.matchAll(/<(?:script|img|iframe|video|audio|source|embed|object)\b[^>]*\bsrc=["']https?:\/\/[^"']+["']/gi),
-    ...html.matchAll(/<link\b[^>]*\bhref=["']https?:\/\/[^"']+["'][^>]*\brel=["'](?:stylesheet|preload|modulepreload|icon)["']/gi),
-    ...html.matchAll(/<link\b[^>]*\brel=["'](?:stylesheet|preload|modulepreload|icon)["'][^>]*\bhref=["']https?:\/\/[^"']+["']/gi),
+    ...activeHtml.matchAll(/<(?:script|img|iframe|video|audio|source|embed|object)\b[^>]*\bsrc=["']\s*(?:https?:|\/\/)[^"']+["']/gi),
+    ...activeHtml.matchAll(/<link\b[^>]*\bhref=["']\s*(?:https?:|\/\/)[^"']+["'][^>]*\brel=["'](?:stylesheet|preload|modulepreload|icon)["']/gi),
+    ...activeHtml.matchAll(/<link\b[^>]*\brel=["'](?:stylesheet|preload|modulepreload|icon)["'][^>]*\bhref=["']\s*(?:https?:|\/\/)[^"']+["']/gi),
+    ...allCss.matchAll(/url\s*\(\s*["']?\s*(?:https?:|\/\/)[^)"'\s]+["']?\s*\)/gi),
+    ...allCss.matchAll(/@import\s+(?:url\s*\(\s*)?["']?\s*(?:https?:|\/\/)[^"');\s]+/gi),
   ].map((m) => m[0].slice(0, 100));
-  const netCalls = scripts.match(/\b(?:fetch|XMLHttpRequest|WebSocket|EventSource)\s*\(/g) ?? [];
+  const netCalls = activeScripts.match(/\b(?:fetch|XMLHttpRequest|WebSocket|EventSource)\s*\(/g) ?? [];
   rules.push(
     checkRule(
       "security",
@@ -99,7 +173,7 @@ export function scoreHtmlEntry(html, { briefId = "B1-kernel-launch", filePath = 
     ),
   );
 
-  const unsafeExec = /\beval\s*\(|\bnew\s+Function\s*\(|href\s*=\s*["']\s*javascript:|onerror\s*=|onload\s*=/i.test(html);
+  const unsafeExec = /\beval\s*\(|\bnew\s+Function\s*\(/i.test(activeScripts) || /href\s*=\s*["']\s*javascript:|onerror\s*=|onload\s*=/i.test(activeHtml);
   rules.push(
     checkRule("security", "no-unsafe-exec", 8, !unsafeExec, unsafeExec ? "Found eval/new Function/javascript:/inline load handler" : "No unsafe dynamic execution detected"),
   );
@@ -222,7 +296,7 @@ export function scoreHtmlEntry(html, { briefId = "B1-kernel-launch", filePath = 
   const hasFocusVisible = /:focus-visible\b/i.test(styles);
   rules.push(checkRule("mobile_a11y", "focus-visible-ring", 4, hasFocusVisible, hasFocusVisible ? ":focus-visible styling present" : "Missing :focus-visible styling"));
 
-  const hasReducedMotion = /prefers-reduced-motion\s*:\s*reduce/i.test(styles) || /prefers-reduced-motion:\s*reduce/i.test(scripts);
+  const hasReducedMotion = /prefers-reduced-motion\s*:\s*reduce/i.test(activeStyles) || /prefers-reduced-motion:\s*reduce/i.test(activeScripts);
   rules.push(checkRule("mobile_a11y", "prefers-reduced-motion", 5, hasReducedMotion, hasReducedMotion ? "prefers-reduced-motion handled" : "Missing prefers-reduced-motion path"));
 
   const hasHoverGuard = /@media\s*\([^)]*hover\s*:\s*hover/i.test(styles);
@@ -256,18 +330,21 @@ export function scoreHtmlEntry(html, { briefId = "B1-kernel-launch", filePath = 
     ),
   );
 
-  const hasInteractivity = /addEventListener\s*\(/.test(scripts) && scripts.trim().length >= 250;
+  const hasInteractivity =
+    scriptSyntaxValid &&
+    /addEventListener\s*\(/.test(activeScripts) &&
+    activeScripts.trim().length >= 250;
   rules.push(
     checkRule(
       "craft_depth",
       "real-interactive-state",
       6,
       hasInteractivity,
-      `inlineScriptBytes=${Buffer.byteLength(scripts, "utf8")} addEventListener=${/addEventListener\s*\(/.test(scripts)}`,
+      `activeScriptBytes=${Buffer.byteLength(activeScripts, "utf8")} scriptSyntaxValid=${scriptSyntaxValid} addEventListener=${/addEventListener\s*\(/.test(activeScripts)}`,
     ),
   );
 
-  const layoutKeyframes = [...styles.matchAll(/@keyframes\s+[^{]+\{([\s\S]*?\})\s*\}/gi)]
+  const layoutKeyframes = [...activeStyles.matchAll(/@keyframes\s+[^{]+\{([\s\S]*?\})\s*\}/gi)]
     .some((m) => /\b(?:width|height|top|left|margin(?:-[a-z]+)?)\s*:/i.test(m[1]));
   rules.push(
     checkRule(
@@ -280,10 +357,10 @@ export function scoreHtmlEntry(html, { briefId = "B1-kernel-launch", filePath = 
   );
 
   if (briefId === "B3-procedural-webgl-gate") {
-    const hasCanvas = /<canvas\b/i.test(html);
-    const hasWebglOr2d = /getContext\s*\(\s*["']webgl2["']/.test(scripts) && /getContext\s*\(\s*["']2d["']/.test(scripts);
-    const hasRafAndPause = /requestAnimationFrame/.test(scripts) && /IntersectionObserver/.test(scripts) && /visibilitychange/.test(scripts);
-    const hasTier = /\blite\b/.test(scripts) && /\bstatic\b/.test(scripts) && /\bfull\b/.test(scripts);
+    const hasCanvas = /<canvas\b/i.test(activeHtml);
+    const hasWebglOr2d = scriptSyntaxValid && /getContext\s*\(\s*["']webgl2["']/.test(activeScripts) && /getContext\s*\(\s*["']2d["']/.test(activeScripts);
+    const hasRafAndPause = scriptSyntaxValid && /requestAnimationFrame/.test(activeScripts) && /IntersectionObserver/.test(activeScripts) && /visibilitychange/.test(activeScripts);
+    const hasTier = scriptSyntaxValid && /\blite\b/.test(activeScripts) && /\bstatic\b/.test(activeScripts) && /\bfull\b/.test(activeScripts);
     rules.push(
       checkRule(
         "craft_depth",
@@ -294,7 +371,7 @@ export function scoreHtmlEntry(html, { briefId = "B1-kernel-launch", filePath = 
       ),
     );
   } else if (briefId === "B2-gsap-living-cards") {
-    const hasKeyboardFlip = /Escape/.test(scripts) && /aria-expanded/.test(html + scripts) && /transform/.test(styles + scripts);
+    const hasKeyboardFlip = scriptSyntaxValid && /Escape/.test(activeScripts) && /aria-expanded/.test(activeHtml + activeScripts) && /transform/.test(activeStyles + activeScripts);
     rules.push(
       checkRule(
         "craft_depth",
@@ -305,7 +382,7 @@ export function scoreHtmlEntry(html, { briefId = "B1-kernel-launch", filePath = 
       ),
     );
   } else {
-    const hasInstallAndForm = /@starlightintelligence\/kernel/.test(visibleText) && /<form\b/i.test(html) && /clipboard|execCommand|copy/i.test(scripts);
+    const hasInstallAndForm = scriptSyntaxValid && /@starlightintelligence\/kernel/.test(visibleText) && /<form\b/i.test(activeHtml) && /clipboard|execCommand|copy/i.test(activeScripts);
     rules.push(
       checkRule(
         "craft_depth",

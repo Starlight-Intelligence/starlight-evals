@@ -1,6 +1,6 @@
 {
   "schemaVersion": "starlight.design-arena-telemetry.v1",
-  "generatedAt": "2026-12-27T12:45:50.799Z",
+  "generatedAt": "2026-12-27T12:50:58.954Z",
   "totalReceipts": 1,
   "passiveZeroTokenReceipts": 1,
   "activeBakeoffReceipts": 0,
@@ -61,7 +61,7 @@
     "roundId": "round-2026-12-27-web-craft-01",
     "totalEntries": 18,
     "totalJudgments": 24,
-    "meanDeltaOverall": -2.7
+    "meanDeltaOverall": -2.75
   },
   "recentReceipts": [
     {

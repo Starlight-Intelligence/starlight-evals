@@ -144,6 +144,79 @@ test("export-round rejects stale SHA-256 verdicts and nulls incomparable Skill-L
   }
 });
 
+test("inert block-commented script loses interactive and brief-specific credit (P1)", () => {
+  const inert = CLEAN_B1.replace(/<script>([\s\S]*?)<\/script>/i, "<script>/* $1 */</script>");
+  const res = scoreHtmlEntry(inert, { briefId: "B1-kernel-launch" });
+  assert.ok(res.totalScore < 100, `expected <100 for inert script, got ${res.totalScore}`);
+  const ids = new Set(res.failedRules.map((f) => f.id));
+  assert.ok(ids.has("real-interactive-state"), "inert script must fail real-interactive-state");
+  assert.ok(ids.has("kernel-cli-copy-and-waitlist"), "inert script must fail kernel-cli-copy-and-waitlist");
+});
+
+test("CSS url() and @import external dependencies fail zero-external-assets (P2)", () => {
+  const withBg = CLEAN_B1.replace(
+    "body { margin: 0;",
+    "body { margin: 0; background-image: url(https://example.invalid/hero.png);",
+  );
+  const bgRes = scoreHtmlEntry(withBg, { briefId: "B1-kernel-launch" });
+  assert.ok(bgRes.failedRules.some((f) => f.id === "zero-external-assets"), "external background url() must fail");
+
+  const withImport = CLEAN_B1.replace(
+    "<style>",
+    '<style>\n@import url("https://fonts.example.invalid/font.css");',
+  );
+  const impRes = scoreHtmlEntry(withImport, { briefId: "B1-kernel-launch" });
+  assert.ok(impRes.failedRules.some((f) => f.id === "zero-external-assets"), "external @import must fail");
+});
+
+test("matched-judge skill lift ignores unrelated third-party pairs (P2)", () => {
+  const tmp = mkdtempSync(join(tmpdir(), "arena-matched-lift-"));
+  try {
+    mkdirSync(join(tmp, "B1-kernel-launch"), { recursive: true });
+    const rawHtml = CLEAN_B1;
+    const sdkHtml = CLEAN_B1.replace("Starlight Kernel", "Starlight Kernel SDK");
+    const otherHtml = CLEAN_B1.replace("Starlight Kernel", "Starlight Kernel Other");
+    writeFileSync(join(tmp, "B1-kernel-launch", "ds-raw.html"), rawHtml);
+    writeFileSync(join(tmp, "B1-kernel-launch", "ds-sdk.html"), sdkHtml);
+    writeFileSync(join(tmp, "B1-kernel-launch", "other-sdk.html"), otherHtml);
+
+    const rawScore = scoreHtmlEntry(rawHtml, { briefId: "B1-kernel-launch" }).sha256;
+    const sdkScore = scoreHtmlEntry(sdkHtml, { briefId: "B1-kernel-launch" }).sha256;
+    const otherScore = scoreHtmlEntry(otherHtml, { briefId: "B1-kernel-launch" }).sha256;
+
+    const config = {
+      roundId: "r-matched",
+      title: "Matched Lift Test",
+      date: "2026-12-27",
+      scoring: { mechanicalWeight: 0.5, blindJudgeWeight: 0.5 },
+      briefs: [{ id: "B1-kernel-launch", title: "Kernel", track: "conversion", weight: 1, summary: "x", requirements: [] }],
+      contestants: [
+        { id: "ds-raw", model: "ds", vendor: "deepseek", harness: "opencode", mode: "raw-one-shot" },
+        { id: "ds-sdk", model: "ds", vendor: "deepseek", harness: "opencode", mode: "sdk-assisted" },
+        { id: "other-sdk", model: "other", vendor: "anthropic", harness: "claude", mode: "sdk-assisted" },
+      ],
+    };
+
+    const keyMaps = [
+      { pairId: "P1", briefId: "B1-kernel-launch", A: { id: "ds-raw", vendor: "deepseek", model: "ds", mode: "raw-one-shot", sha256: rawScore }, B: { id: "ds-sdk", vendor: "deepseek", model: "ds", mode: "sdk-assisted", sha256: sdkScore } },
+      { pairId: "P2", briefId: "B1-kernel-launch", A: { id: "ds-sdk", vendor: "deepseek", model: "ds", mode: "sdk-assisted", sha256: sdkScore }, B: { id: "other-sdk", vendor: "anthropic", model: "other", mode: "sdk-assisted", sha256: otherScore } },
+      { pairId: "P3", briefId: "B1-kernel-launch", A: { id: "ds-sdk", vendor: "deepseek", model: "ds", mode: "sdk-assisted", sha256: sdkScore }, B: { id: "other-sdk", vendor: "anthropic", model: "other", mode: "sdk-assisted", sha256: otherScore } },
+    ];
+    const mk = (v) => ({ visual_craft: v, conversion_clarity: v, motion_taste: v, anti_slop: v, engineering_resilience: v });
+    const verdicts = [
+      { pairId: "P1", judgeModel: "gpt-6.3-astra", judgeVendor: "openai", winner: "A", scoresA: mk(8), scoresB: mk(7), defects: [] }, // 80 vs 70 -> deltaJudge = -10
+      { pairId: "P2", judgeModel: "gpt-6.3-astra", judgeVendor: "openai", winner: "A", scoresA: mk(9), scoresB: mk(5), defects: [] }, // unrelated
+      { pairId: "P3", judgeModel: "gemini-pro", judgeVendor: "google", winner: "A", scoresA: mk(9), scoresB: mk(5), defects: [] }, // unrelated
+    ];
+    const receipt = buildRoundReceipt({ config, artifactsDir: tmp, keyMaps, verdicts });
+    assert.equal(receipt.skillLift.length, 1);
+    assert.equal(receipt.skillLift[0].matchedJudgeObservations, 1);
+    assert.equal(receipt.skillLift[0].deltaJudge, -10);
+  } finally {
+    rmSync(tmp, { recursive: true, force: true });
+  }
+});
+
 test("CLI scripts honor --help (exit 0) and reject unknown flags (exit 2)", () => {
   for (const script of [
     "harness/design-arena/score-entry.mjs",

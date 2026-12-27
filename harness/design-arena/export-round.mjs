@@ -32,6 +32,89 @@ function judgeComposite(scores) {
   return Number((sum * 2).toFixed(2));
 }
 
+export function computeMatchedSkillLift(briefs, entries, judgments, scoring) {
+  const skillLift = [];
+  for (const brief of briefs) {
+    const models = [...new Set(entries.filter((e) => e.briefId === brief.id).map((e) => e.model))];
+    for (const model of models) {
+      const raw = entries.find((e) => e.briefId === brief.id && e.model === model && e.mode === "raw-one-shot");
+      const sdk = entries.find((e) => e.briefId === brief.id && e.model === model && e.mode === "sdk-assisted");
+      if (!raw || !sdk) continue;
+
+      // Prefer direct head-to-head comparisons between raw and sdk on this brief.
+      const obs = [];
+      for (const j of judgments) {
+        if (j.briefId !== brief.id) continue;
+        if (typeof j.scoreA !== "number" || !Number.isFinite(j.scoreA)) continue;
+        if (typeof j.scoreB !== "number" || !Number.isFinite(j.scoreB)) continue;
+        if (j.slotA === raw.contestantId && j.slotB === sdk.contestantId) {
+          obs.push({ rawScore: j.scoreA, sdkScore: j.scoreB, judgeKey: `${j.judgeVendor}:${j.judgeModel}` });
+        } else if (j.slotA === sdk.contestantId && j.slotB === raw.contestantId) {
+          obs.push({ rawScore: j.scoreB, sdkScore: j.scoreA, judgeKey: `${j.judgeVendor}:${j.judgeModel}` });
+        }
+      }
+
+      // Fall back to shared-judge matched averages if no direct head-to-head pair exists.
+      if (obs.length === 0) {
+        const byJudgeRaw = new Map();
+        const byJudgeSdk = new Map();
+        for (const j of judgments) {
+          if (j.briefId !== brief.id) continue;
+          const jk = `${j.judgeVendor}:${j.judgeModel}`;
+          if (typeof j.scoreA === "number" && Number.isFinite(j.scoreA)) {
+            if (j.slotA === raw.contestantId) byJudgeRaw.set(jk, [...(byJudgeRaw.get(jk) ?? []), j.scoreA]);
+            if (j.slotA === sdk.contestantId) byJudgeSdk.set(jk, [...(byJudgeSdk.get(jk) ?? []), j.scoreA]);
+          }
+          if (typeof j.scoreB === "number" && Number.isFinite(j.scoreB)) {
+            if (j.slotB === raw.contestantId) byJudgeRaw.set(jk, [...(byJudgeRaw.get(jk) ?? []), j.scoreB]);
+            if (j.slotB === sdk.contestantId) byJudgeSdk.set(jk, [...(byJudgeSdk.get(jk) ?? []), j.scoreB]);
+          }
+        }
+        for (const [jk, rawScores] of byJudgeRaw.entries()) {
+          const sdkScores = byJudgeSdk.get(jk);
+          if (!sdkScores || sdkScores.length === 0) continue;
+          obs.push({ rawScore: avg(rawScores), sdkScore: avg(sdkScores), judgeKey: jk });
+        }
+      }
+
+      const rawJudge = obs.length > 0 ? avg(obs.map((o) => o.rawScore)) : null;
+      const sdkJudge = obs.length > 0 ? avg(obs.map((o) => o.sdkScore)) : null;
+      const deltaJudge = obs.length > 0 ? avg(obs.map((o) => o.sdkScore - o.rawScore)) : null;
+      const deltaMechanical = Number((sdk.mechanicalScore - raw.mechanicalScore).toFixed(2));
+      const rawOverall =
+        rawJudge !== null
+          ? Number((raw.mechanicalScore * scoring.mechanicalWeight + rawJudge * scoring.blindJudgeWeight).toFixed(2))
+          : raw.mechanicalScore;
+      const sdkOverall =
+        sdkJudge !== null
+          ? Number((sdk.mechanicalScore * scoring.mechanicalWeight + sdkJudge * scoring.blindJudgeWeight).toFixed(2))
+          : sdk.mechanicalScore;
+      const deltaOverall =
+        deltaJudge !== null
+          ? Number((deltaMechanical * scoring.mechanicalWeight + deltaJudge * scoring.blindJudgeWeight).toFixed(2))
+          : raw.blindJudgeScore === null && sdk.blindJudgeScore === null
+            ? deltaMechanical
+            : null;
+
+      skillLift.push({
+        briefId: brief.id,
+        model,
+        matchedJudgeObservations: obs.length,
+        rawMechanical: raw.mechanicalScore,
+        sdkMechanical: sdk.mechanicalScore,
+        deltaMechanical,
+        rawJudge,
+        sdkJudge,
+        deltaJudge,
+        rawOverall,
+        sdkOverall,
+        deltaOverall,
+      });
+    }
+  }
+  return skillLift;
+}
+
 export function buildRoundReceipt({ config, artifactsDir, keyMaps = [], verdicts = [] }) {
   const entries = [];
   for (const brief of config.briefs) {
@@ -129,31 +212,9 @@ export function buildRoundReceipt({ config, artifactsDir, keyMaps = [], verdicts
     delete e.judgeScores;
   }
 
-  // Matched Skill Lift (SDK minus Raw for same model + brief)
-  const skillLift = [];
-  for (const brief of config.briefs) {
-    const models = [...new Set(entries.filter((e) => e.briefId === brief.id).map((e) => e.model))];
-    for (const model of models) {
-      const raw = entries.find((e) => e.briefId === brief.id && e.model === model && e.mode === "raw-one-shot");
-      const sdk = entries.find((e) => e.briefId === brief.id && e.model === model && e.mode === "sdk-assisted");
-      if (!raw || !sdk) continue;
-      const comparableOverall =
-        (raw.blindJudgeScore !== null) === (sdk.blindJudgeScore !== null);
-      skillLift.push({
-        briefId: brief.id,
-        model,
-        rawMechanical: raw.mechanicalScore,
-        sdkMechanical: sdk.mechanicalScore,
-        deltaMechanical: Number((sdk.mechanicalScore - raw.mechanicalScore).toFixed(2)),
-        rawJudge: raw.blindJudgeScore,
-        sdkJudge: sdk.blindJudgeScore,
-        deltaJudge: raw.blindJudgeScore !== null && sdk.blindJudgeScore !== null ? Number((sdk.blindJudgeScore - raw.blindJudgeScore).toFixed(2)) : null,
-        rawOverall: raw.overallScore,
-        sdkOverall: sdk.overallScore,
-        deltaOverall: comparableOverall ? Number((sdk.overallScore - raw.overallScore).toFixed(2)) : null,
-      });
-    }
-  }
+  // Matched Skill Lift (SDK minus Raw for same model + brief using matched judge observations)
+  const skillLift = computeMatchedSkillLift(config.briefs, entries, validatedJudgments, config.scoring);
+
 
   const comparableEntries = entries.filter((e) =>
     validatedJudgments.length > 0 ? e.blindJudgeScore !== null : true,
