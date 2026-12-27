@@ -169,8 +169,9 @@ export function normalizeReceipt(raw) {
     raw.resolved,
   ].some((v) => v !== undefined && v !== null && v !== "");
   const hasReviewEvidence = hasKnownReviewer && (explicitClean !== null || hasExplicitCounts);
+  const totalFindings = p0 + p1 + p2;
   const cleanAtHead = hasReviewEvidence
-    ? (explicitClean !== null ? explicitClean : p0 === 0 && p1 === 0 && resolved >= p0 + p1 + p2)
+    ? (explicitClean !== null ? explicitClean : resolved >= totalFindings)
     : null;
   const reviewStatus = cleanAtHead === null ? "unreviewed" : cleanAtHead ? "clean" : "findings_open";
   const receipt = {

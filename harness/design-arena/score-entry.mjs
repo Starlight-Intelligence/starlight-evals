@@ -5,6 +5,7 @@
 //   - SEO & agent-readability (page-parts.md)
 //   - mobile-native & accessibility predicates (AGENTS.md §11.3, VISUAL_QA_GATE.md)
 //   - anti-slop & motion/3D depth (MOTION_TASTE_RUBRIC.md, taste.md refusal list)
+import { spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
@@ -144,14 +145,33 @@ function extractInlineScripts(html) {
   for (const match of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)) {
     const attrs = match[1] ?? "";
     if (/\bsrc\s*=/i.test(attrs)) continue;
+    let isModule = false;
     const typeMatch = attrs.match(/\btype\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+))/i);
     if (typeMatch) {
       const rawType = (typeMatch[1] ?? typeMatch[2] ?? typeMatch[3] ?? "").trim().toLowerCase();
       if (!EXECUTABLE_SCRIPT_TYPES.has(rawType)) continue;
+      isModule = rawType === "module";
     }
-    out.push(match[2] ?? "");
+    out.push({ isModule, code: match[2] ?? "" });
   }
-  return out.join("\n");
+  return out;
+}
+
+function isValidClassicScript(code) {
+  try {
+    new Script(code);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+function isValidModuleScript(code) {
+  const res = spawnSync(process.execPath, ["--input-type=module", "--check"], {
+    input: code,
+    encoding: "utf8",
+  });
+  return res.status === 0;
 }
 
 function checkRule(bucket, id, points, passed, evidence) {
@@ -165,20 +185,17 @@ export function scoreHtmlEntry(html, { briefId = "B1-kernel-launch", filePath = 
   const styles = extractStyles(activeHtml);
   const activeStyles = stripCssComments(styles);
   const allCss = `${activeStyles}\n${stripCssComments(extractInlineStyleAttrs(activeHtml))}`;
-  const scripts = extractInlineScripts(activeHtml);
-  const activeScripts = stripJsComments(scripts);
+  const scriptBlocks = extractInlineScripts(activeHtml);
+  const activeBlocks = scriptBlocks
+    .map((b) => ({ isModule: b.isModule, activeCode: stripJsComments(b.code) }))
+    .filter((b) => b.activeCode.trim().length > 0);
+  const activeScripts = activeBlocks.map((b) => b.activeCode).join("\n");
   const visibleText = stripTags(html);
   const visibleLower = visibleText.toLowerCase();
 
-  let scriptSyntaxValid = false;
-  if (activeScripts.trim().length > 0) {
-    try {
-      new Script(activeScripts);
-      scriptSyntaxValid = true;
-    } catch {
-      scriptSyntaxValid = false;
-    }
-  }
+  const scriptSyntaxValid =
+    activeBlocks.length > 0 &&
+    activeBlocks.every((b) => (b.isModule ? isValidModuleScript(b.activeCode) : isValidClassicScript(b.activeCode)));
 
   const rules = [];
 

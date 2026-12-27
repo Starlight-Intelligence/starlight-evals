@@ -198,3 +198,64 @@ test("unreviewed receipts stay unreviewed and are excluded from clean-rate denom
   assert.equal(summary.byModel[0].reviewedCount, 1);
   assert.equal(summary.byModel[0].cleanAtHeadCount, 1);
 });
+
+test("resolved P0 and P1 findings infer cleanAtHead consistently with P2 (P2)", () => {
+  const p1Resolved = normalizeReceipt({
+    repo: "frankxai/frankx.ai-vercel-website",
+    pr: 1700,
+    headSha: "111aaa",
+    branch: "agent/gemini/p1-resolved",
+    model: "gemini-pro",
+    reviewer: "codex",
+    p1: 1,
+    resolved: 1,
+    outcome: "merged",
+  });
+  assert.equal(p1Resolved.review.cleanAtHead, true);
+  assert.equal(p1Resolved.review.status, "clean");
+
+  const allResolved = normalizeReceipt({
+    repo: "frankxai/frankx.ai-vercel-website",
+    pr: 1701,
+    headSha: "222bbb",
+    branch: "agent/gemini/all-resolved",
+    model: "gemini-pro",
+    reviewer: "codex",
+    p0: 1,
+    p1: 1,
+    p2: 1,
+    resolved: 3,
+    outcome: "merged",
+  });
+  assert.equal(allResolved.review.cleanAtHead, true);
+  assert.equal(allResolved.review.status, "clean");
+
+  const p1Open = normalizeReceipt({
+    repo: "frankxai/frankx.ai-vercel-website",
+    pr: 1702,
+    headSha: "333ccc",
+    branch: "agent/gemini/p1-open",
+    model: "gemini-pro",
+    reviewer: "codex",
+    p1: 1,
+    resolved: 0,
+    outcome: "open",
+  });
+  assert.equal(p1Open.review.cleanAtHead, false);
+  assert.equal(p1Open.review.status, "findings_open");
+
+  const p0Partial = normalizeReceipt({
+    repo: "frankxai/frankx.ai-vercel-website",
+    pr: 1703,
+    headSha: "444ddd",
+    branch: "agent/gemini/p0-partial",
+    model: "gemini-pro",
+    reviewer: "codex",
+    p0: 1,
+    p2: 1,
+    resolved: 1,
+    outcome: "open",
+  });
+  assert.equal(p0Partial.review.cleanAtHead, false);
+  assert.equal(p0Partial.review.status, "findings_open");
+});

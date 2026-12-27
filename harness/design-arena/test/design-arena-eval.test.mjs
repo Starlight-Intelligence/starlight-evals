@@ -167,6 +167,24 @@ test("non-executable script types are excluded while executable JS types still p
   assert.equal(okRes.totalScore, 100, JSON.stringify(okRes.failedRules, null, 2));
 });
 
+test("inline module scripts validate with module-aware syntax parsing (P2)", () => {
+  const validModule = CLEAN_B1.replace("<script>", '<script type="module">\n    await Promise.resolve();');
+  const modRes = scoreHtmlEntry(validModule, { briefId: "B1-kernel-launch" });
+  assert.equal(modRes.totalScore, 100, JSON.stringify(modRes.failedRules, null, 2));
+  assert.equal(modRes.failedRules.length, 0);
+
+  const brokenModule = CLEAN_B1.replace(/<script>[\s\S]*?<\/script>/i, '<script type="module">const broken = ;</script>');
+  const brokenRes = scoreHtmlEntry(brokenModule, { briefId: "B1-kernel-launch" });
+  const brokenIds = new Set(brokenRes.failedRules.map((f) => f.id));
+  assert.ok(brokenIds.has("real-interactive-state"), "invalid module must fail real-interactive-state");
+  assert.ok(brokenIds.has("kernel-cli-copy-and-waitlist"), "invalid module must fail kernel-cli-copy-and-waitlist");
+
+  const classicTopLevelAwait = CLEAN_B1.replace("<script>", "<script>\n    await Promise.resolve();");
+  const classicRes = scoreHtmlEntry(classicTopLevelAwait, { briefId: "B1-kernel-launch" });
+  const classicIds = new Set(classicRes.failedRules.map((f) => f.id));
+  assert.ok(classicIds.has("real-interactive-state"), "classic script with top-level await must fail syntax check");
+});
+
 test("CSS url() and @import external dependencies fail zero-external-assets (P2)", () => {
   const withBg = CLEAN_B1.replace(
     "body { margin: 0;",
