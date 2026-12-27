@@ -85,6 +85,7 @@ test("aggregateReceipts groups stats accurately and keeps liftDelta null under s
       model: "gemini-pro",
       brand: "frankx",
       sdkComponents: ["ArenaSplitComparator"],
+      reviewer: "codex",
       p2: 3,
       resolved: 3,
       cleanAtHead: true,
@@ -99,6 +100,7 @@ test("aggregateReceipts groups stats accurately and keeps liftDelta null under s
       model: "gpt-6.3-astra",
       brand: "frankx",
       sdkComponents: [],
+      reviewer: "opencode",
       p1: 1,
       resolved: 0,
       cleanAtHead: false,
@@ -109,15 +111,90 @@ test("aggregateReceipts groups stats accurately and keeps liftDelta null under s
 
   const summary = aggregateReceipts(receipts, { generatedAt: "2026-12-27T12:45:00Z" });
   assert.equal(summary.totalReceipts, 2);
+  assert.equal(summary.reviewedCount, 2);
+  assert.equal(summary.unreviewedCount, 0);
   assert.equal(summary.passiveZeroTokenReceipts, 1);
   assert.equal(summary.activeBakeoffReceipts, 1);
   assert.equal(summary.mergedCount, 1);
   assert.equal(summary.sdkAdoption.withSdkCount, 1);
   assert.equal(summary.sdkAdoption.withoutSdkCount, 1);
+  assert.equal(summary.sdkAdoption.withSdkReviewedCount, 1);
+  assert.equal(summary.sdkAdoption.withoutSdkReviewedCount, 1);
   assert.equal(summary.sdkAdoption.withSdkCleanRate, 1);
   assert.equal(summary.sdkAdoption.withoutSdkCleanRate, 0);
   assert.equal(summary.sdkAdoption.liftDelta, null);
   assert.equal(summary.byBrand[0].id, "frankx");
   assert.equal(summary.byBrand[0].count, 2);
   assert.equal(summary.byHarness.length, 2);
+});
+
+test("unreviewed receipts stay unreviewed and are excluded from clean-rate denominators (P1)", () => {
+  const noReviewFlags = normalizeReceipt({
+    repo: "frankxai/frankx.ai-vercel-website",
+    pr: 1600,
+    headSha: "ccc333",
+    branch: "agent/gemini/unreviewed",
+    model: "gemini-pro",
+    sdkComponents: ["ArenaSplitComparator"],
+    outcome: "merged",
+  });
+  assert.equal(noReviewFlags.review.reviewer, "unknown");
+  assert.equal(noReviewFlags.review.status, "unreviewed");
+  assert.equal(noReviewFlags.review.cleanAtHead, null);
+
+  const unknownReviewerCleanClaim = normalizeReceipt({
+    repo: "frankxai/frankx.ai-vercel-website",
+    pr: 1601,
+    headSha: "ddd444",
+    branch: "agent/gemini/unreviewed-2",
+    model: "gemini-pro",
+    sdkComponents: ["ArenaSplitComparator"],
+    cleanAtHead: true,
+    outcome: "merged",
+  });
+  assert.equal(unknownReviewerCleanClaim.review.status, "unreviewed");
+  assert.equal(unknownReviewerCleanClaim.review.cleanAtHead, null);
+
+  const reviewedSdk = normalizeReceipt({
+    repo: "frankxai/frankx.ai-vercel-website",
+    pr: 1602,
+    headSha: "eee555",
+    branch: "agent/gemini/reviewed-sdk",
+    model: "gemini-pro",
+    sdkComponents: ["ArenaSplitComparator"],
+    reviewer: "codex",
+    p0: 0,
+    p1: 0,
+    p2: 0,
+    resolved: 0,
+    outcome: "merged",
+  });
+  assert.equal(reviewedSdk.review.status, "clean");
+  assert.equal(reviewedSdk.review.cleanAtHead, true);
+
+  // Legacy persisted row claiming cleanAtHead: true with reviewer "unknown" must also be excluded
+  const legacyUnknown = {
+    ...noReviewFlags,
+    key: "frankxai/frankx.ai-vercel-website#1603@fff666",
+    pr: 1603,
+    headSha: "fff666",
+    sdkComponents: [],
+    review: { reviewer: "unknown", p0: 0, p1: 0, p2: 0, resolved: 0, cleanAtHead: true },
+  };
+
+  const summary = aggregateReceipts([noReviewFlags, unknownReviewerCleanClaim, reviewedSdk, legacyUnknown], {
+    generatedAt: "2026-12-27T13:10:00Z",
+  });
+  assert.equal(summary.totalReceipts, 4);
+  assert.equal(summary.reviewedCount, 1);
+  assert.equal(summary.unreviewedCount, 3);
+  assert.equal(summary.sdkAdoption.withSdkCount, 3);
+  assert.equal(summary.sdkAdoption.withSdkReviewedCount, 1);
+  assert.equal(summary.sdkAdoption.withSdkCleanRate, 1);
+  assert.equal(summary.sdkAdoption.withoutSdkCount, 1);
+  assert.equal(summary.sdkAdoption.withoutSdkReviewedCount, 0);
+  assert.equal(summary.sdkAdoption.withoutSdkCleanRate, null);
+  assert.equal(summary.sdkAdoption.liftDelta, null);
+  assert.equal(summary.byModel[0].reviewedCount, 1);
+  assert.equal(summary.byModel[0].cleanAtHeadCount, 1);
 });

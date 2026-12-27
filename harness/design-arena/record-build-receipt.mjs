@@ -29,8 +29,8 @@ Record flags:
   --p1 <n>                   Review P1 finding count (default: 0)
   --p2 <n>                   Review P2 finding count (default: 0)
   --resolved <n>             Resolved finding count (default: 0)
-  --reviewer <label>         Independent reviewer harness/provider label
-  --clean-at-head <bool>     true | false (default: true when p0=0 and p1=0 and all findings resolved)
+  --reviewer <label>         Independent reviewer harness/provider label (required for clean-head metrics)
+  --clean-at-head <bool>     true | false (requires --reviewer; unreviewed builds record cleanAtHead: null)
   --extra-eval-tokens <n>    Extra LLM tokens spent solely on eval (default: 0)
   --out <path>               JSONL output path (default: harness/design-arena/telemetry/build-receipts.jsonl)
   -h, --help                 Show this help text and exit 0`;
@@ -104,13 +104,21 @@ function toInt(val, fallback = 0) {
   return Number.isFinite(n) && n >= 0 ? n : fallback;
 }
 
-function toBool(val, fallback = false) {
+function toOptionalBool(val) {
   if (typeof val === "boolean") return val;
-  if (val === undefined || val === null || val === "") return fallback;
+  if (val === undefined || val === null || val === "") return null;
   const s = String(val).trim().toLowerCase();
   if (["true", "1", "yes"].includes(s)) return true;
   if (["false", "0", "no"].includes(s)) return false;
-  return fallback;
+  return null;
+}
+
+function getReviewOutcome(r) {
+  const reviewer = String(r?.review?.reviewer || "unknown").trim().toLowerCase();
+  if (!reviewer || reviewer === "unknown") return null;
+  if (r?.review?.status === "unreviewed") return null;
+  if (typeof r?.review?.cleanAtHead === "boolean") return r.review.cleanAtHead;
+  return null;
 }
 
 function summarizeChecks(rollup = []) {
@@ -139,15 +147,32 @@ export function normalizeReceipt(raw) {
   }
   const branch = String(raw.branch || "").trim();
   const harness = String(raw.harness || "").trim().toLowerCase() || inferHarnessFromBranch(branch);
-  const p0 = toInt(raw.p0, 0);
-  const p1 = toInt(raw.p1, 0);
-  const p2 = toInt(raw.p2, 0);
-  const resolved = toInt(raw.resolved, 0);
+  const p0 = toInt(raw.review?.p0 ?? raw.p0, 0);
+  const p1 = toInt(raw.review?.p1 ?? raw.p1, 0);
+  const p2 = toInt(raw.review?.p2 ?? raw.p2, 0);
+  const resolved = toInt(raw.review?.resolved ?? raw.resolved, 0);
   const extraEvalTokens = toInt(raw.extraEvalTokens, 0);
   const sdkComponents = Array.isArray(raw.sdkComponents)
     ? [...new Set(raw.sdkComponents.map((s) => String(s).trim()).filter(Boolean))].sort()
     : [];
-  const defaultClean = p0 === 0 && p1 === 0 && resolved >= p0 + p1 + p2;
+  const reviewer = String(raw.review?.reviewer || raw.reviewer || "unknown").trim() || "unknown";
+  const hasKnownReviewer = reviewer.toLowerCase() !== "unknown";
+  const explicitClean = toOptionalBool(raw.review?.cleanAtHead ?? raw.cleanAtHead);
+  const hasExplicitCounts = [
+    raw.review?.p0,
+    raw.p0,
+    raw.review?.p1,
+    raw.p1,
+    raw.review?.p2,
+    raw.p2,
+    raw.review?.resolved,
+    raw.resolved,
+  ].some((v) => v !== undefined && v !== null && v !== "");
+  const hasReviewEvidence = hasKnownReviewer && (explicitClean !== null || hasExplicitCounts);
+  const cleanAtHead = hasReviewEvidence
+    ? (explicitClean !== null ? explicitClean : p0 === 0 && p1 === 0 && resolved >= p0 + p1 + p2)
+    : null;
+  const reviewStatus = cleanAtHead === null ? "unreviewed" : cleanAtHead ? "clean" : "findings_open";
   const receipt = {
     schemaVersion: "starlight.design-arena-receipt.v1",
     key: `${repo}#${pr}@${headSha}`,
@@ -174,12 +199,13 @@ export function normalizeReceipt(raw) {
       design: String(raw.checks?.design || raw.design || "unknown").toLowerCase(),
     },
     review: {
-      reviewer: String(raw.review?.reviewer || raw.reviewer || "unknown").trim(),
+      reviewer,
+      status: reviewStatus,
       p0,
       p1,
       p2,
       resolved,
-      cleanAtHead: toBool(raw.review?.cleanAtHead ?? raw.cleanAtHead, defaultClean),
+      cleanAtHead,
     },
     captureMode: extraEvalTokens === 0 ? "passive-production" : "active-bakeoff",
     extraEvalTokens,
@@ -220,6 +246,7 @@ function groupStats(receipts, keyFn) {
         id: key,
         count: 0,
         mergedCount: 0,
+        reviewedCount: 0,
         cleanAtHeadCount: 0,
         sdkUsedCount: 0,
         totalFindings: { p0: 0, p1: 0, p2: 0 },
@@ -229,7 +256,9 @@ function groupStats(receipts, keyFn) {
     const bucket = map.get(key);
     bucket.count += 1;
     if (r.outcome === "merged") bucket.mergedCount += 1;
-    if (r.review?.cleanAtHead) bucket.cleanAtHeadCount += 1;
+    const reviewOutcome = getReviewOutcome(r);
+    if (reviewOutcome !== null) bucket.reviewedCount += 1;
+    if (reviewOutcome === true) bucket.cleanAtHeadCount += 1;
     if (Array.isArray(r.sdkComponents) && r.sdkComponents.length > 0) bucket.sdkUsedCount += 1;
     bucket.totalFindings.p0 += r.review?.p0 || 0;
     bucket.totalFindings.p1 += r.review?.p1 || 0;
@@ -248,19 +277,27 @@ export function aggregateReceipts(receipts, { round = null, generatedAt = new Da
   const sorted = [...receipts].sort((a, b) => String(b.capturedAt).localeCompare(String(a.capturedAt)));
   const withSdk = sorted.filter((r) => Array.isArray(r.sdkComponents) && r.sdkComponents.length > 0);
   const withoutSdk = sorted.filter((r) => !Array.isArray(r.sdkComponents) || r.sdkComponents.length === 0);
-  const withSdkClean = withSdk.filter((r) => r.review?.cleanAtHead).length;
-  const withoutSdkClean = withoutSdk.filter((r) => r.review?.cleanAtHead).length;
-  const withSdkCleanRate = rate(withSdkClean, withSdk.length);
-  const withoutSdkCleanRate = rate(withoutSdkClean, withoutSdk.length);
+  const withSdkReviewed = withSdk.filter((r) => getReviewOutcome(r) !== null);
+  const withoutSdkReviewed = withoutSdk.filter((r) => getReviewOutcome(r) !== null);
+  const withSdkClean = withSdkReviewed.filter((r) => getReviewOutcome(r) === true).length;
+  const withoutSdkClean = withoutSdkReviewed.filter((r) => getReviewOutcome(r) === true).length;
+  const withSdkCleanRate = rate(withSdkClean, withSdkReviewed.length);
+  const withoutSdkCleanRate = rate(withoutSdkClean, withoutSdkReviewed.length);
   const liftDelta =
-    withSdk.length >= 3 && withoutSdk.length >= 3 && withSdkCleanRate !== null && withoutSdkCleanRate !== null
+    withSdkReviewed.length >= 3 &&
+    withoutSdkReviewed.length >= 3 &&
+    withSdkCleanRate !== null &&
+    withoutSdkCleanRate !== null
       ? Number((withSdkCleanRate - withoutSdkCleanRate).toFixed(4))
       : null;
+  const reviewedCount = sorted.filter((r) => getReviewOutcome(r) !== null).length;
 
   const summary = {
     schemaVersion: "starlight.design-arena-telemetry.v1",
     generatedAt,
     totalReceipts: sorted.length,
+    reviewedCount,
+    unreviewedCount: sorted.length - reviewedCount,
     passiveZeroTokenReceipts: sorted.filter((r) => (r.extraEvalTokens || 0) === 0).length,
     activeBakeoffReceipts: sorted.filter((r) => (r.extraEvalTokens || 0) > 0).length,
     mergedCount: sorted.filter((r) => r.outcome === "merged").length,
@@ -270,6 +307,8 @@ export function aggregateReceipts(receipts, { round = null, generatedAt = new Da
     sdkAdoption: {
       withSdkCount: withSdk.length,
       withoutSdkCount: withoutSdk.length,
+      withSdkReviewedCount: withSdkReviewed.length,
+      withoutSdkReviewedCount: withoutSdkReviewed.length,
       withSdkCleanRate,
       withoutSdkCleanRate,
       liftDelta,

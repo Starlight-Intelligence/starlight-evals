@@ -1,7 +1,9 @@
 {
   "schemaVersion": "starlight.design-arena-telemetry.v1",
-  "generatedAt": "2026-12-27T12:50:58.954Z",
+  "generatedAt": "2026-12-27T13:06:59.692Z",
   "totalReceipts": 1,
+  "reviewedCount": 1,
+  "unreviewedCount": 0,
   "passiveZeroTokenReceipts": 1,
   "activeBakeoffReceipts": 0,
   "mergedCount": 1,
@@ -10,6 +12,7 @@
       "id": "gemini-pro-orchestrator-neon",
       "count": 1,
       "mergedCount": 1,
+      "reviewedCount": 1,
       "cleanAtHeadCount": 1,
       "sdkUsedCount": 1,
       "totalFindings": {
@@ -25,6 +28,7 @@
       "id": "gemini",
       "count": 1,
       "mergedCount": 1,
+      "reviewedCount": 1,
       "cleanAtHeadCount": 1,
       "sdkUsedCount": 1,
       "totalFindings": {
@@ -40,6 +44,7 @@
       "id": "frankx",
       "count": 1,
       "mergedCount": 1,
+      "reviewedCount": 1,
       "cleanAtHeadCount": 1,
       "sdkUsedCount": 1,
       "totalFindings": {
@@ -53,6 +58,8 @@
   "sdkAdoption": {
     "withSdkCount": 1,
     "withoutSdkCount": 0,
+    "withSdkReviewedCount": 1,
+    "withoutSdkReviewedCount": 0,
     "withSdkCleanRate": 1,
     "withoutSdkCleanRate": null,
     "liftDelta": null
@@ -92,6 +99,7 @@
       },
       "review": {
         "reviewer": "codex-and-opencode",
+        "status": "clean",
         "p0": 0,
         "p1": 0,
         "p2": 3,

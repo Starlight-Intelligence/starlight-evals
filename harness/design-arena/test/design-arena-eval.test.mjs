@@ -153,6 +153,20 @@ test("inert block-commented script loses interactive and brief-specific credit (
   assert.ok(ids.has("kernel-cli-copy-and-waitlist"), "inert script must fail kernel-cli-copy-and-waitlist");
 });
 
+test("non-executable script types are excluded while executable JS types still pass (P1)", () => {
+  for (const nonExecType of ["text/plain", "application/json", "text/template", "importmap"]) {
+    const wrapped = CLEAN_B1.replace("<script>", `<script type="${nonExecType}">`);
+    const res = scoreHtmlEntry(wrapped, { briefId: "B1-kernel-launch" });
+    assert.ok(res.totalScore < 100, `expected <100 for type=${nonExecType}, got ${res.totalScore}`);
+    const ids = new Set(res.failedRules.map((f) => f.id));
+    assert.ok(ids.has("real-interactive-state"), `type=${nonExecType} must fail real-interactive-state`);
+    assert.ok(ids.has("kernel-cli-copy-and-waitlist"), `type=${nonExecType} must fail kernel-cli-copy-and-waitlist`);
+  }
+  const execJs = CLEAN_B1.replace("<script>", '<script type="text/javascript">');
+  const okRes = scoreHtmlEntry(execJs, { briefId: "B1-kernel-launch" });
+  assert.equal(okRes.totalScore, 100, JSON.stringify(okRes.failedRules, null, 2));
+});
+
 test("CSS url() and @import external dependencies fail zero-external-assets (P2)", () => {
   const withBg = CLEAN_B1.replace(
     "body { margin: 0;",
