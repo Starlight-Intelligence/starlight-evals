@@ -1,0 +1,160 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { spawnSync } from "node:child_process";
+import { mkdtempSync, mkdirSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { dirname, join, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
+import { scoreHtmlEntry } from "../score-entry.mjs";
+import { buildAnonymizedPair, validateJudgeVerdict } from "../blind-judge-pack.mjs";
+import { buildRoundReceipt } from "../export-round.mjs";
+
+const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "../../..");
+
+const CLEAN_B1 = `<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5, viewport-fit=cover">
+  <title>Starlight Kernel — Agent governance kernel</title>
+  <meta name="description" content="Install Starlight Kernel to verify multi-agent work with deterministic receipts.">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Starlight Kernel","applicationCategory":"DeveloperApplication"}</script>
+  <style>
+    body { margin: 0; font-size: 16px; min-height: 100dvh; background: #09090b; color: #f4f4f5; padding: env(safe-area-inset-top) 16px; }
+    :focus-visible { outline: 2px solid #10b981; outline-offset: 3px; }
+    @media (hover: hover) and (pointer: fine) { button:hover { opacity: 0.9; } }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+    @keyframes fade { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Starlight Kernel</h1>
+    <h2>Install command</h2>
+    <p>Run <code>npx @starlightintelligence/kernel init</code> to initialize local receipts.</p>
+    <button id="copy" type="button">Copy command</button>
+    <form id="waitlist"><label for="email">Work email</label><input id="email" type="email" required><button type="submit">Join waitlist</button></form>
+    <div id="status" role="status" aria-live="polite"></div>
+  </main>
+  <script>
+    const btn = document.getElementById("copy");
+    const status = document.getElementById("status");
+    const form = document.getElementById("waitlist");
+    btn.addEventListener("click", () => {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText("npx @starlightintelligence/kernel init").then(() => { status.textContent = "Command copied"; }).catch(() => { status.textContent = "Copy manually"; });
+      } else {
+        status.textContent = "Select and copy command";
+      }
+    });
+    form.addEventListener("submit", (e) => { e.preventDefault(); status.textContent = "Waitlist preview recorded locally (no network call)."; });
+  </script>
+</body>
+</html>`;
+
+const BROKEN_B1 = `<html>
+<head><script src="https://cdn.example.com/lib.js"></script><style>body{height:100vh;font-size:13px;} h1{text-transform:uppercase;} @keyframes grow{from{width:10px;}to{width:200px;}}</style></head>
+<body>
+  <h1>Unleash your potential</h1>
+  <h3>Skipped heading</h3>
+  <input id="e" type="email">
+</body></html>`;
+
+test("clean self-contained B1 fixture scores 100/100", () => {
+  const res = scoreHtmlEntry(CLEAN_B1, { briefId: "B1-kernel-launch" });
+  assert.equal(res.totalScore, 100, JSON.stringify(res.failedRules, null, 2));
+  assert.equal(res.failedRules.length, 0);
+});
+
+test("scorer supports @graph JSON-LD and implicit <label><input></label> wrapping", () => {
+  const withGraph = CLEAN_B1
+    .replace(
+      '{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Starlight Kernel","applicationCategory":"DeveloperApplication"}',
+      '{"@context":"https://schema.org","@graph":[{"@type":"SoftwareApplication","name":"Starlight Kernel"}]}',
+    )
+    .replace(
+      '<label for="email">Work email</label><input id="email" type="email" required>',
+      '<label>Work email <input type="email" required></label>',
+    );
+  const res = scoreHtmlEntry(withGraph, { briefId: "B1-kernel-launch" });
+  assert.equal(res.totalScore, 100, JSON.stringify(res.failedRules, null, 2));
+});
+
+test("defective B1 fixture loses points across every mechanical bucket", () => {
+  const res = scoreHtmlEntry(BROKEN_B1, { briefId: "B1-kernel-launch" });
+  assert.ok(res.totalScore < 35, `expected <35, got ${res.totalScore}`);
+  const ids = new Set(res.failedRules.map((f) => f.id));
+  assert.ok(ids.has("zero-external-assets"));
+  assert.ok(ids.has("landmark-and-heading-order"));
+  assert.ok(ids.has("jsonld-visible-parity"));
+  assert.ok(ids.has("no-100vh-shell-trap"));
+  assert.ok(ids.has("prefers-reduced-motion"));
+  assert.ok(ids.has("zero-ai-slop-phrases"));
+  assert.ok(ids.has("compositor-only-keyframes"));
+});
+
+test("blind judge pack anonymizes slots and enforces Maker != Checker", () => {
+  const brief = { id: "B1-kernel-launch", title: "Kernel", track: "conversion", requirements: [] };
+  const e1 = { id: "m1", vendor: "deepseek", model: "ds", mode: "raw-one-shot", html: "<h1>A</h1>", sha256: "aaa" };
+  const e2 = { id: "m2", vendor: "anthropic", model: "cl", mode: "sdk-assisted", html: "<h1>B</h1>", sha256: "bbb" };
+  const { packet, keyMap } = buildAnonymizedPair("pair-1", brief, e1, e2, "fixed-salt");
+  assert.equal(JSON.stringify(packet).includes("deepseek"), false);
+  assert.equal(JSON.stringify(packet).includes("anthropic"), false);
+
+  const goodScores = { visual_craft: 8, conversion_clarity: 8, motion_taste: 7, anti_slop: 9, engineering_resilience: 8 };
+  const selfJudge = validateJudgeVerdict({ pairId: "pair-1", judgeVendor: "anthropic", winner: "A", scoresA: goodScores, scoresB: goodScores, defects: [] }, keyMap);
+  assert.equal(selfJudge.ok, false);
+  assert.match(selfJudge.errors[0], /Maker != Checker/);
+
+  const crossJudge = validateJudgeVerdict({ pairId: "pair-1", judgeVendor: "openai", winner: "B", scoresA: goodScores, scoresB: goodScores, defects: [] }, keyMap);
+  assert.equal(crossJudge.ok, true);
+});
+
+test("export-round rejects stale SHA-256 verdicts and nulls incomparable Skill-Lift deltas", () => {
+  const tmp = mkdtempSync(join(tmpdir(), "arena-export-test-"));
+  try {
+    mkdirSync(join(tmp, "B1-kernel-launch"), { recursive: true });
+    writeFileSync(join(tmp, "B1-kernel-launch", "ds-raw.html"), CLEAN_B1);
+    writeFileSync(join(tmp, "B1-kernel-launch", "ds-sdk.html"), CLEAN_B1.replace("Starlight Kernel", "Starlight Kernel SDK"));
+    const config = {
+      roundId: "r-test",
+      title: "Test Round",
+      date: "2026-12-27",
+      scoring: { mechanicalWeight: 0.5, blindJudgeWeight: 0.5 },
+      briefs: [{ id: "B1-kernel-launch", title: "Kernel", track: "conversion", weight: 1, summary: "x", requirements: [] }],
+      contestants: [
+        { id: "ds-raw", model: "ds", vendor: "deepseek", harness: "opencode", mode: "raw-one-shot" },
+        { id: "ds-sdk", model: "ds", vendor: "deepseek", harness: "opencode", mode: "sdk-assisted" },
+      ],
+    };
+    const noVerdictReceipt = buildRoundReceipt({ config, artifactsDir: tmp, keyMaps: [], verdicts: [] });
+    assert.match(noVerdictReceipt.limitations[0], /No blind cross-provider verdicts/);
+
+    const staleKeyMap = [{
+      pairId: "P01",
+      briefId: "B1-kernel-launch",
+      A: { id: "ds-raw", vendor: "deepseek", model: "ds", mode: "raw-one-shot", sha256: "stale-hash" },
+      B: { id: "ds-sdk", vendor: "deepseek", model: "ds", mode: "sdk-assisted", sha256: "stale-hash-2" },
+    }];
+    const goodScores = { visual_craft: 8, conversion_clarity: 8, motion_taste: 8, anti_slop: 8, engineering_resilience: 8 };
+    const verdict = { pairId: "P01", judgeVendor: "openai", winner: "B", scoresA: goodScores, scoresB: goodScores, defects: [] };
+    assert.throws(() => buildRoundReceipt({ config, artifactsDir: tmp, keyMaps: staleKeyMap, verdicts: [verdict] }), /Stale verdict/);
+  } finally {
+    rmSync(tmp, { recursive: true, force: true });
+  }
+});
+
+test("CLI scripts honor --help (exit 0) and reject unknown flags (exit 2)", () => {
+  for (const script of [
+    "harness/design-arena/score-entry.mjs",
+    "harness/design-arena/blind-judge-pack.mjs",
+    "harness/design-arena/export-round.mjs",
+  ]) {
+    const help = spawnSync(process.execPath, [join(ROOT, script), "--help"], { encoding: "utf8" });
+    assert.equal(help.status, 0, `${script} --help`);
+    assert.match(help.stdout, /^Usage: node /m);
+
+    const bad = spawnSync(process.execPath, [join(ROOT, script), "--bogus-flag"], { encoding: "utf8" });
+    assert.equal(bad.status, 2, `${script} --bogus-flag`);
+  }
+});
