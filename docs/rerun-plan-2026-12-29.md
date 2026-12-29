@@ -15,7 +15,7 @@ Do not repeat the June scorecard as it was. Run one new comparison that an outsi
 | System scorecard, 10 June | Keep as history | It combines seven areas, and the memory code it names is not public |
 | Reasoning test, 28 August | Do not rerun for a ranking | All 46 answers were correct. In a [separate run on 17 October](https://github.com/Starlight-Intelligence/Starlight-Intelligence-System/blob/main/tools/arena/runs/2026-10-17-free-arena-leaderboard-OpenCode.md), seven of eight other models also scored 6 of 6. Harder tasks are needed |
 | Session recovery | Rerun now, free | 45 of 45 public checks passed on 29 December. A full verdict needs the read-only token for the private collector |
-| Payment attack checks | Finish or retire | Eight of nine have never run. They need the payment system checked out beside this repository |
+| Payment attack checks | Finish or retire | Four of nine passed on 14 June. The July run could repeat only one of them, because the payment system was missing from the machine. Five, including prompt injection, have no runnable test yet and need a live agent |
 | Writing and behaviour tests | Later | The July attempt failed at sign-in, so there are no scores. A Claude model grades a Claude model |
 | Low-cost model comparison, 29 November | Do not extend | The "baseline" is the answer key and quality scores are typed into `score.mjs` |
 | Skill router | Later | The grader works. No model has been tested |
