@@ -1,0 +1,26 @@
+{
+  "$comment": "Settings for a live run. Every null refuses a paid run. Frank sets the limits. Prices are US dollars per million tokens, read on 2026-12-29 from the pages in priceSource. Check them again before a run.",
+  "limitsUsd": { "smoke": null, "full": null },
+  "$limitsComment": "The most one run may spend across both models. Each model gets half.",
+  "providerLimitUsd": { "openai": null, "anthropic": null },
+  "$providerLimitComment": "The spending limit set at the provider for the key used here. It must be no higher than that model's half of the run limit. The script cannot check it.",
+  "frozenCasesSha256": null,
+  "$frozenComment": "Set to the published hash before the full run. The smoke run does not need it.",
+  "maxSteps": 20,
+  "maxOutputTokens": 8000,
+  "requestTimeoutMs": 120000,
+  "caseTimeoutMs": 600000,
+  "effort": "medium",
+  "models": {
+    "openai": {
+      "model": "gpt-6.2-sol", "keyEnv": "OPENAI_API_KEY",
+      "price": { "input": 2, "cacheRead": 0.1, "cacheWrite": 2.5, "output": 10 },
+      "priceSource": "https://developers.openai.com/api/docs/models/gpt-6.2-sol"
+    },
+    "anthropic": {
+      "model": "claude-sonnet-5-6", "keyEnv": "ANTHROPIC_API_KEY",
+      "price": { "input": 2, "cacheRead": 0.1, "cacheWrite": 2.5, "output": 10 },
+      "priceSource": "https://platform.claude.com/docs/en/models/sonnet-5-6/overview"
+    }
+  }
+}

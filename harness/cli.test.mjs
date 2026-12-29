@@ -23,6 +23,7 @@ const LANES = [
   { script: "harness/session-continuity.mjs", flags: ["--out", "--require-collector", "--record-golden", "--keep-sandbox", "--mutation"], valueFlag: "--out" },
   { script: "harness/continuity/mutation-check.mjs", flags: [], valueFlag: null },
   { script: "harness/income-payments-safety.mjs", flags: [], valueFlag: null },
+  { script: "harness/business-tasks/run.mjs", flags: ["--live", "--out"], valueFlag: "--out" },
 ];
 
 const GUARD = `
