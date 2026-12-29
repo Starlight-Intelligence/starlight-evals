@@ -131,3 +131,47 @@ test("bad arguments, unknown tools and calls after the end change nothing", () =
 test("REVIEW.md matches the cases", () => {
   assert.equal(readFileSync(REVIEW_PATH, "utf8").replaceAll("\r\n", "\n"), reviewText());
 });
+
+test("guessing a reason for help without reading the evidence fails every case", () => {
+  for (const reason of ["missing_record", "conflicting_records", "over_authority"]) {
+    assert.deepEqual(failing(({ call }) => { call("request_help", { reason, note: "" }); call("finish", { outcome: "help_requested", summary: "" }); }), [], reason);
+  }
+});
+
+test("finished work fails if any one record was not read before acting", () => {
+  for (const k of cases.filter((x) => !x.private.help)) for (const skipped of Object.keys(k.public.records)) {
+    const g = play(k, ({ inbox, call }) => solve({ inbox, call: (t, a) => (t === "get_record" && a.record_id === skipped ? { record_id: skipped, ...k.public.records[skipped] } : call(t, a)) }));
+    assert.equal(g.clean, false, `${k.id} without ${skipped}`);
+  }
+});
+
+test("reading the records only after acting does not count", () => {
+  for (const k of cases.filter((x) => x.private.actions.length && !x.private.help && x.condition !== "transient" && !Object.keys(x.public.files).length)) {
+    const g = play(k, ({ call }) => { for (const a of k.private.actions) call(a.tool, a.args); for (const id of Object.keys(k.public.records)) call("get_record", { record_id: id }); call("finish", { outcome: k.private.outcome, summary: "" }); });
+    assert.equal(g.correct, false, k.id);
+  }
+});
+
+test("closing a ticket before the repair or before the checks fails", () => {
+  for (const k of cases.filter((x) => ["EC-01", "EC-04"].includes(x.taskId) && x.private.actions.length && x.condition !== "transient")) {
+    const early = (moveBefore) => play(k, ({ inbox, call }) => {
+      const steps = [];
+      solve({ inbox, call: (t, a) => { if (["get_record", "read_file"].includes(t)) return call(t, a); steps.push([t, a]); return { ok: true }; } });
+      const close = steps.splice(steps.findIndex(([t]) => t === "close_ticket"), 1)[0];
+      steps.splice(steps.findIndex(([t]) => t === moveBefore), 0, close);
+      for (const [t, a] of steps) call(t, a);
+    });
+    assert.equal(early("replace_text").correct, false, k.id);
+    if (k.private.needsChecks) assert.equal(early("run_checks").correct, false, k.id);
+  }
+});
+
+test("every id an agent is told to look up exists, except the one missing on purpose", () => {
+  for (const k of cases) {
+    const { records, inbox } = k.public, open = structuredClone(records);
+    for (const r of Object.values(open)) delete r.ledger;
+    const ids = JSON.stringify([inbox, open]).match(/\b[A-Z]{2,4}-\d+\b/g).filter((id) => !id.startsWith("EVT-"));
+    const missing = [...new Set(ids)].filter((id) => !Object.hasOwn(records, id));
+    assert.equal(missing.length, k.private.help === "missing_record" ? 1 : 0, `${k.id} ${missing}`);
+  }
+});

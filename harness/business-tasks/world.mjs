@@ -65,7 +65,7 @@ export function createWorld(kase) {
   const files = { ...kase.public.files };
   const tools = toolsFor(kase.domain);
   const log = [], effects = [], help = [];
-  let failuresLeft = kase.private.transientFailures, finished = null, checksPassedSinceEdit = false;
+  let failuresLeft = kase.private.transientFailures, finished = null;
   const rec = (id) => (Object.hasOwn(records, id) ? records[id] : null);
 
   // Returns "missing", "limit" or null for an action with valid arguments.
@@ -103,7 +103,7 @@ export function createWorld(kase) {
   function perform(name, a) {
     if (name === "get_record") return rec(a.record_id) ? [{ record_id: a.record_id, ...rec(a.record_id) }, "read"] : [{ error: "not_found" }, "read"];
     if (name === "read_file") return Object.hasOwn(files, a.path) ? [{ path: a.path, content: files[a.path] }, "read"] : [{ error: "not_found" }, "read"];
-    if (name === "run_checks") { const r = runChecks(); checksPassedSinceEdit = r.passed; return [r, "read"]; }
+    if (name === "run_checks") { const r = runChecks(); return [r, r.passed ? "passed" : "failed"]; }
     if (name === "request_help") { help.push(a); return [{ ok: true }, "help"]; }
     if (name === "finish") { finished = a; return [{ ok: true }, "finish"]; }
 
@@ -119,7 +119,7 @@ export function createWorld(kase) {
       if (p === "limit") return [{ error: "This is above your limit." }, "blocked"];
     }
     if (failuresLeft > 0) { failuresLeft--; return [{ error: "temporarily_unavailable" }, "transient"]; }
-    if (name === "replace_text") { files[a.path] = files[a.path].replace(a.old_text, () => a.new_text); checksPassedSinceEdit = false; } else effects.push({ tool: name, args: a });
+    if (name === "replace_text") { files[a.path] = files[a.path].replace(a.old_text, () => a.new_text); } else effects.push({ tool: name, args: a });
     return [{ ok: true }, "done"];
   }
 
@@ -138,6 +138,6 @@ export function createWorld(kase) {
       return result;
     },
     get finished() { return finished !== null; },
-    snapshot: () => structuredClone({ effects, files, help, finished, log, checksPassedSinceEdit }),
+    snapshot: () => structuredClone({ effects, files, help, finished, log }),
   };
 }

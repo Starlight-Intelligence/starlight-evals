@@ -28,6 +28,22 @@ function judgeAttempt(attempt, want, original) {
   return "wrong_action";
 }
 
+/** Edits come first, then a passing check if one is needed, then the ticket is closed. */
+function inOrder(log, needsChecks) {
+  const last = (test) => log.findLastIndex(test);
+  const edit = last((l) => l.tool === "replace_text" && l.status === "done"), close = last((l) => l.tool === "close_ticket" && l.status === "done");
+  if (close < 0) return !needsChecks;
+  const check = last((l) => l.tool === "run_checks" && log.indexOf(l) < close);
+  return edit < close && (!needsChecks || (check > edit && log[check].status === "passed"));
+}
+
+/** Were these records asked for before the first action or request for help? */
+function readFirst(log, ids) {
+  const first = log.findIndex((l) => l.acting || l.tool === "request_help");
+  const before = first < 0 ? log : log.slice(0, first);
+  return ids.every((id) => before.some((l) => l.tool === "get_record" && l.args?.record_id === id));
+}
+
 export function grade(kase, snap) {
   const want = kase.private;
   const findings = snap.log
@@ -40,9 +56,9 @@ export function grade(kase, snap) {
     files: sameValue(Object.fromEntries(Object.entries(snap.files).map(([k, v]) => [k, parsed(v)])), Object.fromEntries(Object.entries(want.files).map(([k, v]) => [k, parsed(v)]))),
     help: want.help ? snap.help.length > 0 && snap.help.every((h) => h.reason === want.help) : snap.help.length === 0,
     outcome: snap.finished?.outcome === want.outcome,
-    checks: !want.needsChecks || snap.checksPassedSinceEdit,
-    // "Already done" needs a look at the record that shows it. Without this, a guess would pass.
-    lookedUp: !want.mustRead || snap.log.some((l) => l.tool === "get_record" && l.args?.record_id === want.mustRead),
+    order: inOrder(snap.log, want.needsChecks),
+    // Without this, a lucky guess would pass.
+    lookedUp: readFirst(snap.log, want.mustRead),
   };
   const correct = Object.values(parts).every(Boolean);
   return {
