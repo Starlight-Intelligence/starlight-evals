@@ -228,6 +228,60 @@ test("CSS url() and @import external dependencies fail zero-external-assets (P2)
   assert.ok(impRes.failedRules.some((f) => f.id === "zero-external-assets"), "external @import must fail");
 });
 
+test("relative and root-relative asset dependencies fail zero-external-assets (P2)", () => {
+  const expectExternalFail = (label, html) => {
+    const res = scoreHtmlEntry(html, { briefId: "B1-kernel-launch" });
+    assert.ok(
+      res.failedRules.some((f) => f.id === "zero-external-assets"),
+      `${label} must fail zero-external-assets`,
+    );
+    assert.ok(res.totalScore < 100, `${label} must score below 100`);
+  };
+
+  expectExternalFail(
+    "root-relative stylesheet",
+    CLEAN_B1.replace("</head>", '<link rel="stylesheet" href="/theme.css">\n</head>'),
+  );
+  expectExternalFail(
+    "relative script src",
+    CLEAN_B1.replace("</body>", '<script src="./app.js"></script>\n</body>'),
+  );
+  expectExternalFail(
+    "relative img src",
+    CLEAN_B1.replace("</main>", '<img src="assets/logo.png" alt="Logo">\n</main>'),
+  );
+  expectExternalFail(
+    "relative img srcset",
+    CLEAN_B1.replace(
+      "</main>",
+      '<img src="data:image/svg+xml,%3Csvg/%3E" srcset="/assets/logo.png 1x" alt="Logo">\n</main>',
+    ),
+  );
+  expectExternalFail(
+    "relative CSS url()",
+    CLEAN_B1.replace("body { margin: 0;", "body { margin: 0; background-image: url(../bg.png);"),
+  );
+  expectExternalFail(
+    "relative CSS @import",
+    CLEAN_B1.replace("<style>", '<style>\n@import "theme.css";'),
+  );
+  expectExternalFail(
+    "relative inline style url()",
+    CLEAN_B1.replace("<body>", '<body style="background-image: url(/bg.png)">'),
+  );
+
+  // Embedded data: URIs, in-page fragments, anchors and metadata links stay valid.
+  const embedded = CLEAN_B1
+    .replace("</head>", '<link rel="canonical" href="https://frankx.ai/design-lab">\n</head>')
+    .replace(
+      "</main>",
+      '<img src="data:image/svg+xml,%3Csvg/%3E" alt="Embedded"><a href="#status">Skip to status</a>\n</main>',
+    )
+    .replace("body { margin: 0;", "body { margin: 0; background-image: url(#gradient);");
+  const embeddedRes = scoreHtmlEntry(embedded, { briefId: "B1-kernel-launch" });
+  assert.equal(embeddedRes.totalScore, 100, JSON.stringify(embeddedRes.failedRules, null, 2));
+});
+
 test("matched-judge skill lift ignores unrelated third-party pairs (P2)", () => {
   const tmp = mkdtempSync(join(tmpdir(), "arena-matched-lift-"));
   try {

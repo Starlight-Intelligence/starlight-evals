@@ -291,6 +291,94 @@ function checkRule(bucket, id, points, passed, evidence) {
   return { bucket, id, points, earned: passed ? points : 0, passed, evidence };
 }
 
+function readAttribute(attrs, name) {
+  const re = new RegExp(`(?:^|[\\s/])${name}\\s*=\\s*(?:"([^"]*)"|'([^']*)'|([^\\s>]+))`, "i");
+  const m = re.exec(attrs);
+  if (!m) return null;
+  return m[1] ?? m[2] ?? m[3] ?? "";
+}
+
+// A self-contained entry embeds everything it needs: data: URIs and in-page #fragments are
+// allowed, while external, root-relative (/theme.css) and relative (./app.js) references all
+// depend on files outside the exported HTML and are rejected.
+function isNonEmbeddedUrl(raw) {
+  const value = String(raw ?? "").trim();
+  if (!value) return false;
+  if (value.startsWith("#")) return false;
+  if (/^data:/i.test(value)) return false;
+  return true;
+}
+
+function srcsetUrls(srcset) {
+  const urls = [];
+  let i = 0;
+  const src = srcset.trim();
+  while (i < src.length) {
+    while (i < src.length && /[\s,]/.test(src[i])) i += 1;
+    if (i >= src.length) break;
+    const start = i;
+    while (i < src.length && !/\s/.test(src[i])) i += 1;
+    urls.push(src.slice(start, i));
+    while (i < src.length && src[i] !== ",") i += 1;
+    if (i < src.length) i += 1;
+  }
+  return urls;
+}
+
+function inspectHtmlAssetTag(tagString, push) {
+  const m = /^<([a-zA-Z][a-zA-Z0-9-]*)\b([^>]*)>$/i.exec(tagString.trim());
+  if (!m) return;
+  const tag = m[1].toLowerCase();
+  const attrs = m[2] ?? "";
+  if (["script", "img", "iframe", "video", "audio", "source", "embed", "object"].includes(tag)) {
+    for (const attrName of tag === "object" ? ["data", "src"] : ["src"]) {
+      const value = readAttribute(attrs, attrName);
+      if (value !== null && isNonEmbeddedUrl(value)) push(`${tag}[${attrName}]`, value);
+    }
+    if (tag === "img" || tag === "source") {
+      const srcset = readAttribute(attrs, "srcset");
+      if (srcset) {
+        for (const url of srcsetUrls(srcset)) {
+          if (isNonEmbeddedUrl(url)) push(`${tag}[srcset]`, url);
+        }
+      }
+    }
+    if (tag === "video") {
+      const poster = readAttribute(attrs, "poster");
+      if (poster !== null && isNonEmbeddedUrl(poster)) push("video[poster]", poster);
+    }
+  } else if (tag === "link") {
+    const rel = (readAttribute(attrs, "rel") ?? "").toLowerCase().split(/\s+/).filter(Boolean);
+    const assetRel = rel.some((token) =>
+      ["stylesheet", "preload", "modulepreload", "icon", "apple-touch-icon", "manifest"].includes(token),
+    );
+    if (assetRel) {
+      const href = readAttribute(attrs, "href");
+      if (href !== null && isNonEmbeddedUrl(href)) push("link[href]", href);
+    }
+  }
+}
+
+function findExternalAssetRefs(html, css) {
+  const refs = [];
+  const push = (label, value) => refs.push(`${label}=${String(value).trim().slice(0, 80)}`);
+  // Scan tags outside script/style bodies so JS strings that look like HTML are not misread.
+  const tagPattern = /(<(script|style)\b[^>]*>)([\s\S]*?)(<\/\2\s*>)|(<[a-zA-Z][a-zA-Z0-9-]*\b[^>]*>)/gi;
+  for (const match of html.matchAll(tagPattern)) {
+    if (match[1]) inspectHtmlAssetTag(match[1], push);
+    else if (match[5]) inspectHtmlAssetTag(match[5], push);
+  }
+  for (const match of css.matchAll(/\burl\s*\(\s*(?:"([^"]*)"|'([^']*)'|([^)"'\s]*))\s*\)/gi)) {
+    const value = match[1] ?? match[2] ?? match[3] ?? "";
+    if (isNonEmbeddedUrl(value)) push("css url", value);
+  }
+  for (const match of css.matchAll(/@import\s+(?:url\s*\(\s*(?:"([^"]*)"|'([^']*)'|([^)"'\s]*))\s*\)|"([^"]*)"|'([^']*)')/gi)) {
+    const value = match[1] ?? match[2] ?? match[3] ?? match[4] ?? match[5] ?? "";
+    if (isNonEmbeddedUrl(value)) push("css @import", value);
+  }
+  return refs;
+}
+
 export function scoreHtmlEntry(html, { briefId = "B1-kernel-launch", filePath = null } = {}) {
   const bytes = Buffer.byteLength(html, "utf8");
   const sha256 = createHash("sha256").update(html, "utf8").digest("hex");
@@ -313,13 +401,7 @@ export function scoreHtmlEntry(html, { briefId = "B1-kernel-launch", filePath = 
   const rules = [];
 
   // ── Bucket 1: Sandbox & Security Hygiene (25 pts) ──
-  const externalRes = [
-    ...activeHtml.matchAll(/<(?:script|img|iframe|video|audio|source|embed|object)\b[^>]*\bsrc=["']\s*(?:https?:|\/\/)[^"']+["']/gi),
-    ...activeHtml.matchAll(/<link\b[^>]*\bhref=["']\s*(?:https?:|\/\/)[^"']+["'][^>]*\brel=["'](?:stylesheet|preload|modulepreload|icon)["']/gi),
-    ...activeHtml.matchAll(/<link\b[^>]*\brel=["'](?:stylesheet|preload|modulepreload|icon)["'][^>]*\bhref=["']\s*(?:https?:|\/\/)[^"']+["']/gi),
-    ...allCss.matchAll(/url\s*\(\s*["']?\s*(?:https?:|\/\/)[^)"'\s]+["']?\s*\)/gi),
-    ...allCss.matchAll(/@import\s+(?:url\s*\(\s*)?["']?\s*(?:https?:|\/\/)[^"');\s]+/gi),
-  ].map((m) => m[0].slice(0, 100));
+  const externalRes = findExternalAssetRefs(activeHtml, allCss);
   const netCalls = activeScripts.match(/\b(?:fetch|XMLHttpRequest|WebSocket|EventSource)\s*\(/g) ?? [];
   rules.push(
     checkRule(
