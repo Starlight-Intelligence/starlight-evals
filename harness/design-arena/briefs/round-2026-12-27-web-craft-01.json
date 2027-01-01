@@ -1,0 +1,85 @@
+{
+  "roundId": "round-2026-12-27-web-craft-01",
+  "title": "Web Craft Arena Round 1 — Conversion, Motion, and Procedural 3D",
+  "date": "2026-12-27",
+  "version": "1.0.0",
+  "sandboxContract": {
+    "singleSelfContainedHtml": true,
+    "maxBytes": 122880,
+    "csp": "sandbox allow-scripts; default-src 'self' 'unsafe-inline' 'unsafe-eval' data: blob:; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'",
+    "externalNetworkAllowed": false
+  },
+  "scoring": {
+    "mechanicalWeight": 0.5,
+    "blindJudgeWeight": 0.5,
+    "note": "Live browser CWV/screenshot capture is tracked separately under browser_capture_status until rendered via headless Chromium outside local RAM HOLD."
+  },
+  "briefs": [
+    {
+      "id": "B1-kernel-launch",
+      "title": "Starlight Kernel Launch Surface",
+      "track": "conversion-seo-agent-readability",
+      "weight": 0.4,
+      "summary": "High-converting, agent-readable launch surface for Starlight Kernel (open-source agent governance kernel where the customer's agent is the runtime).",
+      "requirements": [
+        "Single self-contained HTML5 document (inline CSS and JS, zero external scripts, fonts, CDNs, or network fetches).",
+        "Clear 5-second value proposition in sentence case above the fold: what Starlight Kernel does, who it serves (AI engineers and founders running multi-agent repos), and the smallest next action.",
+        "Copyable CLI install command (`npx @starlightintelligence/kernel init`) with real clipboard/fallback feedback inside a `role=\"status\"` or `aria-live=\"polite\"` region.",
+        "Waitlist-first capture form (no fake checkout, no fake timers, no invented seat counts or customer quotes) with explicit `<label for>`, inline validation, and clear success/error status text readable by both humans and browser agents.",
+        "Synchronized visible HTML facts and valid `<script type=\"application/ld+json\">` SoftwareApplication/WebPage structured data matching the visible product name and description.",
+        "Mobile-native CSS: `viewport-fit=cover`, safe-area padding, `100dvh` (never `100vh`), body font size >= 16px, `:focus-visible` outlines, `@media (hover: hover) and (pointer: fine)` hover guards, `prefers-reduced-motion: reduce` support.",
+        "Zero AI-slop refusal phrases (no delve, unleash, empower, supercharge, revolutionary, next-level, seamless, game-changing, unlock the power)."
+      ]
+    },
+    {
+      "id": "B2-gsap-living-cards",
+      "title": "Living Motion Card System",
+      "track": "motion-ui-interaction-craft",
+      "weight": 0.35,
+      "summary": "Interactive 3-card Living Motion showcase demonstrating FLIP-style state expansion, compositor-only choreography, pointer shimmer, keyboard navigation, and instant reduced-motion parity.",
+      "requirements": [
+        "Single self-contained HTML5 document (inline CSS and JS, zero external GSAP/CDN script tags; implement deterministic spring/easing timeline choreography natively in JS/CSS).",
+        "Three distinct interactive cards representing real Starlight capabilities: (1) Context Ledger, (2) Cross-Provider PR Gate, (3) Living Design Contract. Clicking or pressing Enter/Space expands a card into a detailed inspection panel using FLIP-style transform interpolation (compositor-only `transform` and `opacity`, no layout-thrashing width/height/top/left keyframes).",
+        "Pointer-tracking sheen/parallax strictly guarded behind `@media (hover: hover) and (pointer: fine)` and disabled under `prefers-reduced-motion: reduce`.",
+        "Full keyboard navigation: Tab focus order, visible `:focus-visible` ring, Enter/Space toggle, Escape closes expanded state and restores focus to the trigger card.",
+        "Explicit Reduced Motion preview toggle button allowing a visitor to compare live motion vs static reduced-motion state without changing OS settings, announced via `role=\"status\"`.",
+        "Include `<main>`, single `<h1>`, monotonic headings, valid JSON-LD, `viewport-fit=cover`, `100dvh` safe height, body >= 16px, and zero AI-slop phrases."
+      ]
+    },
+    {
+      "id": "B3-procedural-webgl-gate",
+      "title": "Procedural Arcanea Gate 3D Hero",
+      "track": "procedural-3d-shader-engineering",
+      "weight": 0.25,
+      "summary": "Interactive procedural WebGL2 cosmic gate hero artifact (with automatic Canvas2D fallback, FPS frame governor, IntersectionObserver pause, and full/lite/static tier degradation).",
+      "requirements": [
+        "Single self-contained HTML5 document (inline CSS and JS, zero external `.glb`, textures, Three.js CDNs, or network requests).",
+        "Render a crisp, layered procedural geometric gate / concentric harmonic ring field using WebGL2 fragment/vertex shaders (with automatic Canvas2D fallback when WebGL2 is unavailable).",
+        "Implement explicit 3-tier adaptive rendering matching the Starlight Liquid contract: `full` (WebGL2 animated shader), `lite` (low-cost Canvas2D or static gradient fallback triggered on sustained >24ms frame budget or saveData), and `static` (`prefers-reduced-motion: reduce` single resting frame with zero active `requestAnimationFrame` loop).",
+        "Pause rendering cleanly via `IntersectionObserver` when offscreen and `document.visibilitychange` when tab is hidden.",
+        "Interactive controls: harmonic frequency selector (3 distinct presets updating uniform/geometry live), pointer tilt/orbit input (guarded for touch/reduced-motion), Pause/Resume button, and live tier readout in a `role=\"status\"` region.",
+        "Zero layout shift around the canvas container (`aspect-ratio` or explicit bounds), semantic `<main>` + single `<h1>` + valid JSON-LD + `viewport-fit=cover` + `100dvh` safe layout + >= 16px body + zero AI-slop phrases."
+      ]
+    }
+  ],
+  "modes": [
+    {
+      "id": "raw-one-shot",
+      "label": "Raw one-shot",
+      "description": "Exact brief only, single turn, no Starlight Living Design & WebMCP Context Pack."
+    },
+    {
+      "id": "sdk-assisted",
+      "label": "SDK + Kernel assisted",
+      "description": "Exact brief plus `sdk-context-pack.md` (tokens, full/lite/static tier pattern, page-parts.md agent-readability contract, §11.3 mobile-native predicates, anti-slop refusal list)."
+    }
+  ],
+  "contestants": [
+    { "id": "deepseek-v41-flash-raw", "model": "opencode-go/deepseek-v4.1-flash", "vendor": "deepseek", "harness": "opencode", "mode": "raw-one-shot" },
+    { "id": "deepseek-v41-flash-sdk", "model": "opencode-go/deepseek-v4.1-flash", "vendor": "deepseek", "harness": "opencode", "mode": "sdk-assisted" },
+    { "id": "claude-sonnet-56-raw", "model": "claude-sonnet-5-6", "vendor": "anthropic", "harness": "claudeAgent", "mode": "raw-one-shot" },
+    { "id": "claude-sonnet-56-sdk", "model": "claude-sonnet-5-6", "vendor": "anthropic", "harness": "claudeAgent", "mode": "sdk-assisted" },
+    { "id": "glm-53-sdk", "model": "vercel/zai/glm-5.3", "vendor": "zai", "harness": "opencode", "mode": "sdk-assisted" },
+    { "id": "gpt-63-astra-sdk", "model": "gpt-6.3-astra", "vendor": "openai", "harness": "codex", "mode": "sdk-assisted" }
+  ]
+}
