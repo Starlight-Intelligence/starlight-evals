@@ -56,28 +56,102 @@ function stripCssComments(css) {
   return css.replace(/\/\*[\s\S]*?\*\//g, " ");
 }
 
-function stripJsComments(src) {
-  let out = "";
-  let i = 0;
-  let quote = null;
+// `/` starts a regex literal after these tokens (or at the start of a script), never a comment.
+// A scanner that only knows strings would read the `//` inside `/\/\//` as a line comment and
+// truncate valid code, so regex bodies (with escapes and character classes) are copied intact.
+const REGEX_PRECEDING_KEYWORDS = new Set([
+  "return",
+  "typeof",
+  "instanceof",
+  "in",
+  "of",
+  "new",
+  "delete",
+  "void",
+  "throw",
+  "case",
+  "do",
+  "else",
+  "yield",
+  "await",
+]);
+const REGEX_PRECEDING_PUNCT = new Set([
+  "(",
+  "[",
+  "{",
+  "}",
+  ",",
+  ";",
+  ":",
+  "?",
+  "=",
+  "!",
+  "&",
+  "|",
+  "^",
+  "~",
+  "+",
+  "-",
+  "*",
+  "%",
+  "<",
+  ">",
+  "/",
+]);
+
+function scanRegexLiteral(src, start) {
+  let i = start + 1;
+  let inClass = false;
   while (i < src.length) {
     const ch = src[i];
-    const next = src[i + 1];
-    if (quote) {
-      out += ch;
-      if (ch === "\\" && i + 1 < src.length) {
-        out += next;
-        i += 2;
-        continue;
-      }
-      if (ch === quote) quote = null;
+    if (ch === "\n" || ch === "\r") return null; // regex literals cannot span lines
+    if (ch === "\\") {
+      i += 2;
+      continue;
+    }
+    if (inClass) {
+      if (ch === "]") inClass = false;
       i += 1;
       continue;
     }
+    if (ch === "[") {
+      inClass = true;
+      i += 1;
+      continue;
+    }
+    if (ch === "/") {
+      let end = i + 1;
+      while (end < src.length && /[A-Za-z]/.test(src[end])) end += 1; // flags
+      return { end, literal: src.slice(start, end) };
+    }
+    i += 1;
+  }
+  return null;
+}
+
+function stripJsComments(src) {
+  let out = "";
+  let i = 0;
+  let regexAllowed = true;
+  while (i < src.length) {
+    const ch = src[i];
+    const next = src[i + 1];
     if (ch === "'" || ch === '"' || ch === "`") {
-      quote = ch;
+      const quote = ch;
       out += ch;
       i += 1;
+      while (i < src.length) {
+        const c = src[i];
+        out += c;
+        if (c === "\\" && i + 1 < src.length) {
+          out += src[i + 1];
+          i += 2;
+          continue;
+        }
+        i += 1;
+        if (c === quote) break;
+      }
+      regexAllowed = false;
       continue;
     }
     if (ch === "/" && next === "/") {
@@ -93,8 +167,47 @@ function stripJsComments(src) {
       i += 2;
       continue;
     }
+    if (ch === "/" && regexAllowed) {
+      const regex = scanRegexLiteral(src, i);
+      if (regex) {
+        out += regex.literal;
+        i = regex.end;
+        regexAllowed = false;
+        continue;
+      }
+    }
+    if (/[A-Za-z_$]/.test(ch)) {
+      let end = i + 1;
+      while (end < src.length && /[A-Za-z0-9_$]/.test(src[end])) end += 1;
+      const word = src.slice(i, end);
+      out += word;
+      i = end;
+      regexAllowed = REGEX_PRECEDING_KEYWORDS.has(word);
+      continue;
+    }
+    if (/[0-9]/.test(ch)) {
+      let end = i + 1;
+      while (end < src.length && /[0-9A-Za-z_.]/.test(src[end])) end += 1;
+      out += src.slice(i, end);
+      i = end;
+      regexAllowed = false;
+      continue;
+    }
+    if (ch === "+" && next === "+") {
+      out += "++";
+      i += 2;
+      regexAllowed = false;
+      continue;
+    }
+    if (ch === "-" && next === "-") {
+      out += "--";
+      i += 2;
+      regexAllowed = false;
+      continue;
+    }
     out += ch;
     i += 1;
+    if (!/\s/.test(ch)) regexAllowed = REGEX_PRECEDING_PUNCT.has(ch);
   }
   return out;
 }

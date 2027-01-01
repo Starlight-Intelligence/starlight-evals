@@ -185,6 +185,33 @@ test("inline module scripts validate with module-aware syntax parsing (P2)", () 
   assert.ok(classicIds.has("real-interactive-state"), "classic script with top-level await must fail syntax check");
 });
 
+test("regex literals with escaped slashes survive comment stripping (P2)", () => {
+  const withSlashRegex = CLEAN_B1.replace(
+    'const btn = document.getElementById("copy");',
+    'const slashPattern = /\\/\\//;\n    const btn = document.getElementById("copy");',
+  );
+  assert.ok(withSlashRegex.includes("const slashPattern = /\\/\\//;"));
+  const slashRes = scoreHtmlEntry(withSlashRegex, { briefId: "B1-kernel-launch" });
+  assert.equal(slashRes.totalScore, 100, JSON.stringify(slashRes.failedRules, null, 2));
+  assert.equal(slashRes.failedRules.length, 0);
+
+  const withUrlRegex = CLEAN_B1.replace(
+    'const btn = document.getElementById("copy");',
+    'const urlPattern = /^https?:\\/\\//;\n    const btn = document.getElementById("copy");',
+  );
+  const urlRes = scoreHtmlEntry(withUrlRegex, { briefId: "B1-kernel-launch" });
+  assert.equal(urlRes.totalScore, 100, JSON.stringify(urlRes.failedRules, null, 2));
+
+  // A genuine line comment is still stripped, so a commented-out script stays inert.
+  const lineCommented = CLEAN_B1.replace(/<script>([\s\S]*?)<\/script>/i, (_m, code) =>
+    `<script>\n${code.split("\n").map((line) => `// ${line}`).join("\n")}\n</script>`,
+  );
+  const inertRes = scoreHtmlEntry(lineCommented, { briefId: "B1-kernel-launch" });
+  const inertIds = new Set(inertRes.failedRules.map((f) => f.id));
+  assert.ok(inertIds.has("real-interactive-state"), "line-commented script must fail real-interactive-state");
+  assert.ok(inertIds.has("kernel-cli-copy-and-waitlist"), "line-commented script must fail kernel-cli-copy-and-waitlist");
+});
+
 test("CSS url() and @import external dependencies fail zero-external-assets (P2)", () => {
   const withBg = CLEAN_B1.replace(
     "body { margin: 0;",
